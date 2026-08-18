@@ -19,7 +19,7 @@ export default function CTASection() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 70%)",
+              "radial-gradient(ellipse at 50% 50%, rgba(153, 121, 80, 0.10) 0%, transparent 70%)",
           }}
         />
         <div className="absolute inset-0 grid-pattern opacity-10" />

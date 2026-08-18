@@ -9,19 +9,19 @@
 /* Fonts loaded via next/font in layout.tsx */
 
 :root {
-  /* Colors — derived from logo purple gradient */
+  /* Colors — derived from brand #997950 (base) and #5C2C06 (letters) */
   --bg: #0A0A0B;
-  --surface: #110E14;
-  --surface-elevated: #1A1520;
-  --border: #221D28;
-  --border-light: rgba(168, 85, 247, 0.06);
-  --text-primary: #F2F0EB;
-  --text-muted: #7B7490;
-  --text-dim: #3D3650;
-  --accent-amber: #A855F7;
-  --accent-amber-dim: rgba(168, 85, 247, 0.15);
-  --accent-blue: #C084FC;
-  --accent-blue-dim: rgba(192, 132, 252, 0.15);
+  --surface: #12100E;
+  --surface-elevated: #1C1814;
+  --border: #29221C;
+  --border-light: rgba(153, 121, 80, 0.12);
+  --text-primary: #F4F1EA;
+  --text-muted: #948A7E;
+  --text-dim: #544A3E;
+  --accent-amber: #997950;
+  --accent-amber-dim: rgba(153, 121, 80, 0.15);
+  --accent-blue: #5C2C06;
+  --accent-blue-dim: rgba(92, 44, 6, 0.25);
 
   /* Typography — DM Sans (body), Outfit & Canterbury (display), JetBrains Mono (mono) */
   --font-display: var(--font-outfit), 'Outfit', sans-serif;
@@ -353,8 +353,8 @@ body {
 /* Grid lines pattern */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(168, 85, 247, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(153, 121, 80, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(153, 121, 80, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 

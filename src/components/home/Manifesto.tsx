@@ -30,7 +30,7 @@ export default function Manifesto() {
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full animate-float"
           style={{
             background:
-              "radial-gradient(circle, rgba(168,85,247,0.04) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(153,121,80,0.06) 0%, transparent 70%)",
           }}
         />
       </div>

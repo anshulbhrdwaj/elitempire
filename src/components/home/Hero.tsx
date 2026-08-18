@@ -76,7 +76,7 @@ function ParticleCanvas() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(168, 85, 247, ${p.alpha})`;
+        ctx.fillStyle = `rgba(153, 121, 80, ${p.alpha})`;
         ctx.fill();
       });
 
@@ -94,7 +94,7 @@ function ParticleCanvas() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(168, 85, 247, ${(0.06 + cursorBoost) * (1 - d / 140)})`;
+            ctx.strokeStyle = `rgba(153, 121, 80, ${(0.08 + cursorBoost) * (1 - d / 140)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -139,7 +139,7 @@ export default function Hero() {
 
       {/* Radial glow */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(168, 85, 247, 0.06) 0%, transparent 70%)"
+        background: "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(153, 121, 80, 0.08) 0%, transparent 70%)"
       }} />
 
       <div className="relative z-10 max-w-4xl">

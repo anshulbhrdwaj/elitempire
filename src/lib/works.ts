@@ -25,7 +25,7 @@ export const works: CaseStudy[] = [
     year: 2025,
     services: ["Web Apps", "SaaS"],
     coverImage: "/works/anyflix.jpg",
-    accentColor: "#A855F7",
+    accentColor: "#997950",
     liveUrl: "https://anyflix-frontend.vercel.app/",
     challenge:
       "Build a progressive web app that delivers a native-like streaming experience across all devices. The platform needed offline support, instant loading, and a cinematic dark UI — all while running entirely in the browser without an app store listing.",

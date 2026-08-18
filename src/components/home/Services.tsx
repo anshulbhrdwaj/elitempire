@@ -104,7 +104,7 @@ export default function Services() {
                   className="absolute inset-0 rounded-[var(--radius-xl)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
                   style={{
                     background:
-                      "radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.06) 0%, transparent 60%)",
+                      "radial-gradient(ellipse at 50% 0%, rgba(153, 121, 80, 0.08) 0%, transparent 60%)",
                   }}
                 />
 

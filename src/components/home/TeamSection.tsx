@@ -9,7 +9,7 @@ const team = [
   {
     name: "Ria Sekhri",
     role: "UI/UX & PRODUCT ENGINEER",
-    roleColor: "#C084FC",
+    roleColor: "#997950",
     bio: "Architect of intuitive digital interfaces. Ria designs pixel-perfect web apps, SaaS platforms, and seamless software interfaces engineered for maximum user engagement.",
     skills: ["UI/UX", "Product Design", "Figma", "Design Systems", "Web Apps", "Mobile UX"],
     link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/elitempire-in" },
@@ -18,7 +18,7 @@ const team = [
   {
     name: "Umang Bhardwaj",
     role: "FULL-STACK DEVELOPER",
-    roleColor: "#A855F7",
+    roleColor: "#997950",
     bio: "Architect of invisible systems. Umang builds digital infrastructure that scales — from real-time dashboards to elegant SaaS platforms that enterprises depend on. Every architecture decision serves the next three years.",
     skills: ["React", "Next.js", "Node.js", "PostgreSQL", "DevOps", "TypeScript"],
     link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/elitempire-in" },
@@ -147,10 +147,10 @@ export default function TeamSection() {
 
           {/* GTA-style gradient overlays */}
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-[var(--surface)]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#C084FC]/5 via-transparent to-[#A855F7]/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#997950]/10 via-transparent to-[#5C2C06]/10 pointer-events-none" />
 
           {/* Neon glow accents */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#C084FC] via-transparent to-[#A855F7] opacity-40 rounded-b-[var(--radius-xl)]" />
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#997950] via-transparent to-[#5C2C06] opacity-40 rounded-b-[var(--radius-xl)]" />
 
           {/* Floating cards */}
           <FloatingChartCard />
