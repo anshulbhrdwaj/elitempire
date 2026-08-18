@@ -1,0 +1,258 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import { motion, useInView } from "framer-motion";
+import TextReveal from "@/components/ui/TextReveal";
+
+const team = [
+  {
+    name: "Ria Sekhri",
+    role: "GROWTH MARKETER",
+    roleColor: "#E6CA65",
+    bio: "Systems thinker in a world of campaigns. Ria builds marketing machines — attribution models, content engines, paid media strategies — that don't just perform, they compound.",
+    skills: ["SEO", "Paid Media", "Brand Strategy", "Analytics", "CRO", "Content"],
+    link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/auralytics-in" },
+    side: "left" as const,
+  },
+  {
+    name: "Umang Bhardwaj",
+    role: "FULL-STACK DEVELOPER",
+    roleColor: "#D3AF37",
+    bio: "Architect of invisible systems. Umang builds digital infrastructure that scales — from real-time dashboards to elegant SaaS platforms that enterprises depend on. Every architecture decision serves the next three years.",
+    skills: ["React", "Next.js", "Node.js", "PostgreSQL", "DevOps", "TypeScript"],
+    link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/auralytics-in" },
+    side: "right" as const,
+  },
+];
+
+function FloatingCodeCard() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20, rotate: -2 }}
+      whileInView={{ opacity: 1, y: 0, rotate: -1 }}
+      transition={{ duration: 0.8, delay: 0.5 }}
+      viewport={{ once: true }}
+      className="absolute top-6 right-4 md:top-12 md:right-6 w-[220px] md:w-[280px] glass rounded-2xl p-3 md:p-4 z-20 animate-float hidden sm:block"
+    >
+      <div className="flex items-center gap-1.5 mb-2">
+        <div className="w-2 h-2 rounded-full bg-red-500/60" />
+        <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
+        <div className="w-2 h-2 rounded-full bg-green-500/60" />
+        <span className="ml-2 text-[8px] font-[family-name:var(--font-mono)] text-[var(--text-dim)]">
+          optimize.ts
+        </span>
+      </div>
+      <pre className="text-[9px] md:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] leading-[1.5] overflow-hidden">
+        <code>{`async function optimize<T>(
+  query: QueryBuilder<T>,
+) {
+  const plan = analyze(query);
+  return execute(plan, {
+    cache: '5m',
+  });
+}`}</code>
+      </pre>
+    </motion.div>
+  );
+}
+
+function FloatingChartCard() {
+  const data = [65, 78, 42, 91, 56, 83, 45, 72, 88, 95, 68, 80];
+  const maxVal = Math.max(...data);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20, rotate: 2 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 1 }}
+      transition={{ duration: 0.8, delay: 0.5 }}
+      viewport={{ once: true }}
+      className="absolute top-6 left-4 md:top-12 md:left-6 w-[220px] md:w-[280px] glass rounded-2xl p-3 md:p-4 z-20 animate-float hidden sm:block"
+      style={{ animationDelay: "1s" }}
+    >
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-[8px] md:text-[9px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] uppercase tracking-wider">
+          Growth Metrics
+        </span>
+        <span className="text-[9px] font-[family-name:var(--font-mono)] text-[var(--accent-blue)]">
+          +127%
+        </span>
+      </div>
+      <div className="flex items-end gap-[2px] h-[50px]">
+        {data.map((val, i) => (
+          <motion.div
+            key={i}
+            initial={{ height: 0 }}
+            whileInView={{ height: `${(val / maxVal) * 100}%` }}
+            transition={{ duration: 0.8, delay: 0.6 + i * 0.04 }}
+            viewport={{ once: true }}
+            className="flex-1 rounded-t-sm bg-gradient-to-t from-[var(--accent-blue)] to-[var(--accent-blue)]/30"
+          />
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+export default function TeamSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-5%" });
+
+  return (
+    <section ref={ref} className="bg-[var(--surface)] border-t border-[var(--border)] overflow-hidden">
+      {/* Section header */}
+      <div className="px-6 md:px-10 pt-16 md:pt-28 pb-8 md:pb-12 max-w-[1400px] mx-auto">
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-label text-[var(--accent-amber)] mb-4 block"
+        >
+          — THE TEAM
+        </motion.span>
+        <div className="text-display-md">
+          <TextReveal stagger delay={200}>
+            Two minds,
+          </TextReveal>
+          <br />
+          <span className="text-accent">
+            <TextReveal delay={500}>
+              one vision.
+            </TextReveal>
+          </span>
+        </div>
+      </div>
+
+      {/* GTA-style hero photo with team info overlaid */}
+      <div className="relative max-w-[1400px] mx-auto px-4 md:px-6">
+        {/* Main photo */}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.05 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
+          viewport={{ once: true }}
+          className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[16/8] lg:aspect-[16/7] overflow-hidden rounded-[var(--radius-xl)]"
+        >
+          {/* Photo with GTA color grading */}
+          <div className="absolute inset-0">
+            <Image
+              src="/images/us1.png"
+              alt="Ria Sekhri and Umang Bhardwaj — the Auralytics team"
+              fill
+              priority
+              className="object-contain object-bottom"
+              sizes="(max-width: 768px) 100vw, 1400px"
+            />
+          </div>
+
+          {/* GTA-style gradient overlays */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-[var(--surface)]/30 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#E6CA65]/5 via-transparent to-[#D3AF37]/5 pointer-events-none" />
+
+          {/* Neon glow accents */}
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#E6CA65] via-transparent to-[#D3AF37] opacity-40 rounded-b-[var(--radius-xl)]" />
+
+          {/* Floating cards */}
+          <FloatingChartCard />
+          <FloatingCodeCard />
+
+          {/* Name labels — GTA character intro style */}
+          <div className="absolute bottom-4 sm:bottom-8 left-4 sm:left-8 z-10">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[#E6CA65] uppercase tracking-[0.2em] block mb-1">
+                Growth Marketer
+              </span>
+              <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
+                Ria
+              </h3>
+              <span className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)]/60 leading-none">
+                Sekhri
+              </span>
+            </motion.div>
+          </div>
+
+          <div className="absolute bottom-4 sm:bottom-8 right-4 sm:right-8 z-10 text-right">
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.9 }}
+              viewport={{ once: true }}
+            >
+              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[#D3AF37] uppercase tracking-[0.2em] block mb-1">
+                Full-Stack Developer
+              </span>
+              <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
+                Umang
+              </h3>
+              <span className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)]/60 leading-none">
+                Bhardwaj
+              </span>
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Team info cards below */}
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 border-t border-[var(--border)]">
+        {team.map((person, i) => (
+          <motion.div
+            key={person.name}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: i * 0.15, ease: [0.76, 0, 0.24, 1] }}
+            className={`p-6 sm:p-8 md:p-12 ${
+              i === 0 ? "md:border-r border-[var(--border)]" : ""
+            } border-b md:border-b-0 border-[var(--border)]`}
+          >
+            <h3 className="text-display-sm mb-1">{person.name}</h3>
+            <span
+              className="text-label text-[12px] mb-4 md:mb-6 block"
+              style={{ color: person.roleColor }}
+            >
+              {person.role}
+            </span>
+
+            <p className="text-body max-w-md mb-5 md:mb-6">{person.bio}</p>
+
+            {/* Skills */}
+            <div className="flex flex-wrap gap-2 mb-5 md:mb-6">
+              {person.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] px-2.5 sm:px-3 py-1 sm:py-1.5 border border-[var(--border)] rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--text-muted)] transition-colors duration-300"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            {/* Link */}
+            <a
+              href={person.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-label text-[var(--text-muted)] hover:text-[var(--accent-amber)] transition-colors duration-300"
+            >
+              {person.link.label}
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path
+                  d="M1 11L11 1M11 1H5M11 1V7"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}

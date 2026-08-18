@@ -1,0 +1,131 @@
+"use client";
+
+import { motion } from "framer-motion";
+import TextReveal from "@/components/ui/TextReveal";
+import ContactForm from "@/components/contact/ContactForm";
+
+export default function ContactContent() {
+  return (
+    <section className="pt-32 md:pt-44 pb-20 md:pb-32 px-6 md:px-10">
+      <div className="max-w-[1400px] mx-auto">
+        {/* Hero text */}
+        <div className="mb-16 md:mb-24">
+          <div className="text-display-lg">
+            <TextReveal stagger delay={200}>
+              Let&apos;s build something
+            </TextReveal>
+            <br />
+            <span className="text-accent">
+              <TextReveal delay={600}>
+                unforgettable.
+              </TextReveal>
+            </span>
+          </div>
+        </div>
+
+        {/* Two columns */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20">
+          {/* Left — Contact info */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="md:col-span-4"
+          >
+            <div className="md:sticky md:top-32">
+              <div className="space-y-8">
+                {/* Email */}
+                <div>
+                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
+                    EMAIL
+                  </span>
+                  <a
+                    href="mailto:auralytics.in@gmail.com"
+                    className="text-[18px] font-[family-name:var(--font-display)] text-[var(--text-primary)] underline-slide hover:text-[var(--accent-amber)] transition-colors duration-300"
+                  >
+                    auralytics.in@gmail.com
+                  </a>
+                </div>
+
+                {/* Phone */}
+                <div>
+                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
+                    WHATSAPP
+                  </span>
+                  <a
+                    href="https://wa.me/919602669096?text=Hello%20Auralytics%20Team!%20I'd%20like%20to%20discuss%20a%20project."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[18px] font-[family-name:var(--font-display)] text-[var(--text-primary)] underline-slide hover:text-[var(--accent-amber)] transition-colors duration-300"
+                  >
+                    +91 9602669096
+                  </a>
+                </div>
+
+                {/* Location */}
+                <div>
+                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
+                    LOCATION
+                  </span>
+                  <p className="text-body">
+                    Jaipur, India
+                    <br />
+                    Available globally
+                  </p>
+                </div>
+
+                {/* Social */}
+                <div>
+                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-3">
+                    CONNECT
+                  </span>
+                  <div className="flex flex-col gap-2">
+                    <a
+                      href="https://github.com/anshulbhrdwaj/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-body hover:text-[var(--accent-amber)] transition-colors duration-300"
+                    >
+                      GitHub — Umang
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="opacity-40">
+                        <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/company/auralytics-in"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-body hover:text-[var(--accent-amber)] transition-colors duration-300"
+                    >
+                      LinkedIn — Both
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="opacity-40">
+                        <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Response time */}
+                <div className="pt-4 border-t border-[var(--border)]">
+                  <p className="text-label text-[var(--text-dim)] text-[10px]">
+                    RESPONSE WITHIN 24 HOURS
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right — Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="md:col-span-8"
+          >
+            <ContactForm />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
