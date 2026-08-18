@@ -134,7 +134,7 @@ export default function Hero() {
   useEffect(() => setMounted(true), []);
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 md:px-10 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 md:px-10 pt-28 md:pt-32 overflow-hidden">
       <ParticleCanvas />
 
       {/* Radial glow */}

@@ -40,6 +40,11 @@ export const metadata: Metadata = {
   },
   description:
     "Auralytics is a high-performance software engineering studio by Umang Bhardwaj & Ria Sekhri. We build apps, web applications, custom software, and SaaS platforms.",
+  icons: {
+    icon: "/favicon-transparent.png",
+    shortcut: "/favicon-transparent.png",
+    apple: "/logo-transparent.png",
+  },
   keywords: [
     "Web Apps",
     "SaaS Development",

@@ -53,22 +53,18 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
-        <nav className="mx-auto max-w-[1400px] flex items-center justify-between px-6 md:px-10 h-[72px]">
-          {/* Logo + Wordmark */}
+        <nav className="mx-auto max-w-[1400px] flex items-center justify-between px-6 md:px-10 h-[88px] md:h-[96px]">
           <Link
             href="/"
-            className="flex items-center gap-2.5 group"
+            className="flex items-center group py-1"
           >
             <Image
-              src="/images/logo.png"
-              alt="Auralytics"
-              width={32}
-              height={32}
-              className="w-7 h-7 md:w-8 md:h-8 transition-transform duration-300 group-hover:scale-110"
+              src="/logo-transparent.png"
+              alt="Logo"
+              width={1000}
+              height={1000}
+              className="w-26 h-16 md:w-40 md:h-20 object-cover transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-[family-name:var(--font-display)] text-[var(--text-primary)] font-bold text-[14px] md:text-[15px] tracking-[0.12em] uppercase group-hover:text-[var(--accent-amber)] transition-colors duration-300">
-              AURALYTICS
-            </span>
           </Link>
 
           {/* Desktop Nav */}

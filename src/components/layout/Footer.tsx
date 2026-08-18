@@ -36,17 +36,14 @@ export default function Footer() {
             transition={{ duration: 0.6 }}
             className="md:col-span-5"
           >
-            <Link href="/" className="flex items-center gap-2.5 mb-5 group">
+            <Link href="/" className="inline-block mb-5 group">
               <Image
-                src="/images/logo.png"
-                alt="Auralytics"
-                width={28}
-                height={28}
-                className="w-7 h-7 transition-transform duration-300 group-hover:scale-110"
+                src="/logo-transparent.png"
+                alt="Logo"
+                width={64}
+                height={64}
+                className="w-12 h-12 md:w-14 md:h-14 object-contain transition-transform duration-300 group-hover:scale-105"
               />
-              <span className="font-[family-name:var(--font-body)] text-[var(--text-primary)] font-bold text-[14px] tracking-[0.12em] uppercase group-hover:text-[var(--accent-amber)] transition-colors duration-300">
-                Auralytics
-              </span>
             </Link>
             <p className="text-body max-w-xs mb-6">
               Software & App Development studio by Umang Bhardwaj & Ria Sekhri. We build apps, webapps, software & SaaS.
