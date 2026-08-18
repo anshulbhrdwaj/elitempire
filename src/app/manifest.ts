@@ -2,13 +2,13 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Auralytics | Digital Product & Growth Studio',
+    name: 'Auralytics | Apps, Web Apps, Software & SaaS Studio',
     short_name: 'Auralytics',
-    description: 'We build digital products and marketing systems that compound.',
+    description: 'We build apps, web applications, custom software, and SaaS platforms.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0A0A0B',
-    theme_color: '#D3AF37',
+    theme_color: '#A855F7',
     icons: [
       {
         src: '/favicon.ico',

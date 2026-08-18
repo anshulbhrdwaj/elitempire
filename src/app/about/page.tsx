@@ -4,10 +4,10 @@ import AboutContent from "./AboutContent";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Meet Umang Bhardwaj (Developer) and Ria Sekhri (Marketer) — the duo behind Auralytics. We build digital products and marketing systems that compound.",
+    "Meet Umang Bhardwaj and Ria Sekhri — the engineering & design duo behind Auralytics. We build apps, webapps, software, and SaaS platforms.",
   openGraph: {
     title: "About Us | Auralytics",
-    description: "Meet the duo behind Auralytics: Umang Bhardwaj and Ria Sekhri. We build digital products and marketing systems that scale.",
+    description: "Meet the duo behind Auralytics: Umang Bhardwaj and Ria Sekhri. We build apps, webapps, software, and SaaS platforms.",
     url: "https://auralytics.in/about",
   },
 };

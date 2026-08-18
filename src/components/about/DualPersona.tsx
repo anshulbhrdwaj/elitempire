@@ -26,23 +26,23 @@ const team = [
   },
   {
     name: "Ria Sekhri",
-    role: "Growth Marketer",
+    role: "UI/UX & Product Designer",
     color: "var(--accent-blue)",
     story: [
-      "Ria didn't start in marketing — she started in numbers. A background in analytics gave her the superpower that most marketers lack: the ability to know, not guess, what's working.",
-      "She's built growth engines for D2C brands, SaaS platforms, and service businesses across India. From zero-to-one organic strategies to scaling paid media profitably, her playbook isn't borrowed from Twitter threads — it's tested with real rupees.",
-      "Where most marketers chase vanity metrics, Ria optimizes for the metric that matters: revenue per effort-hour. She builds systems — automated funnels, attribution models, content engines — that compound while she sleeps.",
+      "Ria approaches design like engineering — focused on clarity, user flow, and interaction mechanics. Every pixel served has a function, every animation serves feedback.",
+      "She has designed intuitive interfaces for complex SaaS platforms, consumer web apps, and enterprise software systems. Her design systems ensure applications scale without visual or architectural bloat.",
+      "Where many designers chase superficial aesthetic trends, Ria designs for task efficiency and user delight. She builds component libraries and design tokens that developers love integrating into codebase architectures.",
     ],
     tools: [
-      "Google Ads / Meta Ads",
-      "GA4 / GTM",
-      "Ahrefs / Semrush",
-      "HubSpot / Mailchimp",
-      "Figma / Canva",
-      "Python / SQL for analytics",
+      "Figma / FigJam",
+      "Design Systems & Tokens",
+      "Prototyping & Wireframing",
+      "User Research & Flows",
+      "Tailwind CSS & UI Libraries",
+      "Mobile UX & App Design",
     ],
     approach:
-      "Data-driven, but not data-paralyzed. Every campaign has a hypothesis. Every hypothesis gets tested. Every test gets documented. It's not creativity OR analytics — it's creativity THROUGH analytics.",
+      "User-first, system-guided. Every interface begins with user journey mapping before pixels are laid down. Design isn't decor — it's the interface of function.",
   },
 ];
 

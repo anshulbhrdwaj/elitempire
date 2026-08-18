@@ -12,37 +12,36 @@ const services = [
         <line x1="14" y1="4" x2="10" y2="20" />
       </svg>
     ),
-    title: "Web Development",
-    description: "Full-stack apps built with React, Next.js, Node.js. From SaaS to PWAs — engineered for scale.",
-    tags: ["React", "Next.js", "Node.js", "PostgreSQL"],
+    title: "Web Apps & SaaS",
+    description: "High-performance web apps, multi-tenant SaaS platforms, and cloud applications built with React, Next.js, and TypeScript.",
+    tags: ["React", "Next.js", "SaaS", "TypeScript"],
     span: "col-span-6 lg:col-span-4",
     height: "min-h-[280px] md:min-h-[320px]",
   },
   {
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 20V10" />
-        <path d="M18 20V4" />
-        <path d="M6 20v-4" />
+        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+        <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth="2" />
       </svg>
     ),
-    title: "Growth Marketing",
-    description: "SEO, paid media, and content systems that compound. Not campaigns — machines.",
-    tags: ["SEO", "Paid Ads", "Analytics", "CRO"],
+    title: "Mobile Apps & Software",
+    description: "Native and cross-platform mobile apps, progressive web applications, and custom software tools engineered for speed.",
+    tags: ["React Native", "iOS / Android", "PWA", "Software"],
     span: "col-span-6 lg:col-span-4",
     height: "min-h-[280px] md:min-h-[320px]",
   },
   {
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-        <circle cx="8.5" cy="8.5" r="1.5" />
-        <polyline points="21 15 16 10 5 21" />
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+        <line x1="12" y1="22.08" x2="12" y2="12" />
       </svg>
     ),
-    title: "UI/UX Design",
-    description: "Interfaces that convert. From wireframes to pixel-perfect — every interaction is deliberate.",
-    tags: ["Figma", "Prototyping", "Design Systems"],
+    title: "Systems & Architecture",
+    description: "Robust backend infrastructure, REST/GraphQL APIs, real-time data pipelines, and scalable database systems.",
+    tags: ["Node.js", "APIs", "PostgreSQL", "Cloud Infra"],
     span: "col-span-12 lg:col-span-4",
     height: "min-h-[280px] md:min-h-[320px]",
   },

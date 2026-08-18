@@ -4,7 +4,7 @@ import ContactContent from "./ContactContent";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with Auralytics. Ready to build a high-converting web app or marketing system? Start a project with us today.",
+    "Get in touch with Auralytics. Ready to build a web app, mobile app, software, or SaaS platform? Start a project with us today.",
   openGraph: {
     title: "Contact Us | Auralytics",
     description: "Get in touch with Auralytics. Let's build something unforgettable together.",

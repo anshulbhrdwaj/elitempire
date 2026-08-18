@@ -9,22 +9,23 @@
 /* Fonts loaded via next/font in layout.tsx */
 
 :root {
-  /* Colors — derived from gold accent */
+  /* Colors — derived from logo purple gradient */
   --bg: #0A0A0B;
   --surface: #110E14;
   --surface-elevated: #1A1520;
   --border: #221D28;
-  --border-light: rgba(211, 175, 55, 0.06);
+  --border-light: rgba(168, 85, 247, 0.06);
   --text-primary: #F2F0EB;
   --text-muted: #7B7490;
   --text-dim: #3D3650;
-  --accent-amber: #D3AF37;
-  --accent-amber-dim: rgba(211, 175, 55, 0.15);
-  --accent-blue: #E6CA65;
-  --accent-blue-dim: rgba(230, 202, 101, 0.15);
+  --accent-amber: #A855F7;
+  --accent-amber-dim: rgba(168, 85, 247, 0.15);
+  --accent-blue: #C084FC;
+  --accent-blue-dim: rgba(192, 132, 252, 0.15);
 
-  /* Typography — DM Sans (body), Canterbury (display), JetBrains Mono (mono) */
-  --font-display: var(--font-canterbury), 'Canterbury', serif;
+  /* Typography — DM Sans (body), Outfit & Canterbury (display), JetBrains Mono (mono) */
+  --font-display: var(--font-outfit), 'Outfit', sans-serif;
+  --font-accent-display: var(--font-canterbury), 'Canterbury', serif;
   --font-body: var(--font-dm-sans), 'system-ui', sans-serif;
   --font-mono: var(--font-jetbrains-mono), 'Menlo', monospace;
 
@@ -85,37 +86,37 @@ body {
 
 /* --- Typography System --- */
 
-/* Display — Canterbury for headlines */
+/* Display — Outfit & Canterbury for headlines */
 .text-display-xl {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(56px, 8vw, 130px);
   line-height: 0.92;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
 .text-display-lg {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(40px, 6vw, 96px);
   line-height: 0.95;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
 .text-display-md {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(28px, 4vw, 68px);
   line-height: 1.0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
 .text-display-sm {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(24px, 3vw, 48px);
   line-height: 1.05;
   color: var(--text-primary);
@@ -123,7 +124,7 @@ body {
 
 /* Accent — Highlighted accent text */
 .text-accent {
-  font-family: var(--font-display);
+  font-family: var(--font-accent-display);
   font-weight: 400;
   font-size: inherit;
   line-height: inherit;
@@ -352,8 +353,8 @@ body {
 /* Grid lines pattern */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(211, 175, 55, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(211, 175, 55, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(168, 85, 247, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 

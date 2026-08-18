@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { DM_Sans, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -20,6 +20,13 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
 const canterbury = localFont({
   src: "../../public/fonts/Canterbury.ttf",
   variable: "--font-canterbury",
@@ -28,18 +35,18 @@ const canterbury = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Auralytics | Digital Product & Growth Studio",
+    default: "Auralytics | Apps, Web Apps, Software & SaaS Studio",
     template: "%s | Auralytics",
   },
   description:
-    "Auralytics is an Awwwards-winning level development and marketing studio by Umang Bhardwaj & Ria Sekhri. We build high-performance SaaS, web applications, and growth marketing systems that scale.",
+    "Auralytics is a high-performance software engineering studio by Umang Bhardwaj & Ria Sekhri. We build apps, web applications, custom software, and SaaS platforms.",
   keywords: [
-    "Web Development",
-    "Growth Marketing",
+    "Web Apps",
+    "SaaS Development",
+    "Mobile Apps",
+    "Software Engineering",
     "Next.js Agency",
     "Digital Studio",
-    "SaaS Development",
-    "SEO Agency India",
     "React Native Development",
     "UI/UX Design",
     "Umang Bhardwaj",
@@ -59,12 +66,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://auralytics.in",
-    title: "Auralytics | Digital Product & Growth Studio",
-    description: "We build digital products and marketing systems that compound.",
+    title: "Auralytics | Apps, Web Apps, Software & SaaS Studio",
+    description: "We build apps, web applications, custom software, and SaaS platforms.",
     siteName: "Auralytics",
     images: [
       {
-        url: "/og-image.jpg", // Create an OG image in public folder later
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Auralytics Studio Preview",
@@ -73,8 +80,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Auralytics | Digital Product & Growth Studio",
-    description: "We build digital products and marketing systems that compound.",
+    title: "Auralytics | Apps, Web Apps, Software & SaaS Studio",
+    description: "We build apps, web applications, custom software, and SaaS platforms.",
     images: ["/og-image.jpg"],
     creator: "@auralytics",
   },
@@ -102,7 +109,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`antialiased ${dmSans.variable} ${jetbrainsMono.variable} ${canterbury.variable}`}
+      className={`antialiased ${dmSans.variable} ${jetbrainsMono.variable} ${outfit.variable} ${canterbury.variable}`}
     >
       <body className="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden">
         <SmoothScroll>

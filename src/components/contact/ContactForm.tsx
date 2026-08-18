@@ -5,9 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
 
 const projectTypes = [
-  "Development",
-  "Marketing",
-  "Full-Service",
+  "Web Apps",
+  "Mobile Apps",
+  "SaaS Platform",
+  "Enterprise Software",
   "Other",
 ];
 

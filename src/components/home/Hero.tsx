@@ -76,7 +76,7 @@ function ParticleCanvas() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(211, 175, 55, ${p.alpha})`;
+        ctx.fillStyle = `rgba(168, 85, 247, ${p.alpha})`;
         ctx.fill();
       });
 
@@ -94,7 +94,7 @@ function ParticleCanvas() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(211, 175, 55, ${(0.06 + cursorBoost) * (1 - d / 140)})`;
+            ctx.strokeStyle = `rgba(168, 85, 247, ${(0.06 + cursorBoost) * (1 - d / 140)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -139,7 +139,7 @@ export default function Hero() {
 
       {/* Radial glow */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(211, 175, 55, 0.06) 0%, transparent 70%)"
+        background: "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(168, 85, 247, 0.06) 0%, transparent 70%)"
       }} />
 
       <div className="relative z-10 max-w-4xl">
@@ -158,8 +158,10 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
           className="text-display-xl mb-6"
         >
-          Elite is not a title,<br />
-          <span className="text-accent">But a Standard.</span>
+          <span className="block text-[0.55em] sm:text-[0.6em] md:text-[0.65em] font-medium tracking-tight text-[var(--text-primary)]/90 mb-1 sm:mb-2">
+            Elite is not a title,
+          </span>
+          <span className="text-accent block">But a Standard.</span>
         </motion.h1>
 
         <motion.p
@@ -168,8 +170,8 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="text-body-lg max-w-lg mx-auto mb-10"
         >
-          Digital products. Marketing systems.
-          The architecture behind brands people remember.
+          Apps. Web Apps. Software. SaaS.
+          The architecture behind digital products people depend on.
         </motion.p>
 
         <motion.div

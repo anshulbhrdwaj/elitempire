@@ -6,7 +6,7 @@ import { works, getWorksByService } from "@/lib/works";
 import CaseStudyCard from "@/components/work/CaseStudyCard";
 import TextReveal from "@/components/ui/TextReveal";
 
-const filters = ["All", "Development", "Marketing", "Full-Service"];
+const filters = ["All", "Web Apps", "SaaS", "Software"];
 
 export default function WorkPage() {
   const [activeFilter, setActiveFilter] = useState("All");

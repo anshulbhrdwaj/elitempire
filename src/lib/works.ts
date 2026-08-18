@@ -4,7 +4,7 @@ export interface CaseStudy {
   tagline: string;
   client: string;
   year: number;
-  services: ("Development" | "Marketing" | "Full-Service")[];
+  services: ("Web Apps" | "SaaS" | "Software")[];
   coverImage: string;
   accentColor: string;
   challenge: string;
@@ -23,9 +23,9 @@ export const works: CaseStudy[] = [
     tagline: "Stream anything, anywhere — a PWA-powered entertainment platform",
     client: "Anyflix",
     year: 2025,
-    services: ["Development"],
+    services: ["Web Apps", "SaaS"],
     coverImage: "/works/anyflix.jpg",
-    accentColor: "#D3AF37",
+    accentColor: "#A855F7",
     liveUrl: "https://anyflix-frontend.vercel.app/",
     challenge:
       "Build a progressive web app that delivers a native-like streaming experience across all devices. The platform needed offline support, instant loading, and a cinematic dark UI — all while running entirely in the browser without an app store listing.",
@@ -78,7 +78,7 @@ export const works: CaseStudy[] = [
     tagline: "A coming-of-age love story brought to life on the web",
     client: "Aashray (Author)",
     year: 2025,
-    services: ["Full-Service"],
+    services: ["Web Apps"],
     coverImage: "/works/kaash.jpg",
     accentColor: "#F472B6",
     liveUrl: "https://aashrayabhishek.in",
@@ -101,7 +101,7 @@ export const works: CaseStudy[] = [
           "Integrated a full Chapter One reading experience on the site, with elegant typography and reading-optimized line heights to hook visitors.",
       },
       {
-        step: "Launch & Marketing",
+        step: "Launch & Deployment",
         description:
           "Set up launch offer mechanics, Instagram integration (@Aashray.y), newsletter signup, and SEO targeting 'Indian coming-of-age novels' keywords.",
       },
@@ -133,7 +133,7 @@ export const works: CaseStudy[] = [
     tagline: "Practice management SaaS that lets psychologists focus on patients, not paperwork",
     client: "Psychiartist",
     year: 2026,
-    services: ["Full-Service"],
+    services: ["SaaS", "Software"],
     coverImage: "/works/psychdesk.jpg",
     accentColor: "#34D399",
     liveUrl: "https://psychiartist.vercel.app",
@@ -188,7 +188,7 @@ export const works: CaseStudy[] = [
     tagline: "Self-drive car rental platform with textured, editorial design",
     client: "Renterra",
     year: 2025,
-    services: ["Development"],
+    services: ["Web Apps"],
     coverImage: "/works/renterra.jpg",
     accentColor: "#FBBF24",
     liveUrl: "https://renterra.vercel.app/",
@@ -242,7 +242,7 @@ export const works: CaseStudy[] = [
     tagline: "India's fast-growing Solar EPC delivering clean energy & TOPCon technology",
     client: "Paa Solar (Ekchakra Group)",
     year: 2026,
-    services: ["Full-Service"],
+    services: ["Web Apps", "Software"],
     coverImage: "/works/paasolar.jpg",
     accentColor: "#10B981",
     liveUrl: "https://www.paasolar.com/",
@@ -297,7 +297,7 @@ export const works: CaseStudy[] = [
     tagline: "AI-powered real estate platform with market analysis & property insights",
     client: "Homely",
     year: 2025,
-    services: ["Development"],
+    services: ["Web Apps", "SaaS"],
     coverImage: "/works/homely.jpg",
     accentColor: "#60A5FA",
     liveUrl: "https://homely-app-seven.vercel.app/",

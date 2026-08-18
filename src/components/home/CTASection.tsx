@@ -51,7 +51,7 @@ export default function CTASection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-body-lg max-w-lg mx-auto mb-10"
         >
-          Whether you need a full product build, a marketing engine, or both — 
+          Whether you need a web app, mobile app, custom software, or SaaS platform — 
           we&apos;re ready. Book a free discovery call and let&apos;s talk.
         </motion.p>
 

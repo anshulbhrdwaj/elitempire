@@ -8,17 +8,17 @@ import TextReveal from "@/components/ui/TextReveal";
 const team = [
   {
     name: "Ria Sekhri",
-    role: "GROWTH MARKETER",
-    roleColor: "#E6CA65",
-    bio: "Systems thinker in a world of campaigns. Ria builds marketing machines — attribution models, content engines, paid media strategies — that don't just perform, they compound.",
-    skills: ["SEO", "Paid Media", "Brand Strategy", "Analytics", "CRO", "Content"],
+    role: "UI/UX & PRODUCT ENGINEER",
+    roleColor: "#C084FC",
+    bio: "Architect of intuitive digital interfaces. Ria designs pixel-perfect web apps, SaaS platforms, and seamless software interfaces engineered for maximum user engagement.",
+    skills: ["UI/UX", "Product Design", "Figma", "Design Systems", "Web Apps", "Mobile UX"],
     link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/auralytics-in" },
     side: "left" as const,
   },
   {
     name: "Umang Bhardwaj",
     role: "FULL-STACK DEVELOPER",
-    roleColor: "#D3AF37",
+    roleColor: "#A855F7",
     bio: "Architect of invisible systems. Umang builds digital infrastructure that scales — from real-time dashboards to elegant SaaS platforms that enterprises depend on. Every architecture decision serves the next three years.",
     skills: ["React", "Next.js", "Node.js", "PostgreSQL", "DevOps", "TypeScript"],
     link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/auralytics-in" },
@@ -147,10 +147,10 @@ export default function TeamSection() {
 
           {/* GTA-style gradient overlays */}
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-[var(--surface)]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#E6CA65]/5 via-transparent to-[#D3AF37]/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#C084FC]/5 via-transparent to-[#A855F7]/5 pointer-events-none" />
 
           {/* Neon glow accents */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#E6CA65] via-transparent to-[#D3AF37] opacity-40 rounded-b-[var(--radius-xl)]" />
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#C084FC] via-transparent to-[#A855F7] opacity-40 rounded-b-[var(--radius-xl)]" />
 
           {/* Floating cards */}
           <FloatingChartCard />
@@ -164,8 +164,8 @@ export default function TeamSection() {
               transition={{ duration: 0.6, delay: 0.8 }}
               viewport={{ once: true }}
             >
-              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[#E6CA65] uppercase tracking-[0.2em] block mb-1">
-                Growth Marketer
+              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[#C084FC] uppercase tracking-[0.2em] block mb-1">
+                UI/UX & Product Engineer
               </span>
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
                 Ria
@@ -183,7 +183,7 @@ export default function TeamSection() {
               transition={{ duration: 0.6, delay: 0.9 }}
               viewport={{ once: true }}
             >
-              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[#D3AF37] uppercase tracking-[0.2em] block mb-1">
+              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[#A855F7] uppercase tracking-[0.2em] block mb-1">
                 Full-Stack Developer
               </span>
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
