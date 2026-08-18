@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       images: [
         {
-          url: "/og-image.jpg",
+          url: "/logo-transparent.png",
           width: 1200,
           height: 630,
           alt: `${project.title} Case Study Preview`,
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       card: "summary_large_image",
       title: `${project.title} | Elitempire Case Study`,
       description: project.tagline,
-      images: ["/og-image.jpg"],
+      images: ["/logo-transparent.png"],
     },
   };
 }

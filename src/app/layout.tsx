@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     siteName: "Elitempire",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/logo-transparent.png",
         width: 1200,
         height: 630,
         alt: "Elitempire Studio Preview",
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Elitempire | Apps, Web Apps, Software & SaaS Studio",
     description: "We build apps, web applications, custom software, and SaaS platforms.",
-    images: ["/og-image.jpg"],
+    images: ["/logo-transparent.png"],
     creator: "@elitempire",
   },
   robots: {
