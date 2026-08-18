@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Auralytics | Apps, Web Apps, Software & SaaS Studio',
-    short_name: 'Auralytics',
+    name: 'Elitempire | Apps, Web Apps, Software & SaaS Studio',
+    short_name: 'Elitempire',
     description: 'We build apps, web applications, custom software, and SaaS platforms.',
     start_url: '/',
     display: 'standalone',

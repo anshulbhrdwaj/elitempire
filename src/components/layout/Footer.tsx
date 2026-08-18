@@ -13,7 +13,7 @@ const footerLinks = {
   ],
   Connect: [
     { label: "GitHub", href: "https://github.com/anshulbhrdwaj/", external: true },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/auralytics-in", external: true },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/elitempire-in", external: true },
     { label: "Instagram", href: "https://instagram.com", external: true },
   ],
 };
@@ -102,13 +102,13 @@ export default function Footer() {
           >
             <h4 className="text-label text-[var(--text-dim)] mb-5">Get in touch</h4>
             <a
-              href="mailto:auralytics.in@gmail.com"
+              href="mailto:elitempire.in@gmail.com"
               className="text-body text-[14px] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors duration-300 underline-slide block mb-2"
             >
-              auralytics.in@gmail.com
+              elitempire.in@gmail.com
             </a>
             <a
-              href="https://wa.me/919602669096?text=Hello%20Auralytics%20Team!%20I'd%20like%20to%20discuss%20a%20project."
+              href="https://wa.me/919602669096?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="text-body text-[14px] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors duration-300 underline-slide block mb-4"
@@ -128,10 +128,10 @@ export default function Footer() {
       <div className="border-t border-[var(--border)] px-6 md:px-10">
         <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between py-5 gap-3">
           <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] tracking-[0.08em]">
-            © {new Date().getFullYear()} Auralytics. All rights reserved.
+            © {new Date().getFullYear()} Elitempire. All rights reserved.
           </p>
           <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] tracking-[0.08em]">
-            Designed & built by Auralytics
+            Designed & built by Elitempire
           </p>
         </div>
       </div>

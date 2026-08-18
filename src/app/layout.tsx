@@ -35,11 +35,11 @@ const canterbury = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Auralytics | Apps, Web Apps, Software & SaaS Studio",
-    template: "%s | Auralytics",
+    default: "Elitempire | Apps, Web Apps, Software & SaaS Studio",
+    template: "%s | Elitempire",
   },
   description:
-    "Auralytics is a high-performance software engineering studio by Umang Bhardwaj & Ria Sekhri. We build apps, web applications, custom software, and SaaS platforms.",
+    "Elitempire is a high-performance software engineering studio by Umang Bhardwaj & Ria Sekhri. We build apps, web applications, custom software, and SaaS platforms.",
   icons: {
     icon: "/favicon-transparent.png",
     shortcut: "/favicon-transparent.png",
@@ -58,37 +58,37 @@ export const metadata: Metadata = {
     "Ria Sekhri",
   ],
   authors: [
-    { name: "Umang Bhardwaj", url: "https://auralytics.in/team" },
-    { name: "Ria Sekhri", url: "https://auralytics.in/team" },
+    { name: "Umang Bhardwaj", url: "https://elitempire.in/team" },
+    { name: "Ria Sekhri", url: "https://elitempire.in/team" },
   ],
-  creator: "Auralytics",
-  publisher: "Auralytics Studio",
-  metadataBase: new URL("https://auralytics.in"),
+  creator: "Elitempire",
+  publisher: "Elitempire Studio",
+  metadataBase: new URL("https://elitempire.in"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://auralytics.in",
-    title: "Auralytics | Apps, Web Apps, Software & SaaS Studio",
+    url: "https://elitempire.in",
+    title: "Elitempire | Apps, Web Apps, Software & SaaS Studio",
     description: "We build apps, web applications, custom software, and SaaS platforms.",
-    siteName: "Auralytics",
+    siteName: "Elitempire",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Auralytics Studio Preview",
+        alt: "Elitempire Studio Preview",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Auralytics | Apps, Web Apps, Software & SaaS Studio",
+    title: "Elitempire | Apps, Web Apps, Software & SaaS Studio",
     description: "We build apps, web applications, custom software, and SaaS platforms.",
     images: ["/og-image.jpg"],
-    creator: "@auralytics",
+    creator: "@elitempire",
   },
   robots: {
     index: true,

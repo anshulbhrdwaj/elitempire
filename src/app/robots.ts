@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/private/', '/api/'],
     },
-    sitemap: 'https://auralytics.in/sitemap.xml',
+    sitemap: 'https://elitempire.in/sitemap.xml',
   };
 }

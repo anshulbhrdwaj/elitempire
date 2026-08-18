@@ -12,7 +12,7 @@ const team = [
     roleColor: "#C084FC",
     bio: "Architect of intuitive digital interfaces. Ria designs pixel-perfect web apps, SaaS platforms, and seamless software interfaces engineered for maximum user engagement.",
     skills: ["UI/UX", "Product Design", "Figma", "Design Systems", "Web Apps", "Mobile UX"],
-    link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/auralytics-in" },
+    link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/elitempire-in" },
     side: "left" as const,
   },
   {
@@ -21,7 +21,7 @@ const team = [
     roleColor: "#A855F7",
     bio: "Architect of invisible systems. Umang builds digital infrastructure that scales — from real-time dashboards to elegant SaaS platforms that enterprises depend on. Every architecture decision serves the next three years.",
     skills: ["React", "Next.js", "Node.js", "PostgreSQL", "DevOps", "TypeScript"],
-    link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/auralytics-in" },
+    link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/elitempire-in" },
     side: "right" as const,
   },
 ];
@@ -137,7 +137,7 @@ export default function TeamSection() {
           <div className="absolute inset-0">
             <Image
               src="/images/us1.png"
-              alt="Ria Sekhri and Umang Bhardwaj — the Auralytics team"
+              alt="Ria Sekhri and Umang Bhardwaj — the Elitempire team"
               fill
               priority
               className="object-contain object-bottom"

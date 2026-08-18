@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { works } from '@/lib/works';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://auralytics.in';
+  const baseUrl = 'https://elitempire.in';
 
   // Base routes
   const routes = [

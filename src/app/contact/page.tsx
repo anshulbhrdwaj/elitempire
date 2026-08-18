@@ -4,11 +4,11 @@ import ContactContent from "./ContactContent";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with Auralytics. Ready to build a web app, mobile app, software, or SaaS platform? Start a project with us today.",
+    "Get in touch with Elitempire. Ready to build a web app, mobile app, software, or SaaS platform? Start a project with us today.",
   openGraph: {
-    title: "Contact Us | Auralytics",
-    description: "Get in touch with Auralytics. Let's build something unforgettable together.",
-    url: "https://auralytics.in/contact",
+    title: "Contact Us | Elitempire",
+    description: "Get in touch with Elitempire. Let's build something unforgettable together.",
+    url: "https://elitempire.in/contact",
   },
 };
 

@@ -11,7 +11,7 @@ const testimonials = [
     project: "Psychiartist",
   },
   {
-    quote: "Auralytics understood the emotional tone of my book before I could even explain it. The website they built made readers feel the story before they bought it.",
+    quote: "Elitempire understood the emotional tone of my book before I could even explain it. The website they built made readers feel the story before they bought it.",
     author: "Aashray",
     role: "Author, Kaash",
     project: "Kaash Book",

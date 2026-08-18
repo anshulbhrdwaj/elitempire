@@ -43,7 +43,7 @@ export default function AboutContent() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="text-display-md leading-[1.15]">
             <TextReveal stagger delay={300}>
-              Auralytics is what happens when a
+              Elitempire is what happens when a
             </TextReveal>
             <br />
             <span className="text-accent">

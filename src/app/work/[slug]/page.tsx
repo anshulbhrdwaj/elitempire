@@ -18,11 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${project.title} — Case Study`,
     description: project.tagline,
-    keywords: [...project.services, project.client, "Auralytics Case Study"],
+    keywords: [...project.services, project.client, "Elitempire Case Study"],
     openGraph: {
-      title: `${project.title} | Auralytics Case Study`,
+      title: `${project.title} | Elitempire Case Study`,
       description: project.tagline,
-      url: `https://auralytics.in/work/${project.slug}`,
+      url: `https://elitempire.in/work/${project.slug}`,
       type: "article",
       images: [
         {
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} | Auralytics Case Study`,
+      title: `${project.title} | Elitempire Case Study`,
       description: project.tagline,
       images: ["/og-image.jpg"],
     },
