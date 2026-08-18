@@ -50,11 +50,11 @@ export default function CaseStudyHero({ project }: { project: CaseStudy }) {
         </motion.a>
 
         {/* Title */}
-        <div className="text-display-xl mb-6">
+        <h1 className="text-display-xl mb-6">
           <TextReveal stagger delay={300}>
             {project.title}
           </TextReveal>
-        </div>
+        </h1>
 
         {/* Tagline */}
         <motion.p

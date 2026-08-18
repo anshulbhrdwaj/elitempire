@@ -140,7 +140,7 @@ export default function TeamSection() {
               alt="Ria Sekhri and Umang Bhardwaj — the Elitempire team"
               fill
               priority
-              className="object-contain object-bottom"
+              className="object-contain object-bottom scale-140 "
               sizes="(max-width: 768px) 100vw, 1400px"
             />
           </div>

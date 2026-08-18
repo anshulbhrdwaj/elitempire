@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import Cursor from "@/components/layout/Cursor";
 import NoiseOverlay from "@/components/ui/NoiseOverlay";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import JsonLd from "@/components/seo/JsonLd";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -46,16 +47,19 @@ export const metadata: Metadata = {
     apple: "/logo-transparent.png",
   },
   keywords: [
-    "Web Apps",
-    "SaaS Development",
-    "Mobile Apps",
-    "Software Engineering",
-    "Next.js Agency",
-    "Digital Studio",
-    "React Native Development",
-    "UI/UX Design",
+    "Elitempire",
+    "Elitempire Software Studio",
+    "Web Application Engineering",
+    "Custom SaaS Development",
+    "Mobile Application Studio",
+    "Software Engineering Agency",
+    "Next.js Development Studio",
+    "React Native Mobile Apps",
+    "Product Design & UI UX",
     "Umang Bhardwaj",
     "Ria Sekhri",
+    "Full Stack Architecture",
+    "Enterprise Software Solutions"
   ],
   authors: [
     { name: "Umang Bhardwaj", url: "https://elitempire.in/team" },
@@ -116,6 +120,9 @@ export default function RootLayout({
       lang="en"
       className={`antialiased ${dmSans.variable} ${jetbrainsMono.variable} ${outfit.variable} ${canterbury.variable}`}
     >
+      <head>
+        <JsonLd />
+      </head>
       <body className="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden">
         <SmoothScroll>
           <Cursor />

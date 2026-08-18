@@ -41,7 +41,7 @@ export default function AboutContent() {
         className="pt-40 md:pt-52 pb-20 md:pb-32 px-6 md:px-10"
       >
         <div className="max-w-4xl mx-auto text-center">
-          <div className="text-display-md leading-[1.15]">
+          <h1 className="text-display-md leading-[1.15]">
             <TextReveal stagger delay={300}>
               Elitempire is what happens when a
             </TextReveal>
@@ -55,7 +55,7 @@ export default function AboutContent() {
             <TextReveal stagger delay={900}>
               actually like each other.
             </TextReveal>
-          </div>
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}

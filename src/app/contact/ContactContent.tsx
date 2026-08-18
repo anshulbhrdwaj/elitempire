@@ -10,7 +10,7 @@ export default function ContactContent() {
       <div className="max-w-[1400px] mx-auto">
         {/* Hero text */}
         <div className="mb-16 md:mb-24">
-          <div className="text-display-lg">
+          <h1 className="text-display-lg">
             <TextReveal stagger delay={200}>
               Let&apos;s build something
             </TextReveal>
@@ -20,7 +20,7 @@ export default function ContactContent() {
                 unforgettable.
               </TextReveal>
             </span>
-          </div>
+          </h1>
         </div>
 
         {/* Two columns */}

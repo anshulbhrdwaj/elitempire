@@ -28,7 +28,7 @@ export default function WorkPage() {
           >
             CASE STUDIES
           </motion.span>
-          <div className="text-display-lg">
+          <h1 className="text-display-lg">
             <TextReveal stagger delay={200}>
               Work that
             </TextReveal>
@@ -38,7 +38,7 @@ export default function WorkPage() {
                 moves needles.
               </TextReveal>
             </span>
-          </div>
+          </h1>
         </div>
 
         {/* Filter bar */}
