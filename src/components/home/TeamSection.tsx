@@ -136,7 +136,7 @@ export default function TeamSection() {
           {/* Photo with GTA color grading */}
           <div className="absolute inset-0">
             <Image
-              src="/images/us1.png"
+              src="/images/us2.png"
               alt="Ria Sekhri and Umang Bhardwaj — the Elitempire team"
               fill
               priority
