@@ -19,9 +19,11 @@ export default function Footer() {
       { label: t("nav.contact", "Contact"), href: "/contact" },
     ],
     [t("footer.connect", "Connect")]: [
-      { label: "GitHub", href: "https://github.com/anshulbhrdwaj/", external: true },
+      { label: "Instagram", href: "https://www.instagram.com/elitempire.in/", external: true },
+      { label: "X (Twitter)", href: "https://x.com/Elitempire_", external: true },
+      { label: "Reddit", href: "https://www.reddit.com/user/elitempire/", external: true },
       { label: "LinkedIn", href: "https://www.linkedin.com/company/elitempire-in", external: true },
-      { label: "Instagram", href: "https://instagram.com", external: true },
+      { label: "GitHub", href: "https://github.com/anshulbhrdwaj/", external: true },
     ],
   };
 

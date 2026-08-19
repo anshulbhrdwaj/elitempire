@@ -74,6 +74,9 @@ export default function JsonLd() {
       ]
     },
     "sameAs": [
+      "https://www.instagram.com/elitempire.in/",
+      "https://x.com/Elitempire_",
+      "https://www.reddit.com/user/elitempire/",
       "https://www.linkedin.com/company/elitempire-in",
       "https://github.com/anshulbhrdwaj/"
     ],

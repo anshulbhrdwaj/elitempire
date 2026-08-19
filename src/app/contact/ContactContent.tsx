@@ -82,12 +82,34 @@ export default function ContactContent() {
                   </span>
                   <div className="flex flex-col gap-2">
                     <a
-                      href="https://github.com"
+                      href="https://www.instagram.com/elitempire.in/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-body hover:text-[var(--accent-amber)] transition-colors duration-300"
                     >
-                      GitHub
+                      Instagram
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="opacity-40">
+                        <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://x.com/Elitempire_"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-body hover:text-[var(--accent-amber)] transition-colors duration-300"
+                    >
+                      X (Twitter)
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="opacity-40">
+                        <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://www.reddit.com/user/elitempire/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-body hover:text-[var(--accent-amber)] transition-colors duration-300"
+                    >
+                      Reddit
                       <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="opacity-40">
                         <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
@@ -98,7 +120,18 @@ export default function ContactContent() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-body hover:text-[var(--accent-amber)] transition-colors duration-300"
                     >
-                      LinkedIn — Both
+                      LinkedIn
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="opacity-40">
+                        <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/anshulbhrdwaj/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-body hover:text-[var(--accent-amber)] transition-colors duration-300"
+                    >
+                      GitHub
                       <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="opacity-40">
                         <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
