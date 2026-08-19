@@ -84,7 +84,7 @@ export default function Cursor() {
       {/* Dot */}
       <div
         ref={dotRef}
-        className={`fixed top-0 left-0 z-[200] pointer-events-none mix-blend-difference transition-opacity duration-300 ${
+        className={`fixed top-0 left-0 z-[999999] pointer-events-none mix-blend-difference transition-opacity duration-300 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -102,7 +102,7 @@ export default function Cursor() {
       {/* Ring */}
       <div
         ref={ringRef}
-        className={`fixed top-0 left-0 z-[199] pointer-events-none transition-opacity duration-300 ${
+        className={`fixed top-0 left-0 z-[999998] pointer-events-none transition-opacity duration-300 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -121,7 +121,7 @@ export default function Cursor() {
       {cursorState === "view" && (
         <div
           ref={labelRef}
-          className="fixed top-0 left-0 z-[200] pointer-events-none"
+          className="fixed top-0 left-0 z-[999999] pointer-events-none"
         >
           <span className="text-label text-[var(--accent-amber)] text-[10px]">
             VIEW

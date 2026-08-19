@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { Locale, translations, locales, LanguageOption } from "@/i18n/translations";
+import { translations, locales, LanguageOption } from "@/i18n/translations";
 
 interface LanguageContextType {
   locale: string;
@@ -16,37 +16,35 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<string>("en");
 
   useEffect(() => {
-    // 1. Check saved locale
+    // 1. Read saved locale or cookie on mount
     try {
       const saved = localStorage.getItem("elitempire_locale");
       if (saved) {
         setLocaleState(saved);
       }
-    } catch (e) {
-      // Storage unavailable fallback
-    }
+    } catch (e) {}
 
-    // 2. Suppress unhandled extension rejections (e.g. Chrome extensions intercepting fetch)
+    // 2. Suppress unhandled Chrome extension rejections (e.g. IDM / Video Downloader)
     const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
       if (
         event.reason &&
         (event.reason.stack?.includes("chrome-extension://") ||
           event.reason.message?.includes("Failed to fetch"))
       ) {
-        event.preventDefault(); // Silence third-party extension fetch errors
+        event.preventDefault();
       }
     };
 
     window.addEventListener("unhandledrejection", handleUnhandledRejection);
 
-    // 3. Inject Google Translate script dynamically if not present
+    // 3. Inject Google Translate script if not present
     if (!document.getElementById("google-translate-script")) {
       const script = document.createElement("script");
       script.id = "google-translate-script";
       script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
       script.async = true;
       script.onerror = () => {
-        console.warn("Google Translate failed to load.");
+        console.warn("Google Translate script failed to load.");
       };
       document.body.appendChild(script);
 
@@ -56,19 +54,19 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
             new (window as any).google.translate.TranslateElement(
               {
                 pageLanguage: "en",
-                layout: (window as any).google.translate.TranslateElement.InlineLayout.SIMPLE,
                 autoDisplay: false,
               },
               "google_translate_element"
             );
 
+            // Apply saved language if any
             const savedLang = localStorage.getItem("elitempire_locale");
             if (savedLang && savedLang !== "en") {
-              setTimeout(() => triggerGoogleTranslate(savedLang), 500);
+              setTimeout(() => applyGoogleTranslate(savedLang), 300);
             }
           }
         } catch (err) {
-          console.warn("Google Translate initialization error:", err);
+          console.warn("Google Translate init error:", err);
         }
       };
     }
@@ -78,19 +76,40 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const triggerGoogleTranslate = (langCode: string) => {
+  const applyGoogleTranslate = (langCode: string) => {
     try {
       const formattedCode = langCode.toLowerCase();
-      document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${window.location.hostname}`;
-      document.cookie = `googtrans=/en/${formattedCode}; path=/;`;
+      const domain = window.location.hostname;
 
+      // Set googtrans cookie for all domain path variations
+      document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${domain}`;
+      document.cookie = `googtrans=/en/${formattedCode}; path=/;`;
+      if (domain.includes(".")) {
+        const rootDomain = "." + domain.split(".").slice(-2).join(".");
+        document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${rootDomain}`;
+      }
+
+      // Try triggering select element
       const selectEl = document.querySelector(".goog-te-combo") as HTMLSelectElement;
       if (selectEl) {
         selectEl.value = formattedCode;
         selectEl.dispatchEvent(new Event("change"));
+        selectEl.dispatchEvent(new Event("input"));
+      } else {
+        // If combo element not rendered yet, retry after short delay or reload
+        setTimeout(() => {
+          const retrySelect = document.querySelector(".goog-te-combo") as HTMLSelectElement;
+          if (retrySelect) {
+            retrySelect.value = formattedCode;
+            retrySelect.dispatchEvent(new Event("change"));
+            retrySelect.dispatchEvent(new Event("input"));
+          } else {
+            window.location.reload();
+          }
+        }, 400);
       }
     } catch (e) {
-      console.warn("Failed to set Google Translate language:", e);
+      console.warn("Failed to apply Google Translate:", e);
     }
   };
 
@@ -99,7 +118,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     try {
       localStorage.setItem("elitempire_locale", newLocale);
     } catch (e) {}
-    triggerGoogleTranslate(newLocale);
+    applyGoogleTranslate(newLocale);
   };
 
   const t = (path: string, fallback?: string): string => {
@@ -127,8 +146,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider value={{ locale, setLocale, t, availableLocales: locales }}>
-      {/* Hidden container for Google Translate widget */}
-      <div id="google_translate_element" suppressHydrationWarning style={{ display: "none" }} />
+      {/* Container for Google Translate widget */}
+      <div id="google_translate_element" suppressHydrationWarning className="hidden" />
       {children}
     </LanguageContext.Provider>
   );

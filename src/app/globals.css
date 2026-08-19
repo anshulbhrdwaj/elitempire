@@ -382,27 +382,42 @@ body {
 }
 
 /* ==========================================================================
-   Google Translate Styling Overrides
+   Google Translate Top Banner & Frame Eradication
    ========================================================================== */
-.goog-te-banner-frame.skiptranslate {
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.goog-te-banner,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-text-highlight,
+.goog-te-spinner-pos {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
 }
+
 body {
   top: 0px !important;
+  position: static !important;
 }
-.goog-te-gadget-icon {
+
+/* Hide top translate banner elements injected into body */
+body > .skiptranslate,
+.skiptranslate iframe {
   display: none !important;
 }
-.goog-te-gadget-simple {
+
+#google_translate_element {
+  display: none !important;
+}
+
+font {
   background-color: transparent !important;
-  border: none !important;
-  font-size: 12px !important;
-  color: var(--text-primary) !important;
-}
-#goog-gt-tt, .goog-te-balloon-frame {
-  display: none !important;
-}
-.goog-text-highlight {
-  background: none !important;
   box-shadow: none !important;
 }
