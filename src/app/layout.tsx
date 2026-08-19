@@ -120,12 +120,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`antialiased ${dmSans.variable} ${jetbrainsMono.variable} ${outfit.variable} ${canterbury.variable}`}
     >
       <head>
         <JsonLd />
       </head>
-      <body className="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden">
+      <body className="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden" suppressHydrationWarning>
         <LanguageProvider>
           <SmoothScroll>
             <Cursor />
