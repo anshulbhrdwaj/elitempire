@@ -110,6 +110,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { LanguageProvider } from "@/context/LanguageContext";
+
 export default function RootLayout({
   children,
 }: {
@@ -124,13 +126,15 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body className="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden">
-        <SmoothScroll>
-          <Cursor />
-          <NoiseOverlay />
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-        </SmoothScroll>
+        <LanguageProvider>
+          <SmoothScroll>
+            <Cursor />
+            <NoiseOverlay />
+            <Navbar />
+            <main className="min-h-screen">{children}</main>
+            <Footer />
+          </SmoothScroll>
+        </LanguageProvider>
       </body>
     </html>
   );

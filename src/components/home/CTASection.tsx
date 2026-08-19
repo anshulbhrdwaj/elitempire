@@ -67,7 +67,7 @@ export default function CTASection() {
               <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </MagneticButton>
-          <MagneticButton variant="outlined" href="https://wa.me/919602669096?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project." size="lg">
+          <MagneticButton variant="outlined" href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project." size="lg">
             Chat on WhatsApp
           </MagneticButton>
         </motion.div>

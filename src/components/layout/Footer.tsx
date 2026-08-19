@@ -4,23 +4,26 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-
-const footerLinks = {
-  Navigation: [
-    { label: "Work", href: "/work" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
-  ],
-  Connect: [
-    { label: "GitHub", href: "https://github.com/anshulbhrdwaj/", external: true },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/elitempire-in", external: true },
-    { label: "Instagram", href: "https://instagram.com", external: true },
-  ],
-};
+import { useLanguage } from "@/context/LanguageContext";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
 export default function Footer() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-5%" });
+  const { t } = useLanguage();
+
+  const footerLinks = {
+    [t("footer.navigation", "Navigation")]: [
+      { label: t("nav.work", "Work"), href: "/work" },
+      { label: t("nav.about", "About"), href: "/about" },
+      { label: t("nav.contact", "Contact"), href: "/contact" },
+    ],
+    [t("footer.connect", "Connect")]: [
+      { label: "GitHub", href: "https://github.com/anshulbhrdwaj/", external: true },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/elitempire-in", external: true },
+      { label: "Instagram", href: "https://instagram.com", external: true },
+    ],
+  };
 
   return (
     <footer
@@ -46,11 +49,11 @@ export default function Footer() {
               />
             </Link>
             <p className="text-body max-w-xs mb-6">
-              Software & App Development studio by Umang Bhardwaj & Ria Sekhri. We build apps, webapps, software & SaaS.
+              {t("footer.tagline", "Software & App Development studio by Umang Bhardwaj & Ria Sekhri. We build apps, webapps, software & SaaS.")}
             </p>
             <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] tracking-[0.1em] uppercase">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
-              Available for projects
+              {t("footer.available", "Available for projects")}
             </div>
           </motion.div>
 
@@ -100,7 +103,9 @@ export default function Footer() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="md:col-span-3"
           >
-            <h4 className="text-label text-[var(--text-dim)] mb-5">Get in touch</h4>
+            <h4 className="text-label text-[var(--text-dim)] mb-5">
+              {t("footer.getInTouch", "Get in touch")}
+            </h4>
             <a
               href="mailto:elitempire.in@gmail.com"
               className="text-body text-[14px] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors duration-300 underline-slide block mb-2"
@@ -108,18 +113,20 @@ export default function Footer() {
               elitempire.in@gmail.com
             </a>
             <a
-              href="https://wa.me/919602669096?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
+              href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="text-body text-[14px] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors duration-300 underline-slide block mb-4"
             >
-              +91 9602669096 (WhatsApp)
+              +91 9257507337 (WhatsApp)
             </a>
-            <p className="text-body text-[13px]">
+            <p className="text-body text-[13px] mb-6">
               Jaipur, India
               <br />
               Available globally
             </p>
+
+            <LanguageSwitcher />
           </motion.div>
         </div>
       </div>
@@ -128,10 +135,10 @@ export default function Footer() {
       <div className="border-t border-[var(--border)] px-6 md:px-10">
         <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between py-5 gap-3">
           <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] tracking-[0.08em]">
-            © {new Date().getFullYear()} Elitempire. All rights reserved.
+            © {new Date().getFullYear()} Elitempire. {t("footer.rights", "All rights reserved.")}
           </p>
           <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] tracking-[0.08em]">
-            Designed & built by Elitempire
+            {t("footer.builtBy", "Designed & built by Elitempire")}
           </p>
         </div>
       </div>

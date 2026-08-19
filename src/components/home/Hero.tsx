@@ -129,8 +129,11 @@ function ParticleCanvas() {
 }
 
 
+import { useLanguage } from "@/context/LanguageContext";
+
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
+  const { t } = useLanguage();
   useEffect(() => setMounted(true), []);
 
   return (
@@ -170,8 +173,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="text-body-lg max-w-lg mx-auto mb-10"
         >
-          Apps. Web Apps. Software. SaaS.
-          The architecture behind digital products people depend on.
+          {t("hero.subtitle", "Apps. Web Apps. Software. SaaS. The architecture behind digital products people depend on.")}
         </motion.p>
 
         <motion.div
@@ -181,13 +183,13 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <MagneticButton variant="filled" href="/work">
-            View Our Work
+            {t("hero.ctaWork", "View Our Work")}
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="ml-1.5">
               <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </MagneticButton>
           <MagneticButton variant="outlined" href="/contact">
-            Start a Project
+            {t("hero.ctaContact", "Get in Touch")}
           </MagneticButton>
         </motion.div>
       </div>

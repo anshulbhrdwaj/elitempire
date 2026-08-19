@@ -3,8 +3,11 @@
 import { motion } from "framer-motion";
 import TextReveal from "@/components/ui/TextReveal";
 import ContactForm from "@/components/contact/ContactForm";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ContactContent() {
+  const { t } = useLanguage();
+
   return (
     <section className="pt-32 md:pt-44 pb-20 md:pb-32 px-6 md:px-10">
       <div className="max-w-[1400px] mx-auto">
@@ -12,12 +15,12 @@ export default function ContactContent() {
         <div className="mb-16 md:mb-24">
           <h1 className="text-display-lg">
             <TextReveal stagger delay={200}>
-              Let&apos;s build something
+              {t("contact.title", "Let's build something")}
             </TextReveal>
             <br />
             <span className="text-accent">
               <TextReveal delay={600}>
-                unforgettable.
+                {t("contact.titleAccent", "unforgettable.")}
               </TextReveal>
             </span>
           </h1>
@@ -37,7 +40,7 @@ export default function ContactContent() {
                 {/* Email */}
                 <div>
                   <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
-                    EMAIL
+                    {t("contact.emailInfo", "EMAIL")}
                   </span>
                   <a
                     href="mailto:elitempire.in@gmail.com"
@@ -50,22 +53,22 @@ export default function ContactContent() {
                 {/* Phone */}
                 <div>
                   <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
-                    WHATSAPP
+                    {t("contact.whatsappInfo", "WHATSAPP")}
                   </span>
                   <a
-                    href="https://wa.me/919602669096?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
+                    href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[18px] font-[family-name:var(--font-display)] text-[var(--text-primary)] underline-slide hover:text-[var(--accent-amber)] transition-colors duration-300"
                   >
-                    +91 9602669096
+                    +91 9257507337
                   </a>
                 </div>
 
                 {/* Location */}
                 <div>
                   <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
-                    STUDIO
+                    {t("contact.studioInfo", "STUDIO")}
                   </span>
                   <p className="text-[16px] text-[var(--text-muted)] font-[family-name:var(--font-body)]">
                     New Delhi & Bengaluru, India
@@ -75,7 +78,7 @@ export default function ContactContent() {
                 {/* Socials */}
                 <div>
                   <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
-                    SOCIAL
+                    {t("contact.socialInfo", "SOCIAL")}
                   </span>
                   <div className="flex flex-col gap-2">
                     <a
@@ -106,7 +109,7 @@ export default function ContactContent() {
                 {/* Response time */}
                 <div className="pt-4 border-t border-[var(--border)]">
                   <p className="text-label text-[var(--text-dim)] text-[10px]">
-                    RESPONSE WITHIN 24 HOURS
+                    {t("contact.responseTime", "RESPONSE WITHIN 24 HOURS")}
                   </p>
                 </div>
               </div>

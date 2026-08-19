@@ -1,37 +1,110 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { useLanguage } from "@/context/LanguageContext";
 
-const projectTypes = [
-  "Web Apps",
-  "Mobile Apps",
-  "SaaS Platform",
-  "Enterprise Software",
-  "Other",
+const defaultProjectTypes = [
+  { key: "webApps", label: "Web Apps" },
+  { key: "mobileApps", label: "Mobile Apps" },
+  { key: "saasPlatform", label: "SaaS Platform" },
+  { key: "enterpriseSoftware", label: "Enterprise Software" },
+  { key: "other", label: "Other" },
 ];
 
-const budgetRanges = ["<5L", "5-15L", "15-50L", "50L+"];
+interface CurrencyOption {
+  code: string;
+  symbol: string;
+  label: string;
+  presets: string[];
+}
+
+const currencies: CurrencyOption[] = [
+  { code: "USD", symbol: "$", label: "USD ($)", presets: ["< $5k", "$5k - $15k", "$15k - $50k", "$50k+"] },
+  { code: "EUR", symbol: "€", label: "EUR (€)", presets: ["< €5k", "€5k - €15k", "€15k - €50k", "€50k+"] },
+  { code: "GBP", symbol: "£", label: "GBP (£)", presets: ["< £5k", "£5k - £15k", "£15k - £50k", "£50k+"] },
+  { code: "INR", symbol: "₹", label: "INR (₹)", presets: ["< ₹5L", "₹5L - ₹15L", "₹15L - ₹50L", "₹50L+"] },
+  { code: "AED", symbol: "AED", label: "AED", presets: ["< 15k AED", "15k - 50k AED", "50k - 150k AED", "150k+ AED"] },
+  { code: "CAD", symbol: "CAD$", label: "CAD ($)", presets: ["< $5k CAD", "$5k - $15k CAD", "$15k - $50k CAD", "$50k+ CAD"] },
+  { code: "AUD", symbol: "AUD$", label: "AUD ($)", presets: ["< $5k AUD", "$5k - $15k AUD", "$15k - $50k AUD", "$50k+ AUD"] },
+];
 
 export default function ContactForm() {
+  const { t } = useLanguage();
   const [formState, setFormState] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [selectedProjectTypes, setSelectedProjectTypes] = useState<string[]>([]);
+  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyOption>(currencies[0]); // Default USD
+  const [selectedPreset, setSelectedPreset] = useState<string>("");
+  const [customBudget, setCustomBudget] = useState<string>("");
+  const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    projectType: "",
-    budget: "",
     message: "",
   });
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
+  const toggleProjectType = (typeLabel: string) => {
+    setSelectedProjectTypes((prev) =>
+      prev.includes(typeLabel)
+        ? prev.filter((item) => item !== typeLabel)
+        : [...prev, typeLabel]
+    );
+  };
+
+  const handleCurrencyChange = (curr: CurrencyOption) => {
+    setSelectedCurrency(curr);
+    setSelectedPreset("");
+    setCustomBudget("");
+  };
+
+  const getFinalBudget = (): string => {
+    if (isCustomMode) {
+      return customBudget ? `${selectedCurrency.code} ${selectedCurrency.symbol}${customBudget}` : "";
+    }
+    return selectedPreset;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormState("sending");
+    setErrorMessage("");
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    setFormState("success");
+    try {
+      const finalBudget = getFinalBudget();
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        projectType: selectedProjectTypes.join(", "),
+        budget: finalBudget,
+        currency: selectedCurrency.code,
+        message: formData.message,
+      };
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        setErrorMessage(data.error || "Failed to send message. Please try again.");
+        setFormState("error");
+      } else {
+        setFormState("success");
+      }
+    } catch (err) {
+      console.error("Submission error:", err);
+      setErrorMessage("Network error. Please check your connection and try again.");
+      setFormState("error");
+    }
   };
 
   if (formState === "success") {
@@ -42,7 +115,6 @@ export default function ContactForm() {
         transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
         className="flex flex-col items-center justify-center text-center py-20"
       >
-        {/* Animated checkmark */}
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
@@ -64,16 +136,15 @@ export default function ContactForm() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
             />
           </motion.svg>
         </motion.div>
 
-        <h3 className="text-display-sm mb-3">We&apos;ll be in touch.</h3>
+        <h3 className="text-display-sm mb-3">
+          {t("contact.successTitle", "We'll be in touch.")}
+        </h3>
         <p className="text-label text-[var(--text-muted)]">
-          Usually within one business day.
+          {t("contact.successDesc", "Usually within one business day.")}
         </p>
       </motion.div>
     );
@@ -90,7 +161,7 @@ export default function ContactForm() {
               : "text-[15px] top-3"
           }`}
         >
-          Name
+          {t("contact.name", "Name")}
         </label>
         <input
           type="text"
@@ -112,7 +183,7 @@ export default function ContactForm() {
               : "text-[15px] top-3"
           }`}
         >
-          Email
+          {t("contact.email", "Email")}
         </label>
         <input
           type="email"
@@ -125,49 +196,139 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* Project Type */}
+      {/* Project Type Multi-Select */}
       <div>
-        <span className="text-label text-[var(--text-dim)] text-[10px] block mb-3">
-          PROJECT TYPE
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {projectTypes.map((type) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => setFormData({ ...formData, projectType: type })}
-              className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full border transition-all duration-300 ${
-                formData.projectType === type
-                  ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-[var(--bg)]"
-                  : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {type}
-            </button>
-          ))}
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-label text-[var(--text-dim)] text-[10px] block">
+            {t("contact.projectTypeLabel", "PROJECT TYPE (SELECT ALL THAT APPLY)")}
+          </span>
+          {selectedProjectTypes.length > 0 && (
+            <span className="text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] font-semibold">
+              {selectedProjectTypes.length} {t("contact.multiSelectHint", "selected")}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap gap-2.5">
+          {defaultProjectTypes.map((pt) => {
+            const translatedLabel = t(`projects.${pt.key}`, pt.label);
+            const isSelected = selectedProjectTypes.includes(translatedLabel);
+
+            return (
+              <button
+                key={pt.key}
+                type="button"
+                onClick={() => toggleProjectType(translatedLabel)}
+                className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full border transition-all duration-300 flex items-center gap-1.5 ${
+                  isSelected
+                    ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-[var(--bg)] font-semibold shadow-md"
+                    : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {isSelected && (
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+                {translatedLabel}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Budget */}
+      {/* Currency & Budget Section */}
       <div>
-        <span className="text-label text-[var(--text-dim)] text-[10px] block mb-3">
-          BUDGET RANGE
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {budgetRanges.map((range) => (
+        {/* Currency Selector */}
+        <div className="mb-4">
+          <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
+            SELECT CURRENCY
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {currencies.map((curr) => (
+              <button
+                key={curr.code}
+                type="button"
+                onClick={() => handleCurrencyChange(curr)}
+                className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-lg border transition-all duration-300 ${
+                  selectedCurrency.code === curr.code
+                    ? "border-[var(--accent-amber)] bg-[var(--accent-amber)]/15 text-[var(--accent-amber)] font-bold"
+                    : "border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--text-muted)]"
+                }`}
+              >
+                {curr.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Budget Range Presets */}
+        <div>
+          <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2.5">
+            {t("contact.budgetLabel", "BUDGET RANGE")} ({selectedCurrency.code})
+          </span>
+
+          <div className="flex flex-wrap gap-2">
+            {selectedCurrency.presets.map((preset) => {
+              const isSelected = !isCustomMode && selectedPreset === preset;
+              return (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => {
+                    setSelectedPreset(preset);
+                    setIsCustomMode(false);
+                  }}
+                  className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full border transition-all duration-300 ${
+                    isSelected
+                      ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-[var(--bg)] font-semibold shadow-md"
+                      : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {preset}
+                </button>
+              );
+            })}
+
+            {/* Custom Budget Toggle Button */}
             <button
-              key={range}
               type="button"
-              onClick={() => setFormData({ ...formData, budget: range })}
+              onClick={() => {
+                setIsCustomMode(true);
+                setSelectedPreset("");
+              }}
               className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full border transition-all duration-300 ${
-                formData.budget === range
-                  ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-[var(--bg)]"
+                isCustomMode
+                  ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-[var(--bg)] font-semibold shadow-md"
                   : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
-              ₹{range}
+              + Custom Amount
             </button>
-          ))}
+          </div>
+
+          {/* Custom Budget Amount Input */}
+          {isCustomMode && (
+            <motion.div
+              initial={{ opacity: 0, y: -5 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-4 relative"
+            >
+              <div className="flex items-center gap-3 bg-[var(--surface-elevated)] border border-[var(--border)] rounded-xl px-4 py-2.5">
+                <span className="text-xs font-[family-name:var(--font-mono)] text-[var(--accent-amber)] font-bold">
+                  {selectedCurrency.code} ({selectedCurrency.symbol})
+                </span>
+                <input
+                  type="text"
+                  placeholder={`Enter budget (e.g. 10,000 - 25,000)`}
+                  value={customBudget}
+                  onChange={(e) => setCustomBudget(e.target.value)}
+                  className="w-full bg-transparent text-[14px] text-[var(--text-primary)] outline-none placeholder-[var(--text-dim)]"
+                  autoFocus
+                />
+              </div>
+            </motion.div>
+          )}
         </div>
       </div>
 
@@ -180,7 +341,7 @@ export default function ContactForm() {
               : "text-[15px] top-3"
           }`}
         >
-          Tell us about your project
+          {t("contact.messageLabel", "Tell us about your project")}
         </label>
         <textarea
           required
@@ -192,6 +353,17 @@ export default function ContactForm() {
           className="w-full bg-transparent border-b border-[var(--border)] focus:border-[var(--accent-amber)] text-[var(--text-primary)] text-[15px] py-3 outline-none transition-colors duration-300 resize-none"
         />
       </div>
+
+      {/* Error Feedback */}
+      {formState === "error" && errorMessage && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm"
+        >
+          {errorMessage}
+        </motion.div>
+      )}
 
       {/* Submit */}
       <div className="pt-4">
@@ -206,11 +378,11 @@ export default function ContactForm() {
                 <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" className="opacity-25" />
                 <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="opacity-75" />
               </svg>
-              Sending...
+              {t("contact.sending", "Sending...")}
             </span>
           ) : (
             <span className="flex items-center gap-2">
-              Send Message
+              {t("contact.sendButton", "Send Message")}
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

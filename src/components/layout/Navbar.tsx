@@ -7,16 +7,20 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
 
-const navLinks = [
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { label: t("nav.work", "Work"), href: "/work" },
+    { label: t("nav.about", "About"), href: "/about" },
+    { label: t("nav.contact", "Contact"), href: "/contact" },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,7 +57,7 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
-        <nav className="mx-auto max-w-[1400px] flex items-center justify-between px-6 md:px-10 h-[88px] md:h-[96px]">
+        <nav className="relative mx-auto max-w-[1400px] flex items-center justify-between px-6 md:px-10 h-[88px] md:h-[96px]">
           <Link
             href="/"
             className="flex items-center group py-1"
@@ -67,8 +71,8 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-10">
+          {/* Desktop Nav — Perfectly Centered */}
+          <div className="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -86,14 +90,17 @@ export default function Navbar() {
 
           {/* Right side */}
           <div className="hidden md:flex items-center gap-5">
+            {/* Language Switcher */}
+            <LanguageSwitcher />
+
             {/* Availability pill */}
             <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] tracking-[0.1em] uppercase">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
-              Available for projects
+              {t("nav.available", "Available for projects")}
             </div>
 
             <MagneticButton variant="outlined" href="/contact" size="sm">
-              <span>Let&apos;s Talk</span>
+              <span>{t("nav.talk", "Let's Talk")}</span>
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="ml-1">
                 <path
                   d="M1 11L11 1M11 1H3M11 1V9"
@@ -175,10 +182,12 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 30 }}
                 transition={{ duration: 0.5, delay: 0.3, ease: [0.76, 0, 0.24, 1] }}
+                className="flex flex-col items-center gap-4 mt-6"
               >
-                <div className="flex items-center gap-2 text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] mt-8">
+                <LanguageSwitcher />
+                <div className="flex items-center gap-2 text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-muted)]">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
-                  Available for projects
+                  {t("nav.available", "Available for projects")}
                 </div>
               </motion.div>
             </nav>
