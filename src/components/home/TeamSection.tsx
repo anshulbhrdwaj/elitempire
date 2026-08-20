@@ -164,7 +164,7 @@ export default function TeamSection() {
               transition={{ duration: 0.6, delay: 0.8 }}
               viewport={{ once: true }}
             >
-              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[#C084FC] uppercase tracking-[0.2em] block mb-1">
+              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] uppercase tracking-[0.2em] block mb-1">
                 UI/UX & Product Engineer
               </span>
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
@@ -183,7 +183,7 @@ export default function TeamSection() {
               transition={{ duration: 0.6, delay: 0.9 }}
               viewport={{ once: true }}
             >
-              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[#A855F7] uppercase tracking-[0.2em] block mb-1">
+              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] uppercase tracking-[0.2em] block mb-1">
                 Full-Stack Developer
               </span>
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
