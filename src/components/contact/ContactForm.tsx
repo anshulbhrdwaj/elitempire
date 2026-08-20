@@ -113,13 +113,13 @@ export default function ContactForm() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-        className="flex flex-col items-center justify-center text-center py-20"
+        className="flex flex-col items-center justify-center text-center py-16 px-6 bg-[var(--surface-elevated)] rounded-2xl border border-[var(--border)]"
       >
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 200 }}
-          className="w-16 h-16 rounded-full border-2 border-emerald-400 flex items-center justify-center mb-8"
+          className="w-16 h-16 rounded-full border-2 border-emerald-400 flex items-center justify-center mb-6"
         >
           <motion.svg
             width="24"
@@ -143,29 +143,49 @@ export default function ContactForm() {
         <h3 className="text-display-sm mb-3">
           {t("contact.successTitle", "We'll be in touch.")}
         </h3>
-        <p className="text-label text-[var(--text-muted)]">
-          {t("contact.successDesc", "Usually within one business day.")}
+        <p className="text-body text-[14px] text-[var(--text-muted)] max-w-md mb-6">
+          {t("contact.successDesc", "Your project details have reached our founders directly. We'll review your scope and get back to you within 24 hours.")}
         </p>
+
+        <a
+          href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I%20just%20submitted%20a%20project%20inquiry%20on%20your%20website."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-[12px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-5 py-2.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition-all duration-300"
+        >
+          Follow up instantly on WhatsApp →
+        </a>
       </motion.div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form
+      id="inquiry-form"
+      name="project-inquiry"
+      aria-label="Project Inquiry Contact Form"
+      onSubmit={handleSubmit}
+      className="space-y-8"
+    >
       {/* Name */}
       <div className="relative">
         <label
+          htmlFor="client-name"
           className={`absolute left-0 transition-all duration-300 text-[var(--text-muted)] pointer-events-none ${
             focusedField === "name" || formData.name
               ? "text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.15em] -top-2 text-[var(--accent-amber)]"
               : "text-[15px] top-3"
           }`}
         >
-          {t("contact.name", "Name")}
+          {t("contact.name", "Your Name / Company")}
         </label>
         <input
+          id="client-name"
+          name="name"
           type="text"
           required
+          autoComplete="name"
+          aria-required="true"
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           onFocus={() => setFocusedField("name")}
@@ -177,17 +197,22 @@ export default function ContactForm() {
       {/* Email */}
       <div className="relative">
         <label
+          htmlFor="client-email"
           className={`absolute left-0 transition-all duration-300 text-[var(--text-muted)] pointer-events-none ${
             focusedField === "email" || formData.email
               ? "text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.15em] -top-2 text-[var(--accent-amber)]"
               : "text-[15px] top-3"
           }`}
         >
-          {t("contact.email", "Email")}
+          {t("contact.email", "Work Email Address")}
         </label>
         <input
+          id="client-email"
+          name="email"
           type="email"
           required
+          autoComplete="email"
+          aria-required="true"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           onFocus={() => setFocusedField("email")}
@@ -200,7 +225,7 @@ export default function ContactForm() {
       <div>
         <div className="flex items-center justify-between mb-3">
           <span className="text-label text-[var(--text-dim)] text-[10px] block">
-            {t("contact.projectTypeLabel", "PROJECT TYPE (SELECT ALL THAT APPLY)")}
+            {t("contact.projectTypeLabel", "PROJECT SCOPE (SELECT ALL THAT APPLY)")}
           </span>
           {selectedProjectTypes.length > 0 && (
             <span className="text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] font-semibold">
@@ -218,11 +243,12 @@ export default function ContactForm() {
               <button
                 key={pt.key}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => toggleProjectType(translatedLabel)}
                 className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full border transition-all duration-300 flex items-center gap-1.5 ${
                   isSelected
                     ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-[var(--bg)] font-semibold shadow-md"
-                    : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--surface)]"
                 }`}
               >
                 {isSelected && (
@@ -242,18 +268,19 @@ export default function ContactForm() {
         {/* Currency Selector */}
         <div className="mb-4">
           <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2">
-            SELECT CURRENCY
+            TARGET CURRENCY
           </span>
           <div className="flex flex-wrap gap-2">
             {currencies.map((curr) => (
               <button
                 key={curr.code}
                 type="button"
+                aria-pressed={selectedCurrency.code === curr.code}
                 onClick={() => handleCurrencyChange(curr)}
                 className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-lg border transition-all duration-300 ${
                   selectedCurrency.code === curr.code
                     ? "border-[var(--accent-amber)] bg-[var(--accent-amber)]/15 text-[var(--accent-amber)] font-bold"
-                    : "border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--text-muted)]"
+                    : "border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--text-muted)] bg-[var(--surface)]"
                 }`}
               >
                 {curr.label}
@@ -265,7 +292,7 @@ export default function ContactForm() {
         {/* Budget Range Presets */}
         <div>
           <span className="text-label text-[var(--text-dim)] text-[10px] block mb-2.5">
-            {t("contact.budgetLabel", "BUDGET RANGE")} ({selectedCurrency.code})
+            {t("contact.budgetLabel", "ESTIMATED BUDGET")} ({selectedCurrency.code})
           </span>
 
           <div className="flex flex-wrap gap-2">
@@ -275,6 +302,7 @@ export default function ContactForm() {
                 <button
                   key={preset}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => {
                     setSelectedPreset(preset);
                     setIsCustomMode(false);
@@ -282,7 +310,7 @@ export default function ContactForm() {
                   className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full border transition-all duration-300 ${
                     isSelected
                       ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-[var(--bg)] font-semibold shadow-md"
-                      : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--surface)]"
                   }`}
                 >
                   {preset}
@@ -293,6 +321,7 @@ export default function ContactForm() {
             {/* Custom Budget Toggle Button */}
             <button
               type="button"
+              aria-pressed={isCustomMode}
               onClick={() => {
                 setIsCustomMode(true);
                 setSelectedPreset("");
@@ -300,7 +329,7 @@ export default function ContactForm() {
               className={`text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full border transition-all duration-300 ${
                 isCustomMode
                   ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-[var(--bg)] font-semibold shadow-md"
-                  : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--surface)]"
               }`}
             >
               + Custom Amount
@@ -335,16 +364,20 @@ export default function ContactForm() {
       {/* Message */}
       <div className="relative">
         <label
+          htmlFor="client-message"
           className={`absolute left-0 transition-all duration-300 text-[var(--text-muted)] pointer-events-none ${
             focusedField === "message" || formData.message
               ? "text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.15em] -top-2 text-[var(--accent-amber)]"
               : "text-[15px] top-3"
           }`}
         >
-          {t("contact.messageLabel", "Tell us about your project")}
+          {t("contact.messageLabel", "Tell us about your product goals, timeline, or scope")}
         </label>
         <textarea
+          id="client-message"
+          name="message"
           required
+          aria-required="true"
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           onFocus={() => setFocusedField("message")}
@@ -365,8 +398,8 @@ export default function ContactForm() {
         </motion.div>
       )}
 
-      {/* Submit */}
-      <div className="pt-4">
+      {/* Submit & Micro Trust */}
+      <div className="pt-2 space-y-4">
         <MagneticButton
           variant="filled"
           onClick={() => {}}
@@ -378,17 +411,21 @@ export default function ContactForm() {
                 <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" className="opacity-25" />
                 <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="opacity-75" />
               </svg>
-              {t("contact.sending", "Sending...")}
+              {t("contact.sending", "Sending Inquiry...")}
             </span>
           ) : (
             <span className="flex items-center gap-2">
-              {t("contact.sendButton", "Send Message")}
+              {t("contact.sendButton", "Send Project Inquiry")}
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
           )}
         </MagneticButton>
+
+        <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] uppercase tracking-[0.08em]">
+          🔒 100% Confidential · Free Discovery Estimate · Direct Founder Communication
+        </p>
       </div>
     </form>
   );

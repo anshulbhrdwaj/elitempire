@@ -28,5 +28,7 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-# Sitemap Index
+# Sitemaps & Machine-Readable AI Context Files
 Sitemap: https://elitempire.in/sitemap.xml
+# LLM Context: https://elitempire.in/llms.txt
+# Pricing Reference: https://elitempire.in/pricing.md

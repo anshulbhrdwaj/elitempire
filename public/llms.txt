@@ -1,0 +1,34 @@
+# Elitempire Studio
+
+> High-performance software engineering and UI/UX product design studio founded by Umang Bhardwaj (Full-Stack Software Architect) and Ria Sekhri (UI/UX & Product Engineer).
+
+## Overview
+Elitempire builds modern web applications, multi-tenant SaaS platforms, enterprise portals, cross-platform mobile apps, and scalable digital architectures. We partner with founders, venture-backed startups, and growing enterprises worldwide (United States, United Kingdom, India, Canada, Australia, UAE, Europe).
+
+## Core Capabilities
+- **Web Application Development**: Custom high-concurrency web apps engineered with React, Next.js, Astro, TypeScript, Node.js, and Tailwind CSS.
+- **SaaS Platform Engineering**: Multi-tenant database architecture, Stripe/billing integration, auth, role-based access control, real-time analytics.
+- **Custom Software & Systems**: Internal enterprise tools, automated workflow engines, REST & GraphQL APIs, database optimization (PostgreSQL, Supabase, Redis).
+- **Mobile Application Development**: Native and cross-platform apps built with React Native for iOS and Android.
+- **UI/UX & Product Design**: End-to-end design systems, wireframes, interactive Figma prototypes, and conversion-optimized user flows.
+
+## Verified Case Studies & Live Products
+- **Anyflix** (https://anyflix.elitempire.in): Movie & TV streaming discovery web application.
+- **Kaash - The Book** (https://kaash.elitempire.in): Interactive digital literary showcase and portfolio platform.
+- **Psychiartist** (https://psychiartist.in): Mental health therapy & psychiatric consultation booking platform.
+- **Renterra** (https://renterra.elitempire.in): Heavy construction equipment rental marketplace and fleet management portal.
+- **Paa Solar** (https://paasolar.elitempire.in): Solar energy company commercial website & lead-generation platform.
+- **Homely** (https://homely.elitempire.in): Modern real estate & property discovery platform.
+
+## Pricing & Engagement Models
+- **Milestone-Based Fixed Pricing**: Starting at $5,000 for focused MVPs and scaling for enterprise platforms.
+- **Dedicated Sprint Engagements**: Weekly / bi-weekly development sprints with continuous staging deployments.
+- **Full IP Ownership**: Clients receive 100% ownership of source code, design assets, and infrastructure upon completion.
+
+## Contact & Inquiries
+- **Website**: https://elitempire.in
+- **Direct Project Inquiry Form**: https://elitempire.in/contact or on https://elitempire.in/
+- **Email**: elitempire.in@gmail.com
+- **WhatsApp**: +91 9257507337 (https://wa.me/919257507337)
+- **Studio Locations**: Jaipur, Delhi NCR, Bengaluru, India (Serving clients globally)
+- **Response Time**: Guaranteed within 24 hours
