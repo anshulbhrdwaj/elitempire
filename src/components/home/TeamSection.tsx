@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import TextReveal from "@/components/ui/TextReveal";
 
@@ -135,13 +134,11 @@ export default function TeamSection() {
         >
           {/* Photo with GTA color grading */}
           <div className="absolute inset-0">
-            <Image
+            <img
               src="/images/us2.png"
               alt="Ria Sekhri and Umang Bhardwaj — the Elitempire team"
-              fill
-              priority
-              className="object-contain object-bottom scale-140 "
-              sizes="(max-width: 768px) 100vw, 1400px"
+              className="w-full h-full object-contain object-bottom scale-140"
+              loading="eager"
             />
           </div>
 

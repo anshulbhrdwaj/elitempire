@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero';
+import TrustBar from '@/components/home/TrustBar';
+import Marquee from '@/components/home/Marquee';
+import Services from '@/components/home/Services';
+import WorkPreview from '@/components/home/WorkPreview';
+import Manifesto from '@/components/home/Manifesto';
+import Testimonials from '@/components/home/Testimonials';
+import TeamSection from '@/components/home/TeamSection';
+import FAQSection from '@/components/home/FAQSection';
+import CTASection from '@/components/home/CTASection';
+
+const homeKeywords = [
+  'Web Development Company',
+  'Custom Web Application Development',
+  'Hire SaaS Developers',
+  'SaaS Development Agency',
+  'Full Stack Development Studio',
+  'React and Next.js Web Apps',
+  'Custom Software Engineering Studio',
+  'MVP Development Company',
+  'Enterprise Web Application Developers',
+  'B2B SaaS Platform Development',
+  'Elitempire',
+  'Umang Bhardwaj',
+  'Ria Sekhri'
+];
+---
+
+<BaseLayout
+  title="Elitempire — Custom Web Application & SaaS Development Studio"
+  description="Hire Elitempire to design, build, and scale custom web applications, SaaS platforms, and enterprise software. Fast turnaround, clean architectures, and high-impact digital products."
+  ogTitle="Elitempire — Custom Web Application & SaaS Development Studio"
+  ogDescription="Top-tier web development and software engineering studio by Umang Bhardwaj & Ria Sekhri. We build high-converting web apps, SaaS platforms, and custom software."
+  keywords={homeKeywords}
+>
+  <Hero client:load />
+  <TrustBar client:visible />
+  <Marquee client:visible />
+  <Services client:visible />
+  <WorkPreview client:visible />
+  <Manifesto client:visible />
+  <Testimonials client:visible />
+  <TeamSection client:visible />
+  <FAQSection client:visible />
+  <CTASection client:visible />
+</BaseLayout>

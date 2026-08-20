@@ -1,23 +1,26 @@
-import { Resend } from "resend";
+import type { APIRoute } from 'astro';
+import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY || "");
+export const prerender = false;
 
-export async function POST(request: Request) {
+const resend = new Resend(import.meta.env.RESEND_API_KEY || '');
+
+export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
     const { name, email, projectType, budget, message } = body;
 
     if (!name || !email || !message) {
-      return Response.json(
-        { error: "Name, email, and message are required fields." },
-        { status: 400 }
+      return new Response(
+        JSON.stringify({ error: 'Name, email, and message are required fields.' }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
-    const safeProjectType = projectType ? escapeHtml(projectType) : "";
-    const safeBudget = budget ? escapeHtml(budget) : "";
+    const safeProjectType = projectType ? escapeHtml(projectType) : '';
+    const safeBudget = budget ? escapeHtml(budget) : '';
     const safeMessage = escapeHtml(message);
 
     // 1. Admin Email Template (Dark Theme Luxury UI)
@@ -73,7 +76,7 @@ export async function POST(request: Request) {
                                     <div style="font-size: 15px; color: #f59e0b; font-weight: 600;">${safeProjectType}</div>
                                   </div>
                                 </td>`
-                              : ""
+                              : ''
                           }
                           ${
                             safeBudget
@@ -83,7 +86,7 @@ export async function POST(request: Request) {
                                     <div style="font-size: 15px; color: #10b981; font-weight: 600;">${safeBudget}</div>
                                   </div>
                                 </td>`
-                              : ""
+                              : ''
                           }
                         </tr>
                       </table>
@@ -143,7 +146,7 @@ export async function POST(request: Request) {
       </html>
     `;
 
-    // 2. Customer Confirmation Email Template (Luxury Customer Welcome UI)
+    // 2. Customer Confirmation Email Template
     const customerHtml = `
       <!DOCTYPE html>
       <html lang="en">
@@ -191,14 +194,14 @@ export async function POST(request: Request) {
                             ? `<div style="margin-bottom: 12px; font-size: 14px; color: #a1a1aa;">
                                 <strong style="color: #ffffff;">Project Type:</strong> ${safeProjectType}
                               </div>`
-                            : ""
+                            : ''
                         }
                         ${
                           safeBudget
                             ? `<div style="margin-bottom: 12px; font-size: 14px; color: #a1a1aa;">
                                 <strong style="color: #ffffff;">Estimated Budget:</strong> ${safeBudget}
                               </div>`
-                            : ""
+                            : ''
                         }
                         <div style="font-size: 14px; color: #a1a1aa;">
                           <strong style="color: #ffffff;">Message:</strong>
@@ -249,48 +252,57 @@ export async function POST(request: Request) {
       </html>
     `;
 
-    // Send email to Admin (elitempire.in@gmail.com)
+    // Send email to Admin
     const adminResult = await resend.emails.send({
-      from: "Elitempire Inquiries <onboarding@resend.dev>",
-      to: ["elitempire.in@gmail.com"],
+      from: 'Elitempire Inquiries <onboarding@resend.dev>',
+      to: ['elitempire.in@gmail.com'],
       replyTo: email,
-      subject: `New Project Inquiry from ${name}${projectType ? ` [${projectType}]` : ""}`,
+      subject: `New Project Inquiry from ${name}${projectType ? ` [${projectType}]` : ''}`,
       html: adminHtml,
     });
 
-    console.log("Resend Admin Email Send Result:", JSON.stringify(adminResult));
+    console.log('Resend Admin Email Send Result:', JSON.stringify(adminResult));
 
     if (adminResult.error) {
-      console.error("Resend Admin Email Error:", adminResult.error);
-      return Response.json({ error: adminResult.error.message }, { status: 500 });
+      console.error('Resend Admin Email Error:', adminResult.error);
+      return new Response(
+        JSON.stringify({ error: adminResult.error.message }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
+      );
     }
 
     // Try sending confirmation email to Customer
     try {
       const customerResult = await resend.emails.send({
-        from: "Elitempire Studio <onboarding@resend.dev>",
+        from: 'Elitempire Studio <onboarding@resend.dev>',
         to: [email],
         subject: `We've received your inquiry - Elitempire Studio`,
         html: customerHtml,
       });
-      console.log("Resend Customer Email Send Result:", JSON.stringify(customerResult));
+      console.log('Resend Customer Email Send Result:', JSON.stringify(customerResult));
     } catch (customerError) {
-      console.warn("Customer email notice (Requires verified domain at resend.com/domains):", customerError);
+      console.warn('Customer email notice (Requires verified domain at resend.com/domains):', customerError);
     }
 
-    return Response.json({ success: true, data: adminResult.data });
+    return new Response(
+      JSON.stringify({ success: true, data: adminResult.data }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
   } catch (err: unknown) {
-    console.error("Contact API Route error:", err);
-    const errorMessage = err instanceof Error ? err.message : "Internal Server Error";
-    return Response.json({ error: errorMessage }, { status: 500 });
+    console.error('Contact API Route error:', err);
+    const errorMessage = err instanceof Error ? err.message : 'Internal Server Error';
+    return new Response(
+      JSON.stringify({ error: errorMessage }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    );
   }
-}
+};
 
 function escapeHtml(str: string): string {
   return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }

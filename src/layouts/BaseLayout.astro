@@ -1,0 +1,346 @@
+---
+import '../styles/globals.css';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import Cursor from '@/components/layout/Cursor';
+import NoiseOverlay from '@/components/ui/NoiseOverlay';
+import SmoothScroll from '@/components/layout/SmoothScroll';
+import { LanguageProvider } from '@/context/LanguageContext';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogUrl?: string;
+  ogImage?: string;
+  ogType?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  canonicalUrl?: string;
+  keywords?: string[];
+  breadcrumbs?: BreadcrumbItem[];
+  additionalSchema?: Record<string, any> | Record<string, any>[];
+}
+
+const currentUrl = Astro.url.href;
+const pathname = Astro.url.pathname;
+
+const defaultKeywords = [
+  'Web Development Company',
+  'Custom Web Application Development',
+  'Hire Web App Developers',
+  'SaaS Development Studio',
+  'Full Stack Development Agency',
+  'React and Next.js Developers',
+  'Custom Software Engineering',
+  'MVP Development for Startups',
+  'Enterprise Web Applications',
+  'UI/UX Product Design',
+  'Elitempire',
+  'Umang Bhardwaj',
+  'Ria Sekhri',
+];
+
+const {
+  title = 'Elitempire — Custom Web Application & SaaS Development Studio',
+  description = 'Hire Elitempire to design, engineer, and deploy high-performance web applications, scalable SaaS platforms, and enterprise software. Delivered by Umang Bhardwaj & Ria Sekhri.',
+  ogTitle,
+  ogDescription,
+  ogUrl = currentUrl,
+  ogImage = 'https://elitempire.in/logo-transparent.png',
+  ogType = 'website',
+  twitterTitle,
+  twitterDescription,
+  canonicalUrl = currentUrl,
+  keywords = defaultKeywords,
+  breadcrumbs = [],
+  additionalSchema,
+} = Astro.props;
+
+const finalOgTitle = ogTitle || title;
+const finalOgDescription = ogDescription || description;
+const finalTwitterTitle = twitterTitle || finalOgTitle;
+const finalTwitterDescription = twitterDescription || finalOgDescription;
+
+const professionalServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": ["ProfessionalService", "Organization"],
+  "@id": "https://elitempire.in/#organization",
+  "name": "Elitempire",
+  "alternateName": [
+    "Elitempire Studio",
+    "Elitempire Software Studio",
+    "Elitempire Web Development"
+  ],
+  "url": "https://elitempire.in",
+  "logo": "https://elitempire.in/logo-transparent.png",
+  "image": "https://elitempire.in/logo-transparent.png",
+  "description": "Elitempire is a premier software engineering studio building high-performance web applications, custom SaaS platforms, and scalable digital architectures for global startups and enterprises.",
+  "email": "elitempire.in@gmail.com",
+  "telephone": "+919257507337",
+  "priceRange": "$$$$",
+  "currenciesAccepted": "USD, EUR, GBP, INR, AED, CAD, AUD",
+  "paymentAccepted": "Wire Transfer, Credit Card, Stripe, Milestone Escrow",
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "Umang Bhardwaj",
+      "jobTitle": "Full-Stack Software Architect & Co-Founder",
+      "url": "https://github.com/anshulbhrdwaj/",
+      "sameAs": [
+        "https://github.com/anshulbhrdwaj/",
+        "https://www.linkedin.com/company/elitempire-in"
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Ria Sekhri",
+      "jobTitle": "UI/UX & Product Engineer & Co-Founder",
+      "sameAs": [
+        "https://www.linkedin.com/company/elitempire-in"
+      ]
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Jaipur",
+    "addressRegion": "Rajasthan / Delhi NCR / Bengaluru",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "26.9124",
+    "longitude": "75.7873"
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "Global" },
+    { "@type": "Country", "name": "United States" },
+    { "@type": "Country", "name": "United Kingdom" },
+    { "@type": "Country", "name": "India" },
+    { "@type": "Country", "name": "Canada" },
+    { "@type": "Country", "name": "Australia" },
+    { "@type": "Country", "name": "United Arab Emirates" },
+    { "@type": "Country", "name": "Germany" },
+    { "@type": "Country", "name": "Singapore" }
+  ],
+  "knowsLanguage": ["English", "Hindi"],
+  "knowsAbout": [
+    "Web Application Development",
+    "SaaS Platform Architecture",
+    "Custom Software Engineering",
+    "React / Next.js Development",
+    "Full-Stack TypeScript Development",
+    "Node.js Backend Systems",
+    "PostgreSQL & Database Engineering",
+    "Mobile Application Development (React Native)",
+    "UI/UX Design Systems & Figma",
+    "Cloud Infrastructure (Vercel, AWS, Cloudflare)",
+    "REST & GraphQL API Architecture",
+    "Performance & SEO Optimization"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Full-Cycle Web Development & Engineering Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom Web Application Development",
+          "description": "High-performance, secure, and responsive web applications built with React, Next.js, and TypeScript.",
+          "provider": { "@id": "https://elitempire.in/#organization" }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Multi-Tenant SaaS Platform Engineering",
+          "description": "End-to-end SaaS architecture from MVP prototype to enterprise scale with billing, authentication, and multi-tenancy.",
+          "provider": { "@id": "https://elitempire.in/#organization" }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom Software & Enterprise Systems",
+          "description": "Custom internal tools, workflow automation systems, admin portals, and high-concurrency database backends.",
+          "provider": { "@id": "https://elitempire.in/#organization" }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile Application Engineering",
+          "description": "Cross-platform iOS and Android mobile apps engineered with React Native and native integrations.",
+          "provider": { "@id": "https://elitempire.in/#organization" }
+        }
+      }
+    ]
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+919257507337",
+    "contactType": "sales",
+    "email": "elitempire.in@gmail.com",
+    "availableLanguage": ["English", "Hindi"]
+  },
+  "sameAs": [
+    "https://www.instagram.com/elitempire.in/",
+    "https://x.com/Elitempire_",
+    "https://www.reddit.com/user/elitempire/",
+    "https://www.linkedin.com/company/elitempire-in",
+    "https://github.com/anshulbhrdwaj/"
+  ]
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://elitempire.in/#website",
+  "url": "https://elitempire.in",
+  "name": "Elitempire",
+  "alternateName": "Elitempire Web Development & Software Studio",
+  "description": "Top-rated custom web application, SaaS engineering, and full-stack software development studio.",
+  "publisher": { "@id": "https://elitempire.in/#organization" },
+  "inLanguage": "en-US"
+};
+
+// Generate BreadcrumbList schema if breadcrumbs are provided or derive from path
+const breadcrumbItems = breadcrumbs.length > 0
+  ? breadcrumbs
+  : pathname !== '/'
+    ? [
+        { name: 'Home', url: 'https://elitempire.in/' },
+        {
+          name: pathname.replace(/^\//, '').split('/')[0].charAt(0).toUpperCase() + pathname.replace(/^\//, '').split('/')[0].slice(1),
+          url: `https://elitempire.in${pathname}`
+        }
+      ]
+    : [];
+
+const breadcrumbSchema = breadcrumbItems.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbItems.map((item, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "name": item.name,
+    "item": item.url
+  }))
+} : null;
+---
+
+<!doctype html>
+<html lang="en" class="antialiased scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(', ')} />
+    <meta name="author" content="Umang Bhardwaj, Ria Sekhri — Elitempire" />
+    <meta name="creator" content="Elitempire" />
+    <meta name="publisher" content="Elitempire Studio" />
+    <meta name="application-name" content="Elitempire" />
+    <meta name="category" content="Web Development, Software Engineering, SaaS Studio" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Geo Meta Tags for Local & Global SEO -->
+    <meta name="geo.region" content="IN-RJ" />
+    <meta name="geo.placename" content="Jaipur, Delhi NCR, Bengaluru" />
+    <meta name="geo.position" content="26.9124;75.7873" />
+    <meta name="ICBM" content="26.9124, 75.7873" />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/png" href="/favicon-transparent.png" />
+    <link rel="apple-touch-icon" href="/logo-transparent.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#997950" />
+    <meta name="msapplication-TileColor" content="#0A0A0B" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:title" content={finalOgTitle} />
+    <meta property="og:description" content={finalOgDescription} />
+    <meta property="og:site_name" content="Elitempire" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Elitempire — Web Development & Software Studio" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Elitempire_" />
+    <meta name="twitter:creator" content="@Elitempire_" />
+    <meta name="twitter:title" content={finalTwitterTitle} />
+    <meta name="twitter:description" content={finalTwitterDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Elitempire — Web Development & Software Studio" />
+
+    <!-- Crawler Directives -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+    <!-- Preconnect & Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local Canterbury font -->
+    <style>
+      @font-face {
+        font-family: 'Canterbury';
+        src: url('/fonts/Canterbury.ttf') format('truetype');
+        font-display: swap;
+      }
+    </style>
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(professionalServiceSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {breadcrumbSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    )}
+    {additionalSchema && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(additionalSchema)}
+      />
+    )}
+  </head>
+  <body class="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden">
+    <LanguageProvider client:load>
+      <SmoothScroll client:load>
+        <Cursor client:load />
+        <NoiseOverlay client:load />
+        <Navbar client:load />
+        <main class="min-h-screen">
+          <slot />
+        </main>
+        <Footer client:load />
+      </SmoothScroll>
+    </LanguageProvider>
+  </body>
+</html>

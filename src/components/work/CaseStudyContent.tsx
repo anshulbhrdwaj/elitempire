@@ -2,7 +2,6 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Link from "next/link";
 import type { CaseStudy } from "@/lib/works";
 import CaseStudyHero from "@/components/work/CaseStudyHero";
 import NumberCounter from "@/components/ui/NumberCounter";
@@ -208,7 +207,7 @@ function NextProjectSection({ project }: { project: CaseStudy }) {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <Link
+          <a
             href={`/work/${project.slug}`}
             className="group inline-block"
           >
@@ -234,7 +233,7 @@ function NextProjectSection({ project }: { project: CaseStudy }) {
                 />
               </svg>
             </div>
-          </Link>
+          </a>
         </motion.div>
       </div>
     </section>

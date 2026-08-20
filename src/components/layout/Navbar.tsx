@@ -1,9 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
 
@@ -13,7 +10,7 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
+  const [pathname, setPathname] = useState("/");
   const { t } = useLanguage();
 
   const navLinks = [
@@ -21,6 +18,10 @@ export default function Navbar() {
     { label: t("nav.about", "About"), href: "/about" },
     { label: t("nav.contact", "Contact"), href: "/contact" },
   ];
+
+  useEffect(() => {
+    setPathname(window.location.pathname);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,23 +59,23 @@ export default function Navbar() {
         }`}
       >
         <nav className="relative mx-auto max-w-[1400px] flex items-center justify-between px-6 md:px-10 h-[88px] md:h-[96px]">
-          <Link
+          <a
             href="/"
             className="flex items-center group py-1"
           >
-            <Image
+            <img
               src="/logo-transparent.png"
               alt="Logo"
               width={1000}
               height={1000}
               className="w-26 h-16 md:w-40 md:h-20 object-cover transition-transform duration-300 group-hover:scale-105"
             />
-          </Link>
+          </a>
 
           {/* Desktop Nav — Perfectly Centered */}
           <div className="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link) => (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
                 className={`text-label underline-slide transition-colors duration-300 ${
@@ -84,7 +85,7 @@ export default function Navbar() {
                 }`}
               >
                 {link.label}
-              </Link>
+              </a>
             ))}
           </div>
 
@@ -164,7 +165,7 @@ export default function Navbar() {
                     ease: [0.76, 0, 0.24, 1],
                   }}
                 >
-                  <Link
+                  <a
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
                     className={`text-display-md hover:text-[var(--accent-amber)] transition-colors duration-300 ${
@@ -174,7 +175,7 @@ export default function Navbar() {
                     }`}
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </motion.div>
               ))}
               <motion.div

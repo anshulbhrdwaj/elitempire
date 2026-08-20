@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactContent from '@/components/contact/ContactContent';
+
+const contactKeywords = [
+  'Hire Web App Developers',
+  'Hire SaaS Engineers',
+  'Start Web Development Project',
+  'Web App Development Estimate',
+  'Custom Software Development Quote',
+  'Contact Elitempire Studio',
+  'Hire React Next.js Agency'
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://elitempire.in/' },
+  { name: 'Contact', url: 'https://elitempire.in/contact' },
+];
+---
+
+<BaseLayout
+  title="Hire Web App Developers | Start a Project with Elitempire"
+  description="Ready to build your next web application, SaaS platform, or custom software? Contact Elitempire for a direct discovery session and project estimate within 24 hours."
+  ogTitle="Hire Web App Developers | Start a Project with Elitempire"
+  ogDescription="Get in touch with Elitempire. Tell us about your web application or SaaS project and receive an engineering proposal within 24 hours."
+  ogUrl="https://elitempire.in/contact"
+  canonicalUrl="https://elitempire.in/contact"
+  keywords={contactKeywords}
+  breadcrumbs={breadcrumbs}
+>
+  <ContactContent client:load />
+</BaseLayout>

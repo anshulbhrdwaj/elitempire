@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -41,15 +39,15 @@ export default function Footer() {
             transition={{ duration: 0.6 }}
             className="md:col-span-5"
           >
-            <Link href="/" className="inline-block mb-5 group">
-              <Image
+            <a href="/" className="inline-block mb-5 group">
+              <img
                 src="/logo-transparent.png"
                 alt="Logo"
                 width={64}
                 height={64}
                 className="w-12 h-12 md:w-14 md:h-14 object-contain transition-transform duration-300 group-hover:scale-105"
               />
-            </Link>
+            </a>
             <p className="text-body max-w-xs mb-6">
               {t("footer.tagline", "Software & App Development studio by Umang Bhardwaj & Ria Sekhri. We build apps, webapps, software & SaaS.")}
             </p>
@@ -85,12 +83,12 @@ export default function Footer() {
                         </svg>
                       </a>
                     ) : (
-                      <Link
+                      <a
                         href={link.href}
                         className="text-body text-[13px] hover:text-[var(--accent-amber)] transition-colors duration-300"
                       >
                         {link.label}
-                      </Link>
+                      </a>
                     )}
                   </li>
                 ))}

@@ -6,7 +6,8 @@
    Fonts: DM Sans · Instrument Serif · JetBrains Mono
    ========================================================================== */
 
-/* Fonts loaded via next/font in layout.tsx */
+/* Fonts loaded via Google Fonts <link> and @font-face in BaseLayout.astro */
+/* CSS variables for font families — referenced by next/font variable names for compatibility */
 
 :root {
   /* Colors — derived from brand #997950 (base) and #5C2C06 (letters) */
@@ -23,11 +24,17 @@
   --accent-blue: #5C2C06;
   --accent-blue-dim: rgba(92, 44, 6, 0.25);
 
+  /* Font family CSS variables (previously auto-injected by next/font) */
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', Menlo, monospace;
+  --font-outfit: 'Outfit', sans-serif;
+  --font-canterbury: 'Canterbury', serif;
+
   /* Typography — DM Sans (body), Outfit & Canterbury (display), JetBrains Mono (mono) */
-  --font-display: var(--font-outfit), 'Outfit', sans-serif;
-  --font-accent-display: var(--font-canterbury), 'Canterbury', serif;
-  --font-body: var(--font-dm-sans), 'system-ui', sans-serif;
-  --font-mono: var(--font-jetbrains-mono), 'Menlo', monospace;
+  --font-display: var(--font-outfit);
+  --font-accent-display: var(--font-canterbury);
+  --font-body: var(--font-dm-sans);
+  --font-mono: var(--font-jetbrains-mono);
 
   /* Layout */
   --grid: 1px solid rgba(255,255,255,0.04);

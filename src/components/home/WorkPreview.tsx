@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { works } from "@/lib/works";
 import TextReveal from "@/components/ui/TextReveal";
@@ -99,7 +98,7 @@ function BentoCard({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <Link
+            <a
               href={`/work/${project.slug}`}
               className="inline-flex items-center gap-1.5 text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]"
             >
@@ -107,7 +106,7 @@ function BentoCard({
               <svg width="8" height="8" viewBox="0 0 12 12" fill="none">
                 <path d="M1 6H11M11 6L7 2M11 6L7 10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </Link>
+            </a>
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -172,7 +171,7 @@ export default function WorkPreview() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="mt-10 flex justify-end"
         >
-          <Link
+          <a
             href="/work"
             className="group inline-flex items-center gap-3 text-label text-[var(--text-muted)] hover:text-[var(--accent-amber)] transition-colors duration-300"
           >
@@ -180,7 +179,7 @@ export default function WorkPreview() {
             <svg width="20" height="12" viewBox="0 0 20 12" fill="none" className="transition-transform duration-300 group-hover:translate-x-2">
               <path d="M1 6H19M19 6L14 1M19 6L14 11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </Link>
+          </a>
         </motion.div>
       </div>
     </section>

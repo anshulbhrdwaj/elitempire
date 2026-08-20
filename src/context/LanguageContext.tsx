@@ -1,7 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { translations, locales, LanguageOption } from "@/i18n/translations";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { translations, locales, type LanguageOption } from "@/i18n/translations";
 
 interface LanguageContextType {
   locale: string;
@@ -10,13 +10,42 @@ interface LanguageContextType {
   availableLocales: LanguageOption[];
 }
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const defaultTranslate = (path: string, fallback?: string, currentLocale: string = "en"): string => {
+  const keys = path.split(".");
+  let current: any = (translations as any)[currentLocale] || (translations as any)["en"];
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  for (const key of keys) {
+    if (current && typeof current === "object" && key in current) {
+      current = current[key];
+    } else {
+      let fallbackCurrent: any = (translations as any)["en"];
+      for (const fKey of keys) {
+        if (fallbackCurrent && typeof fallbackCurrent === "object" && fKey in fallbackCurrent) {
+          fallbackCurrent = fallbackCurrent[fKey];
+        } else {
+          return fallback || path;
+        }
+      }
+      return typeof fallbackCurrent === "string" ? fallbackCurrent : fallback || path;
+    }
+  }
+  return typeof current === "string" ? current : fallback || path;
+};
+
+const defaultContextValue: LanguageContextType = {
+  locale: "en",
+  setLocale: () => {},
+  t: (path: string, fallback?: string) => defaultTranslate(path, fallback, "en"),
+  availableLocales: locales,
+};
+
+const LanguageContext = createContext<LanguageContextType>(defaultContextValue);
+
+export function LanguageProvider({ children }: { children?: React.ReactNode }) {
   const [locale, setLocaleState] = useState<string>("en");
 
   useEffect(() => {
-    // 1. Read saved locale or cookie on mount
+    // 1. Read saved locale on mount
     try {
       const saved = localStorage.getItem("elitempire_locale");
       if (saved) {
@@ -24,7 +53,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       }
     } catch (e) {}
 
-    // 2. Suppress unhandled Chrome extension rejections (e.g. IDM / Video Downloader)
+    // 2. Listen to custom locale sync events across islands
+    const handleLocaleSync = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      if (customEvent.detail && customEvent.detail !== locale) {
+        setLocaleState(customEvent.detail);
+      }
+    };
+    window.addEventListener("elitempire_locale_change", handleLocaleSync);
+
+    // 3. Suppress unhandled Chrome extension rejections
     const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
       if (
         event.reason &&
@@ -34,10 +72,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         event.preventDefault();
       }
     };
-
     window.addEventListener("unhandledrejection", handleUnhandledRejection);
 
-    // 3. Inject Google Translate script if not present
+    // 4. Inject Google Translate script if not present
     if (!document.getElementById("google-translate-script")) {
       const script = document.createElement("script");
       script.id = "google-translate-script";
@@ -72,6 +109,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
 
     return () => {
+      window.removeEventListener("elitempire_locale_change", handleLocaleSync);
       window.removeEventListener("unhandledrejection", handleUnhandledRejection);
     };
   }, []);
@@ -81,7 +119,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       const formattedCode = langCode.toLowerCase();
       const domain = window.location.hostname;
 
-      // Set googtrans cookie for all domain path variations
       document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${domain}`;
       document.cookie = `googtrans=/en/${formattedCode}; path=/;`;
       if (domain.includes(".")) {
@@ -89,14 +126,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${rootDomain}`;
       }
 
-      // Try triggering select element
       const selectEl = document.querySelector(".goog-te-combo") as HTMLSelectElement;
       if (selectEl) {
         selectEl.value = formattedCode;
         selectEl.dispatchEvent(new Event("change"));
         selectEl.dispatchEvent(new Event("input"));
       } else {
-        // If combo element not rendered yet, retry after short delay or reload
         setTimeout(() => {
           const retrySelect = document.querySelector(".goog-te-combo") as HTMLSelectElement;
           if (retrySelect) {
@@ -113,40 +148,21 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const setLocale = (newLocale: string) => {
+  const setLocale = useCallback((newLocale: string) => {
     setLocaleState(newLocale);
     try {
       localStorage.setItem("elitempire_locale", newLocale);
+      window.dispatchEvent(new CustomEvent("elitempire_locale_change", { detail: newLocale }));
     } catch (e) {}
     applyGoogleTranslate(newLocale);
-  };
+  }, []);
 
-  const t = (path: string, fallback?: string): string => {
-    const keys = path.split(".");
-    let current: any = translations[locale] || translations["en"];
-    
-    for (const key of keys) {
-      if (current && typeof current === "object" && key in current) {
-        current = current[key];
-      } else {
-        // Fallback to English
-        let fallbackCurrent: any = translations["en"];
-        for (const fKey of keys) {
-          if (fallbackCurrent && typeof fallbackCurrent === "object" && fKey in fallbackCurrent) {
-            fallbackCurrent = fallbackCurrent[fKey];
-          } else {
-            return fallback || path;
-          }
-        }
-        return typeof fallbackCurrent === "string" ? fallbackCurrent : fallback || path;
-      }
-    }
-    return typeof current === "string" ? current : fallback || path;
-  };
+  const t = useCallback((path: string, fallback?: string): string => {
+    return defaultTranslate(path, fallback, locale);
+  }, [locale]);
 
   return (
     <LanguageContext.Provider value={{ locale, setLocale, t, availableLocales: locales }}>
-      {/* Container for Google Translate widget */}
       <div id="google_translate_element" suppressHydrationWarning className="hidden" />
       {children}
     </LanguageContext.Provider>
@@ -155,8 +171,42 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
 export function useLanguage() {
   const context = useContext(LanguageContext);
-  if (!context) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
+  const [localLocale, setLocalLocale] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        return localStorage.getItem("elitempire_locale") || "en";
+      } catch (e) {}
+    }
+    return "en";
+  });
+
+  useEffect(() => {
+    const handleLocaleSync = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      if (customEvent.detail) {
+        setLocalLocale(customEvent.detail);
+      }
+    };
+    window.addEventListener("elitempire_locale_change", handleLocaleSync);
+    return () => window.removeEventListener("elitempire_locale_change", handleLocaleSync);
+  }, []);
+
+  if (context && context.setLocale !== defaultContextValue.setLocale) {
+    return context;
   }
-  return context;
+
+  // Island fallback when rendered independently
+  const setLocale = (newLocale: string) => {
+    try {
+      localStorage.setItem("elitempire_locale", newLocale);
+      window.dispatchEvent(new CustomEvent("elitempire_locale_change", { detail: newLocale }));
+    } catch (e) {}
+  };
+
+  return {
+    locale: localLocale,
+    setLocale,
+    t: (path: string, fallback?: string) => defaultTranslate(path, fallback, localLocale),
+    availableLocales: locales,
+  };
 }

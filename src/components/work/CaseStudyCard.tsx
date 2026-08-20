@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import type { CaseStudy } from "@/lib/works";
@@ -78,12 +77,12 @@ export default function CaseStudyCard({ project, index }: CaseStudyCardProps) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <Link
+            <a
               href={`/work/${project.slug}`}
               className="inline-flex items-center gap-1.5 text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-[var(--text-primary)] bg-[var(--bg)] px-3 py-1.5 rounded-full border border-[var(--border)] hover:text-[var(--accent-amber)] transition-colors duration-300"
             >
               Case Study
-            </Link>
+            </a>
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
