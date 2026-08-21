@@ -28,8 +28,9 @@ interface Props {
   additionalSchema?: Record<string, any> | Record<string, any>[];
 }
 
-const currentUrl = Astro.url.href;
-const pathname = Astro.url.pathname;
+const siteUrl = 'https://elitempire.in';
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '';
+const absoluteUrl = `${siteUrl}${pathname || '/'}`;
 
 const defaultKeywords = [
   'Web Development Company',
@@ -52,12 +53,12 @@ const {
   description = 'Hire Elitempire to design, engineer, and deploy high-performance web applications, scalable SaaS platforms, and enterprise software. Delivered by Umang Bhardwaj & Ria Sekhri.',
   ogTitle,
   ogDescription,
-  ogUrl = currentUrl,
+  ogUrl = absoluteUrl,
   ogImage = 'https://elitempire.in/logo-transparent.png',
   ogType = 'website',
   twitterTitle,
   twitterDescription,
-  canonicalUrl = currentUrl,
+  canonicalUrl = absoluteUrl,
   keywords = defaultKeywords,
   breadcrumbs = [],
   additionalSchema,
@@ -217,7 +218,7 @@ const websiteSchema = {
 // Generate BreadcrumbList schema if breadcrumbs are provided or derive from path
 const breadcrumbItems = breadcrumbs.length > 0
   ? breadcrumbs
-  : pathname !== '/'
+  : pathname !== ''
     ? [
         { name: 'Home', url: 'https://elitempire.in/' },
         {

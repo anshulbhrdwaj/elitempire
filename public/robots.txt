@@ -3,15 +3,29 @@ Allow: /
 Disallow: /api/
 Disallow: /private/
 
-# Major AI and Search Crawlers
 User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /private/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+User-agent: Mediapartners-Google
 Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /private/
 
 User-agent: Applebot
 Allow: /
+Disallow: /api/
+Disallow: /private/
 
 User-agent: GPTBot
 Allow: /
@@ -22,13 +36,13 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: Claude-Web
 Allow: /
 
 User-agent: anthropic-ai
 Allow: /
 
-# Sitemaps & Machine-Readable AI Context Files
 Sitemap: https://elitempire.in/sitemap.xml
-# LLM Context: https://elitempire.in/llms.txt
-# Pricing Reference: https://elitempire.in/pricing.md
