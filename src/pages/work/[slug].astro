@@ -24,7 +24,7 @@ const projectSchema = {
   "@type": "SoftwareApplication",
   "name": project.title,
   "headline": project.tagline,
-  "description": project.challenge.description,
+  "description": project.challenge,
   "applicationCategory": "WebApplication",
   "operatingSystem": "All modern browsers (Web, iOS, Android)",
   "url": project.liveUrl || `https://elitempire.in/work/${project.slug}`,
@@ -60,7 +60,7 @@ const projectSchema = {
   ogTitle={`${project.title} Case Study | Elitempire Web Development`}
   ogDescription={project.tagline}
   ogUrl={`https://elitempire.in/work/${project.slug}`}
-  ogImage="/logo-transparent.png"
+  ogImage={`https://elitempire.in${project.coverImage}`}
   twitterTitle={`${project.title} Case Study | Elitempire`}
   twitterDescription={project.tagline}
   canonicalUrl={`https://elitempire.in/work/${project.slug}`}

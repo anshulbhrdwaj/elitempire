@@ -155,17 +155,23 @@ export default function Hero() {
           RIA SEKHRI × ANSHUL BHARDWAJ
         </motion.span>
 
-        <motion.h1
+        {/* SEO H1 — visually hidden, keyword-rich for crawlers */}
+        <h1 className="sr-only">
+          Elitempire — Custom Web Application &amp; SaaS Development Studio | Hire Full-Stack Developers
+        </h1>
+
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={mounted ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.9, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
           className="text-display-xl mb-6"
+          role="presentation"
         >
           <span className="block text-[0.55em] sm:text-[0.6em] md:text-[0.65em] font-medium tracking-tight text-[var(--text-primary)]/90 mb-1 sm:mb-2">
             Elite is not a title,
           </span>
           <span className="text-accent block">But a Standard.</span>
-        </motion.h1>
+        </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}

@@ -45,22 +45,15 @@ export function LanguageProvider({ children }: { children?: React.ReactNode }) {
   const [locale, setLocaleState] = useState<string>("en");
 
   useEffect(() => {
-    // 1. Detect if client is a bot/crawler (Googlebot, Bingbot, etc.) to prevent interfering with indexing
-    const isBot =
-      typeof navigator !== "undefined" &&
-      /bot|crawler|spider|googlebot|bingbot|lighthouse|headless/i.test(navigator.userAgent || "");
+    // 1. Read saved locale on mount
+    try {
+      const saved = localStorage.getItem("elitempire_locale");
+      if (saved) {
+        setLocaleState(saved);
+      }
+    } catch (e) {}
 
-    // 2. Read saved locale on mount for human visitors
-    if (!isBot) {
-      try {
-        const saved = localStorage.getItem("elitempire_locale");
-        if (saved) {
-          setLocaleState(saved);
-        }
-      } catch (e) {}
-    }
-
-    // 3. Listen to custom locale sync events across islands
+    // 2. Listen to custom locale sync events across islands
     const handleLocaleSync = (e: Event) => {
       const customEvent = e as CustomEvent<string>;
       if (customEvent.detail && customEvent.detail !== locale) {
@@ -69,7 +62,7 @@ export function LanguageProvider({ children }: { children?: React.ReactNode }) {
     };
     window.addEventListener("elitempire_locale_change", handleLocaleSync);
 
-    // 4. Suppress unhandled extension rejections
+    // 3. Suppress unhandled Chrome extension rejections
     const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
       if (
         event.reason &&
@@ -81,8 +74,8 @@ export function LanguageProvider({ children }: { children?: React.ReactNode }) {
     };
     window.addEventListener("unhandledrejection", handleUnhandledRejection);
 
-    // 5. Inject Google Translate script only for human users (never for crawlers)
-    if (!isBot && typeof document !== "undefined" && !document.getElementById("google-translate-script")) {
+    // 4. Inject Google Translate script if not present
+    if (!document.getElementById("google-translate-script")) {
       const script = document.createElement("script");
       script.id = "google-translate-script";
       script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
@@ -145,6 +138,8 @@ export function LanguageProvider({ children }: { children?: React.ReactNode }) {
             retrySelect.value = formattedCode;
             retrySelect.dispatchEvent(new Event("change"));
             retrySelect.dispatchEvent(new Event("input"));
+          } else {
+            window.location.reload();
           }
         }, 400);
       }

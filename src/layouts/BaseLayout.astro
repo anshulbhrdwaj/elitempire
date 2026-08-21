@@ -28,9 +28,9 @@ interface Props {
   additionalSchema?: Record<string, any> | Record<string, any>[];
 }
 
-const siteUrl = 'https://elitempire.in';
-const pathname = Astro.url.pathname.replace(/\/$/, '') || '';
-const absoluteUrl = `${siteUrl}${pathname || '/'}`;
+const siteBase = 'https://elitempire.in';
+const pathname = Astro.url.pathname;
+const currentUrl = new URL(pathname, siteBase).href;
 
 const defaultKeywords = [
   'Web Development Company',
@@ -53,12 +53,12 @@ const {
   description = 'Hire Elitempire to design, engineer, and deploy high-performance web applications, scalable SaaS platforms, and enterprise software. Delivered by Umang Bhardwaj & Ria Sekhri.',
   ogTitle,
   ogDescription,
-  ogUrl = absoluteUrl,
+  ogUrl = currentUrl,
   ogImage = 'https://elitempire.in/logo-transparent.png',
   ogType = 'website',
   twitterTitle,
   twitterDescription,
-  canonicalUrl = absoluteUrl,
+  canonicalUrl = currentUrl,
   keywords = defaultKeywords,
   breadcrumbs = [],
   additionalSchema,
@@ -218,7 +218,7 @@ const websiteSchema = {
 // Generate BreadcrumbList schema if breadcrumbs are provided or derive from path
 const breadcrumbItems = breadcrumbs.length > 0
   ? breadcrumbs
-  : pathname !== ''
+  : pathname !== '/'
     ? [
         { name: 'Home', url: 'https://elitempire.in/' },
         {
@@ -343,5 +343,22 @@ const breadcrumbSchema = breadcrumbItems.length > 0 ? {
         <Footer client:load />
       </SmoothScroll>
     </LanguageProvider>
+    <noscript>
+      <div style="padding: 2rem; max-width: 800px; margin: 0 auto; font-family: system-ui, sans-serif; color: #e0d6c8; background: #0A0A0B;">
+        <h2>Elitempire — Custom Web Application & SaaS Development Studio</h2>
+        <p>We design, build, and scale high-performance web applications, SaaS platforms, and enterprise software. Founded by Umang Bhardwaj (Full-Stack Architect) and Ria Sekhri (UI/UX Product Engineer).</p>
+        <p><strong>Services:</strong> Custom Web Application Development, Multi-Tenant SaaS Platform Engineering, Mobile Application Development (React Native), Enterprise Software & Internal Tools</p>
+        <p><strong>Tech Stack:</strong> React, Next.js, Astro, TypeScript, Node.js, PostgreSQL, Vercel, AWS, Cloudflare</p>
+        <nav>
+          <ul>
+            <li><a href="/work">View Our Work & Case Studies</a></li>
+            <li><a href="/about">About Elitempire</a></li>
+            <li><a href="/contact">Hire Us — Start a Project</a></li>
+          </ul>
+        </nav>
+        <p>Contact: <a href="mailto:elitempire.in@gmail.com">elitempire.in@gmail.com</a> | <a href="https://wa.me/919257507337">+91 9257507337 (WhatsApp)</a></p>
+        <p>Based in Jaipur, India — Available globally (US, UK, Canada, Australia, UAE, Germany, Singapore)</p>
+      </div>
+    </noscript>
   </body>
 </html>
