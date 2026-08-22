@@ -35,4 +35,4 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-give the website gta 5/6 feel and use the photo of umang bhardwaj and ria sekhri located at /public/images/us1.png ria is on the left and umang is on the right, make the entire website responsive to each and every device, make the entire layout design very innovatively creative and unique like awwwards level website are
+give the website gta 5/6 feel and use the photo of ria sekhri and anshul bhardwaj located at /public/images/us1.png ria is on the left and anshul is on the right, make the entire website responsive to each and every device, make the entire layout design very innovatively creative and unique like awwwards level website are

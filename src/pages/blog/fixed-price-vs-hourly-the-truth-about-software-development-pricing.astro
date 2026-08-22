@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Fixed Price vs Hourly Software Development: The Uncomfortable Truth | Elitempire"
+  description="Hourly billing is the single biggest scam in software development. Here's what it actually costs you — and why fixed-price milestone billing protects founders."
+  ogTitle="Fixed Price vs Hourly: The Truth About Dev Agency Pricing"
+  ogDescription="When your dev agency charges by the hour, they have zero financial incentive to finish on time. We explain the math — and the alternative."
+>
+  <article class="pt-32 pb-24 px-6 md:px-10" style="position: relative; z-index: 1;">
+    <div class="max-w-[780px] mx-auto">
+
+      <div class="flex items-center gap-4 mb-8">
+        <span class="text-label text-[var(--accent-amber)]">— PRICING</span>
+        <span class="text-label text-[var(--text-dim)]">6 min read</span>
+      </div>
+
+      <h1 class="text-display-md mb-6 leading-tight">
+        Fixed Price vs Hourly:<br/>
+        <span class="text-accent">The Uncomfortable Truth About Dev Agency Pricing</span>
+      </h1>
+
+      <p class="text-body-lg text-[var(--text-muted)] mb-12 leading-relaxed">
+        Here's something no agency that charges by the hour will ever say out loud:
+        every hour your project takes longer is an hour they get paid more.
+        Think about that incentive structure for a moment.
+      </p>
+
+      <h2 class="font-[family-name:var(--font-display)] font-bold text-[var(--text-primary)] mb-4" style="font-size: clamp(22px, 3vw, 32px);">
+        The Math Nobody Shows You
+      </h2>
+      <p class="text-body text-[var(--text-muted)] mb-5 leading-relaxed">
+        You hire an agency at $80/hr. They estimate 400 hours — a $32,000 project. The estimate sounds reasonable.
+        Then real life happens: scope creep, "unexpected complexity," meetings counted as billable hours, and a junior developer learning your tech stack on your dime.
+      </p>
+      <p class="text-body text-[var(--text-muted)] mb-10 leading-relaxed">
+        By the time you reach $60,000 billed and still aren't live, the agency's incentive is clear — finish slowly.
+        Even if they're not consciously doing this, the structure rewards inefficiency. <strong class="text-[var(--text-primary)]">It is a fundamentally broken model for the client.</strong>
+      </p>
+
+      <!-- Comparison table -->
+      <div class="mb-12 rounded-[var(--radius-xl)] border border-[var(--border)] overflow-hidden">
+        <div class="grid grid-cols-3 bg-[var(--surface-elevated)] p-4 border-b border-[var(--border)]">
+          <span class="text-label text-[var(--text-dim)]">FACTOR</span>
+          <span class="text-label text-[#ff6b6b]/80]">HOURLY</span>
+          <span class="text-label text-[var(--accent-amber)]">FIXED PRICE</span>
+        </div>
+        {[
+          { factor: "Incentive to finish fast", hourly: "None", fixed: "High — we eat overruns" },
+          { factor: "Budget certainty", hourly: "Estimate only", fixed: "Guaranteed" },
+          { factor: "Scope creep risk", hourly: "Your problem", fixed: "Managed jointly" },
+          { factor: "Who benefits from delays", hourly: "The agency", fixed: "Nobody — so we don't delay" },
+          { factor: "Can you plan revenue?", hourly: "No", fixed: "Yes, exactly" },
+        ].map((row) => (
+          <div class="grid grid-cols-3 p-4 border-b border-[var(--border)] bg-[var(--surface)] last:border-b-0">
+            <p class="text-body text-[14px] text-[var(--text-muted)]">{row.factor}</p>
+            <p class="text-body text-[14px] text-[#ff6b6b]/80]">{row.hourly}</p>
+            <p class="text-body text-[14px] text-[var(--accent-amber)]">{row.fixed}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="font-[family-name:var(--font-display)] font-bold text-[var(--text-primary)] mb-4" style="font-size: clamp(22px, 3vw, 32px);">
+        How Fixed-Price Milestone Billing Works
+      </h2>
+      <p class="text-body text-[var(--text-muted)] mb-5 leading-relaxed">
+        The right fixed-price model isn't "we quote a number and disappear until delivery." That's a different kind of terrible.
+        The Elitempire model breaks every project into 2–3 week milestones, each with a specific deliverable you can test and approve before we bill for the next phase.
+      </p>
+      <p class="text-body text-[var(--text-muted)] mb-10 leading-relaxed">
+        If we underestimate a milestone, we absorb the cost. If the scope changes materially, we agree on a change order together — transparently, in writing, before a single line is written. You always know your number. Always.
+      </p>
+
+      <div class="border-l-2 border-[var(--accent-amber)] pl-6 mb-12">
+        <p class="font-[family-name:var(--font-display)] font-bold text-[var(--text-primary)] text-[20px] leading-tight">
+          "We'd been burned twice by hourly agencies. With Elitempire we knew the number on day one and hit it. That alone was worth the switch."
+        </p>
+        <p class="text-label text-[var(--accent-amber)] mt-3">— Founder, B2B SaaS, 2025</p>
+      </div>
+
+      <h2 class="font-[family-name:var(--font-display)] font-bold text-[var(--text-primary)] mb-4" style="font-size: clamp(22px, 3vw, 32px);">
+        What Fixed Price Requires From You
+      </h2>
+      <p class="text-body text-[var(--text-muted)] mb-5 leading-relaxed">
+        We need you to have a clear scope before we agree on a price. That means knowing what you're building — the core user flows, the must-have features for v1, and the success criteria.
+        If you're still in the idea stage, we'll help you with a paid discovery sprint first. Think of it as buying a map before starting the hike.
+      </p>
+      <p class="text-body text-[var(--text-muted)] mb-10 leading-relaxed">
+        If you're past that stage, you're ready. Fill out the form below and we'll have a fixed price in your inbox within 24 hours.
+      </p>
+
+      <!-- CTA -->
+      <div class="p-8 rounded-[var(--radius-xl)] border border-[var(--accent-amber)]/30 bg-[var(--accent-amber)]/6 text-center">
+        <p class="font-[family-name:var(--font-display)] font-bold text-[var(--text-primary)] text-[22px] mb-3">
+          Get a fixed-price quote today
+        </p>
+        <p class="text-body text-[var(--text-muted)] mb-6 max-w-md mx-auto">
+          Tell us what you're building. We'll send you a detailed technical breakdown and fixed price — no hourly surprises, ever.
+        </p>
+        <a href="/#inquiry" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[var(--accent-amber)] text-[var(--bg)] font-[family-name:var(--font-mono)] text-[12px] uppercase tracking-[0.12em] font-bold hover:brightness-110 transition-all duration-300">
+          Get My Fixed-Price Proposal
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+            <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+</BaseLayout>

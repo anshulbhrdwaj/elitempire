@@ -55,7 +55,7 @@ export default function CaseStudyCard({ project, index }: CaseStudyCardProps) {
         {/* Live Iframe Preview Container */}
         <div className="relative flex-1 w-full my-2 overflow-hidden rounded-xl">
           {project.liveUrl ? (
-            <IframePreview url={project.liveUrl} title={project.title} accentColor={project.accentColor} />
+            <IframePreview url={project.liveUrl} title={project.title} accentColor={project.accentColor} coverImage={project.coverImage} />
           ) : (
             <div className="w-full h-full bg-[var(--surface-elevated)] flex items-center justify-center">
               <span className="text-[12px] font-[family-name:var(--font-mono)] text-[var(--text-muted)]">

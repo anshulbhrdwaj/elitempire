@@ -13,7 +13,7 @@ const logos = [
 ];
 
 const trustStats = [
-  { value: "5+", label: "Live Products Shipped" },
+  { value: "45+", label: "Live Products Shipped" },
   { value: "100%", label: "Client Satisfaction" },
   { value: "24hr", label: "Response Time" },
   { value: "2026", label: "Actively Building" },

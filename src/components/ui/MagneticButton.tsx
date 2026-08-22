@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 interface MagneticButtonProps {
   children: React.ReactNode;
-  variant?: "filled" | "outlined";
+  variant?: "filled" | "outlined" | "primary" | "ghost";
   href?: string;
   onClick?: () => void;
   className?: string;
@@ -59,6 +59,10 @@ export default function MagneticButton({
       "bg-[var(--accent-amber)] text-[var(--bg)] border border-[var(--accent-amber)] hover:brightness-110",
     outlined:
       "bg-transparent text-[var(--accent-amber)] border border-[var(--accent-amber)] hover:bg-[var(--accent-amber)] hover:text-[var(--bg)]",
+    primary:
+      "bg-[var(--accent-amber)] text-[var(--bg)] border border-[var(--accent-amber)] hover:brightness-110",
+    ghost:
+      "bg-transparent text-[var(--text-muted)] border border-[var(--border)] hover:text-[var(--text-primary)] hover:border-[var(--text-muted)]",
   };
 
   const Tag = href ? "a" : "button";

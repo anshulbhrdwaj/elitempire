@@ -1,141 +1,189 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 
 const services = [
   {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-        <line x1="14" y1="4" x2="10" y2="20" />
-      </svg>
-    ),
+    index: "01",
     title: "Web Apps & SaaS",
-    description: "High-performance web apps, multi-tenant SaaS platforms, and cloud applications built with React, Next.js, and TypeScript.",
-    tags: ["React", "Next.js", "SaaS", "TypeScript"],
-    span: "col-span-6 lg:col-span-4",
-    height: "min-h-[280px] md:min-h-[320px]",
+    tagline: "From idea to revenue",
+    description:
+      "Multi-tenant SaaS platforms, complex dashboards, real-time applications, and B2B tools built with React, Next.js, and TypeScript. Engineered to scale from 10 to 10,000 users without rewrites.",
+    tags: ["React", "Next.js", "TypeScript", "PostgreSQL", "Multi-tenancy"],
+    color: "#4a9eff",
+    orbClass: "orb-blue",
+    stat: { val: "3.2M+", label: "Users across platforms" },
   },
   {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-        <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth="2" />
-      </svg>
-    ),
-    title: "Mobile Apps & Software",
-    description: "Native and cross-platform mobile apps, progressive web applications, and custom software tools engineered for speed.",
-    tags: ["React Native", "iOS / Android", "PWA", "Software"],
-    span: "col-span-6 lg:col-span-4",
-    height: "min-h-[280px] md:min-h-[320px]",
+    index: "02",
+    title: "Mobile & Software",
+    tagline: "Native feel. Cross-platform reach.",
+    description:
+      "React Native apps for iOS and Android. Progressive Web Apps with offline-first architecture. Custom internal tools and B2B software that eliminates operational bottlenecks.",
+    tags: ["React Native", "PWA", "iOS", "Android", "Offline-first"],
+    color: "#997950",
+    orbClass: "orb-amber",
+    stat: { val: "4.8★", label: "Average App Store rating" },
   },
   {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-        <line x1="12" y1="22.08" x2="12" y2="12" />
-      </svg>
-    ),
+    index: "03",
     title: "Systems & Architecture",
-    description: "Robust backend infrastructure, REST/GraphQL APIs, real-time data pipelines, and scalable database systems.",
-    tags: ["Node.js", "APIs", "PostgreSQL", "Cloud Infra"],
-    span: "col-span-12 lg:col-span-4",
-    height: "min-h-[280px] md:min-h-[320px]",
+    tagline: "Infrastructure that holds under pressure.",
+    description:
+      "REST and GraphQL APIs, real-time data pipelines, microservices, database architecture, and cloud deployment. We design for the load you'll have in three years, not just today.",
+    tags: ["Node.js", "GraphQL", "AWS", "Vercel", "Redis", "CI/CD"],
+    color: "#88ddaa",
+    orbClass: "orb-green",
+    stat: { val: "99.9%", label: "Uptime SLA delivered" },
   },
 ];
+
+function ServiceCard({ service, index }: { service: typeof services[0]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-10%" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 60 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.9, delay: index * 0.12, ease: [0.76, 0, 0.24, 1] }}
+      className="group relative"
+    >
+      <div
+        className="relative h-full rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface)] p-8 md:p-10 flex flex-col justify-between overflow-hidden transition-all duration-700"
+        style={{
+          "--service-color": service.color,
+        } as React.CSSProperties}
+      >
+        {/* Top accent line */}
+        <div
+          className="absolute top-0 left-0 right-0 h-px transition-all duration-700 opacity-0 group-hover:opacity-100"
+          style={{ background: `linear-gradient(90deg, transparent, ${service.color}, transparent)` }}
+        />
+
+        {/* Background glow on hover */}
+        <div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-[var(--radius-xl)]"
+          style={{ background: `radial-gradient(ellipse 60% 50% at 50% 0%, ${service.color}10 0%, transparent 70%)` }}
+        />
+
+        {/* Orbital graphic */}
+        <div className="relative w-16 h-16 mb-6">
+          <div
+            className="absolute inset-0 rounded-full border-2 opacity-30 transition-all duration-500 group-hover:opacity-70 group-hover:scale-110"
+            style={{ borderColor: service.color }}
+          />
+          <div
+            className="absolute inset-2 rounded-full border opacity-20 transition-all duration-700 group-hover:opacity-50 group-hover:rotate-45"
+            style={{ borderColor: service.color, transform: "rotate(-20deg)" }}
+          />
+          <div
+            className="absolute inset-[14px] rounded-full"
+            style={{ backgroundColor: service.color }}
+          />
+          <span
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-[family-name:var(--font-mono)] font-bold"
+            style={{ color: "#0A0A0B" }}
+          >
+            {service.index}
+          </span>
+        </div>
+
+        {/* Content */}
+        <div className="flex-1">
+          <p className="text-label mb-2" style={{ color: service.color }}>
+            {service.tagline}
+          </p>
+          <h3
+            className="font-[family-name:var(--font-display)] font-bold text-[var(--text-primary)] mb-4 leading-tight"
+            style={{ fontSize: "clamp(22px, 2.5vw, 32px)" }}
+          >
+            {service.title}
+          </h3>
+          <p className="text-body text-[14px] leading-[1.75]">{service.description}</p>
+        </div>
+
+        {/* Stat */}
+        <div
+          className="mt-6 pt-5 border-t flex items-center justify-between"
+          style={{ borderColor: `${service.color}20` }}
+        >
+          <div>
+            <div
+              className="font-[family-name:var(--font-display)] font-bold"
+              style={{ fontSize: "clamp(20px, 2vw, 26px)", color: service.color }}
+            >
+              {service.stat.val}
+            </div>
+            <div className="text-label text-[var(--text-dim)] mt-0.5">{service.stat.label}</div>
+          </div>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-1.5 justify-end max-w-[200px]">
+            {service.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] px-2 py-1 rounded-full"
+                style={{
+                  color: service.color,
+                  border: `1px solid ${service.color}30`,
+                  background: `${service.color}08`,
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Services() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-5%" });
 
   return (
-    <section ref={ref} className="py-20 md:py-28 px-4 sm:px-6 md:px-10">
+    <section ref={ref} className="relative py-24 md:py-36 px-6 md:px-10 border-t border-[var(--border)]" style={{ zIndex: 1 }}>
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
-        <div className="mb-12 md:mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-label text-[var(--accent-amber)] mb-4 block"
-          >
-            — WHAT WE DO
-          </motion.span>
-          <motion.h2
+        <div className="mb-16 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6 }}
+              className="text-label text-[var(--accent-amber)] mb-4 block"
+            >
+              — WHAT WE BUILD
+            </motion.span>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="text-display-md"
+            >
+              Three disciplines.{" "}
+              <span className="text-accent">One studio.</span>
+            </motion.h2>
+          </div>
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-display-md"
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-body text-[var(--text-muted)] max-w-sm"
           >
-            Services that we{" "}
-            <span className="text-accent">deliver.</span>
-          </motion.h2>
+            We don't offer everything. We go deep on three interconnected capabilities — and build the complete product, not just a part of it.
+          </motion.p>
         </div>
 
-        {/* Bento grid */}
-        <div className="flex flex-col lg:flex-row gap-3 md:gap-4">
+        {/* Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
           {services.map((service, i) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 0.7,
-                delay: 0.2 + i * 0.1,
-                ease: [0.76, 0, 0.24, 1],
-              }}
-              className={`${service.span} ${service.height}`}
-            >
-              <div className="group relative h-full bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-xl)] p-6 md:p-8 flex flex-col justify-between overflow-hidden hover:border-[var(--accent-amber)]/30 transition-all duration-500">
-                {/* Inset shadow for cutout depth */}
-                <div
-                  className="absolute inset-0 rounded-[var(--radius-xl)] pointer-events-none transition-all duration-500"
-                  style={{
-                    boxShadow:
-                      "inset 0 2px 20px rgba(0,0,0,0.3), inset 0 -1px 0 rgba(255,255,255,0.02)",
-                  }}
-                />
-
-                {/* Hover glow */}
-                <div
-                  className="absolute inset-0 rounded-[var(--radius-xl)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse at 50% 0%, rgba(153, 121, 80, 0.08) 0%, transparent 60%)",
-                  }}
-                />
-
-                <div className="relative z-10">
-                  {/* Icon */}
-                  <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-[var(--accent-amber-dim)] text-[var(--accent-amber)] mb-5 group-hover:bg-[var(--accent-amber)] group-hover:text-[var(--bg)] transition-all duration-400">
-                    {service.icon}
-                  </div>
-
-                  <h3 className="font-[family-name:var(--font-body)] font-bold text-[18px] md:text-[20px] text-[var(--text-primary)] mb-3">
-                    {service.title}
-                  </h3>
-
-                  <p className="text-body text-[13px] md:text-[14px]">
-                    {service.description}
-                  </p>
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mt-5 relative z-10">
-                  {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[9px] md:text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] px-3 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[var(--text-dim)] group-hover:text-[var(--text-muted)] group-hover:border-[var(--accent-amber)]/20 transition-colors duration-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+            <ServiceCard key={service.index} service={service} index={i} />
           ))}
         </div>
       </div>

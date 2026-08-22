@@ -12,76 +12,90 @@ export default function CTASection() {
     <section
       id="inquiry"
       ref={ref}
-      className="relative py-24 md:py-36 px-4 sm:px-6 md:px-10 border-t border-[var(--border)] overflow-hidden bg-[var(--bg)]"
+      className="relative py-24 md:py-36 px-4 sm:px-6 md:px-10 border-t border-[var(--border)] overflow-hidden"
+      style={{ zIndex: 1 }}
     >
-      {/* Background ambient lighting */}
-      <div className="absolute inset-0 pointer-events-none">
+      {/* Ambient glow — brightens when crystal reaches CTA state */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 70% 60% at 50% 30%, rgba(153, 121, 80, 0.09) 0%, transparent 70%)",
+              "radial-gradient(ellipse 80% 60% at 50% 100%, rgba(153, 121, 80, 0.12) 0%, transparent 65%)",
           }}
         />
-        <div className="absolute inset-0 grid-pattern opacity-15" />
+        <div className="absolute inset-0 grid-pattern opacity-10" />
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto">
-        {/* Section Header */}
-        <div className="mb-14 md:mb-20 text-center max-w-3xl mx-auto">
+        {/* Hero headline — the "climax" of the scroll story */}
+        <div className="text-center mb-14 md:mb-20 max-w-4xl mx-auto">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="text-label text-[var(--accent-amber)] mb-4 block"
+            className="text-label text-[var(--accent-amber)] mb-5 block"
           >
-            — START A PROJECT INQUIRY
+            — START A PROJECT
           </motion.span>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-display-lg mb-6 leading-tight"
-          >
-            Let&apos;s build something{" "}
-            <span className="text-accent">remarkable.</span>
-          </motion.h2>
+          <div className="overflow-hidden">
+            <motion.h2
+              initial={{ y: "110%" }}
+              animate={isInView ? { y: "0%" } : {}}
+              transition={{ duration: 1.0, delay: 0.1, ease: [0.76, 0, 0.24, 1] }}
+              className="font-[family-name:var(--font-display)] font-bold leading-[0.9] tracking-[-0.025em]"
+              style={{ fontSize: "clamp(40px, 7.5vw, 110px)" }}
+            >
+              Let&apos;s build the thing
+            </motion.h2>
+          </div>
+          <div className="overflow-hidden">
+            <motion.div
+              initial={{ y: "110%" }}
+              animate={isInView ? { y: "0%" } : {}}
+              transition={{ duration: 1.0, delay: 0.18, ease: [0.76, 0, 0.24, 1] }}
+              className="font-[family-name:var(--font-accent-display)] font-normal italic text-[var(--accent-amber)] leading-[0.9]"
+              style={{ fontSize: "clamp(40px, 7.5vw, 110px)" }}
+            >
+              people remember.
+            </motion.div>
+          </div>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-body-lg text-[var(--text-muted)] max-w-xl mx-auto"
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-body-lg text-[var(--text-muted)] max-w-lg mx-auto mt-6"
           >
-            Tell us about your upcoming web application, SaaS platform, or custom software. We'll review your goals and provide an engineering proposal within 24 hours.
+            Free discovery call. Proposal in 24 hours. No obligation. You own everything we build.
           </motion.p>
         </div>
 
-        {/* Two Columns: Contact Details on Left, Interactive Form on Right */}
+        {/* Two-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Direct Founder Contacts & Trust Badges */}
+          {/* Left — Trust block */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.35 }}
             className="lg:col-span-5 space-y-8"
           >
-            <div className="p-8 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface)]/70 backdrop-blur-sm space-y-6">
+            <div className="p-7 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface)] space-y-6">
               <div>
                 <span className="text-label text-[var(--accent-amber)] text-[10px] block mb-1">
                   DIRECT FOUNDER COMMUNICATION
                 </span>
                 <h3 className="font-[family-name:var(--font-display)] font-bold text-[22px] text-[var(--text-primary)]">
-                  Umang Bhardwaj & Ria Sekhri
+                  Ria Sekhri &amp; Anshul Bhardwaj
                 </h3>
                 <p className="text-body text-[13px] text-[var(--text-muted)] mt-1">
-                  Full-Stack Architecture & UI/UX Product Engineering Studio
+                  You talk to the people building your product — not an account manager.
                 </p>
               </div>
 
-              {/* Instant WhatsApp */}
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+              {/* WhatsApp */}
+              <div className="p-4 rounded-xl bg-emerald-500/8 border border-emerald-500/20">
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
                   <span className="text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] text-emerald-400 font-semibold">
@@ -89,94 +103,80 @@ export default function CTASection() {
                   </span>
                 </div>
                 <p className="text-[13px] text-[var(--text-muted)] mb-3">
-                  Need an urgent estimate or prefer real-time chat? Connect with us directly:
+                  Need an urgent estimate? Connect directly:
                 </p>
                 <a
-                  href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project%20inquiry."
+                  href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-[12px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full bg-emerald-500 text-black font-bold hover:brightness-110 transition-all duration-300 shadow-md shadow-emerald-500/20"
                 >
-                  Chat on WhatsApp (+91 9257507337)
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  Chat on WhatsApp
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
                     <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
               </div>
 
-              {/* Quick Info Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[var(--border)]/60">
-                <div>
-                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
-                    EMAIL
-                  </span>
-                  <a
-                    href="mailto:elitempire.in@gmail.com"
-                    className="text-[14px] font-[family-name:var(--font-mono)] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors"
-                  >
-                    elitempire.in@gmail.com
-                  </a>
-                </div>
-
-                <div>
-                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
-                    RESPONSE TIME
-                  </span>
-                  <p className="text-[14px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] font-medium">
-                    Within 24 Hours
-                  </p>
-                </div>
-
-                <div>
-                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
-                    STUDIO LOCATIONS
-                  </span>
-                  <p className="text-[13px] text-[var(--text-muted)]">
-                    Jaipur · Delhi NCR · Bengaluru
-                  </p>
-                </div>
-
-                <div>
-                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
-                    AVAILABILITY
-                  </span>
-                  <p className="text-[13px] text-[var(--text-muted)]">
-                    Worldwide (US, UK, EU, UAE, India)
-                  </p>
-                </div>
+              {/* Quick info */}
+              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-[var(--border)]/60">
+                {[
+                  { label: "EMAIL", val: "elitempire.in@gmail.com", href: "mailto:elitempire.in@gmail.com" },
+                  { label: "RESPONSE", val: "Within 24 Hours", href: null },
+                  { label: "BASED IN", val: "Jaipur · Delhi NCR", href: null },
+                  { label: "SERVES", val: "US · UK · EU · UAE · India", href: null },
+                ].map((item) => (
+                  <div key={item.label}>
+                    <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
+                      {item.label}
+                    </span>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="text-[13px] font-[family-name:var(--font-mono)] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors"
+                      >
+                        {item.val}
+                      </a>
+                    ) : (
+                      <p className="text-[13px] font-[family-name:var(--font-mono)] text-[var(--text-primary)]">
+                        {item.val}
+                      </p>
+                    )}
+                  </div>
+                ))}
               </div>
 
               {/* Guarantees */}
               <div className="pt-3 border-t border-[var(--border)]/60 space-y-2 text-[12px] text-[var(--text-dim)] font-[family-name:var(--font-mono)]">
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--accent-amber)]">✓</span> 100% IP & Source Code Ownership
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--accent-amber)]">✓</span> Fixed Milestone-Based Pricing
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--accent-amber)]">✓</span> Continuous Staging Deployments
-                </div>
+                {[
+                  "100% IP & Source Code Ownership",
+                  "Fixed Milestone-Based Pricing",
+                  "Weekly Staging Deployments",
+                  "No Lock-in. Cancel Anytime.",
+                ].map((g) => (
+                  <div key={g} className="flex items-center gap-2">
+                    <span className="text-[var(--accent-amber)]">✓</span> {g}
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Live Inquiry Form */}
+          {/* Right — Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="lg:col-span-7 p-6 sm:p-10 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl shadow-black/40"
+            transition={{ duration: 0.8, delay: 0.45 }}
+            className="lg:col-span-7 p-6 sm:p-10 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl shadow-black/50"
           >
             <div className="mb-6">
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[22px] sm:text-[24px] text-[var(--text-primary)]">
-                Project Inquiry Details
+                Project Inquiry
               </h3>
-              <p className="text-body text-[13px] text-[var(--text-muted)]">
-                Fill out the details below to receive a customized technical breakdown and timeline estimate.
+              <p className="text-body text-[13px] text-[var(--text-muted)] mt-1">
+                Tell us about your project. We'll reply with a technical breakdown and timeline estimate within 24 hours.
               </p>
             </div>
-
             <ContactForm />
           </motion.div>
         </div>
