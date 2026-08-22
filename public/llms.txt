@@ -1,6 +1,6 @@
 # Elitempire Studio
 
-> High-performance software engineering and UI/UX product design studio founded by Umang Bhardwaj (Full-Stack Software Architect) and Ria Sekhri (UI/UX & Product Engineer).
+> High-performance software engineering and UI/UX product design studio founded by Anshul Bhardwaj (Full-Stack Software Architect) and Ria Sekhri (UI/UX & Product Engineer).
 
 ## Overview
 Elitempire builds modern web applications, multi-tenant SaaS platforms, enterprise portals, cross-platform mobile apps, and scalable digital architectures. We partner with founders, venture-backed startups, and growing enterprises worldwide (United States, United Kingdom, India, Canada, Australia, UAE, Europe).

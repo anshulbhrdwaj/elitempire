@@ -5,12 +5,12 @@ import { motion, useInView } from "framer-motion";
 
 const team = [
   {
-    name: "Umang Bhardwaj",
+    name: "Anshul Bhardwaj",
     role: "Full-Stack Developer",
     color: "var(--accent-amber)",
     story: [
       "Started building things at 15 — first with broken HTML, then with increasingly less broken JavaScript. Went through the PHP phase, the Ruby phase, survived the jQuery era, and came out the other side as an architect.",
-      "Today, Umang specializes in systems that need to work under pressure — real-time applications, complex data pipelines, and platforms where downtime means lost revenue. He thinks in APIs, dreams in database schemas, and believes the best code is the code that makes the next developer's life easier.",
+      "Today, Anshul specializes in systems that need to work under pressure — real-time applications, complex data pipelines, and platforms where downtime means lost revenue. He thinks in APIs, dreams in database schemas, and believes the best code is the code that makes the next developer's life easier.",
       "His philosophy is simple: every technical decision is a business decision. An extra 200ms of load time isn't a dev problem — it's a revenue problem. A poorly structured database isn't a schema issue — it's a scaling ceiling.",
     ],
     tools: [

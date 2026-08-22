@@ -226,7 +226,7 @@ export const POST: APIRoute = async ({ request }) => {
 
                       <p style="margin: 0; color: #a1a1aa; font-size: 14px; line-height: 1.6;">
                         Best regards,<br>
-                        <strong style="color: #ffffff;">Umang Bhardwaj & Ria Sekhri</strong><br>
+                        <strong style="color: #ffffff;">Anshul Bhardwaj & Ria Sekhri</strong><br>
                         <span style="font-size: 13px; color: #71717a;">Founders, Elitempire Studio</span>
                       </p>
                     </td>

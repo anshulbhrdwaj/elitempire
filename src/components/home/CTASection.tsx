@@ -73,7 +73,7 @@ export default function CTASection() {
                   DIRECT FOUNDER COMMUNICATION
                 </span>
                 <h3 className="font-[family-name:var(--font-display)] font-bold text-[22px] text-[var(--text-primary)]">
-                  Umang Bhardwaj & Ria Sekhri
+                  Anshul Bhardwaj & Ria Sekhri
                 </h3>
                 <p className="text-body text-[13px] text-[var(--text-muted)] mt-1">
                   Full-Stack Architecture & UI/UX Product Engineering Studio
