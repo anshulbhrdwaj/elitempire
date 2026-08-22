@@ -1,142 +1,90 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { works } from "@/lib/works";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 
 const testimonials = [
   {
-    quote:
-      "Psychiartist replaced five different tools we were duct-taping together. Scheduling, notes, billing — it's all in one place now. We save over 10 hours a week on admin alone.",
+    quote: "Psychiartist replaced five different tools we were duct-taping together. Scheduling, notes, billing — it's all in one place now. We save over 10 hours a week on admin alone.",
     author: "Dr. Meera Sharma",
     role: "Clinical Psychologist",
     project: "Psychiartist",
-    slug: "psychiartist",
-    metric: "10 hrs/week",
-    metricLabel: "Saved in admin",
   },
   {
-    quote:
-      "Elitempire understood the emotional tone of my book before I could even explain it. The website they built made readers feel the story before they bought it.",
+    quote: "Elitempire understood the emotional tone of my book before I could even explain it. The website they built made readers feel the story before they bought it.",
     author: "Aashray",
     role: "Author, Kaash",
     project: "Kaash Book",
-    slug: "kaash-book",
-    metric: "3× uplift",
-    metricLabel: "In book sales",
   },
   {
-    quote:
-      "Our conversion rate went from 2% to almost 8% on mobile after the redesign. The attention to craft is unlike any agency we've worked with.",
+    quote: "Our conversion rate went from 2% to almost 8% on mobile after the redesign. The attention to craft is unlike any agency we've worked with.",
     author: "Arjun Mehta",
     role: "CEO, Renterra",
     project: "Renterra",
-    slug: "renterra",
-    metric: "4× CVR",
-    metricLabel: "Mobile conversion",
   },
 ];
 
 export default function Testimonials() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-10%" });
   const [active, setActive] = useState(0);
-  const ref = useRef<HTMLElement>(null);
-
-  const current = testimonials[active];
-  const coverImage = works.find((w) => w.slug === current.slug)?.coverImage;
 
   return (
-    <section
-      ref={ref}
-      className="relative py-24 md:py-36 px-6 md:px-10 border-t border-[var(--border)] overflow-hidden"
-      style={{ zIndex: 1 }}
-    >
-      {/* Background cover image — fades per testimonial */}
-      <AnimatePresence mode="wait">
+    <section ref={ref} className="py-24 md:py-32 px-6 md:px-10">
+      <div className="max-w-[900px] mx-auto">
+        {/* Header */}
         <motion.div
-          key={current.slug}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.8 }}
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
         >
-          {coverImage && (
-            <img
-              src={coverImage}
-              alt=""
-              className="w-full h-full object-cover opacity-[0.06] blur-xl scale-110"
-            />
-          )}
-          <div className="absolute inset-0 bg-[var(--bg)]/70" />
-        </motion.div>
-      </AnimatePresence>
-
-      <div className="relative z-10 max-w-[900px] mx-auto">
-        {/* Label */}
-        <div className="text-center mb-14">
           <span className="text-label text-[var(--accent-amber)] mb-4 block">
-            — CLIENT RESULTS
+            — CLIENT STORIES
           </span>
           <h2 className="text-display-md">
-            Don't take our word{" "}
+            Don&apos;t take our word{" "}
             <span className="text-accent">for it.</span>
           </h2>
-        </div>
+        </motion.div>
 
-        {/* Testimonial */}
-        <div className="text-center">
+        {/* Testimonial carousel */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={active}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -24 }}
-              transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+              className="text-center"
             >
-              {/* Metric callout */}
-              <div className="inline-flex items-center gap-3 mb-8 px-5 py-2.5 rounded-full border border-[var(--accent-amber)]/30 bg-[var(--accent-amber)]/8">
-                <span
-                  className="font-[family-name:var(--font-display)] font-bold text-[var(--accent-amber)]"
-                  style={{ fontSize: "clamp(20px, 2.5vw, 28px)" }}
-                >
-                  {current.metric}
-                </span>
-                <span className="text-label text-[var(--text-muted)]">
-                  {current.metricLabel}
-                </span>
-              </div>
-
-              {/* Quote */}
-              <div
-                className="font-[family-name:var(--font-accent-display)] text-[var(--accent-amber)] opacity-20 leading-none mb-3 select-none"
-                style={{ fontSize: "80px" }}
-                aria-hidden="true"
-              >
+              {/* Quote mark */}
+              <div className="text-[60px] md:text-[80px] text-[var(--accent-amber)] opacity-20 leading-none font-serif mb-4">
                 &ldquo;
               </div>
-              <blockquote
-                className="font-[family-name:var(--font-display)] text-[var(--text-primary)] max-w-2xl mx-auto -mt-8 mb-8"
-                style={{ fontSize: "clamp(18px, 2.5vw, 26px)", lineHeight: 1.45 }}
-              >
-                {current.quote}
+
+              {/* Quote text */}
+              <blockquote className="font-[family-name:var(--font-display)] text-[20px] md:text-[26px] leading-[1.4] text-[var(--text-primary)] mb-8 max-w-2xl mx-auto -mt-8">
+                {testimonials[active].quote}
               </blockquote>
 
               {/* Attribution */}
-              <div className="flex flex-col items-center gap-1">
-                <p className="font-[family-name:var(--font-display)] font-semibold text-[16px] text-[var(--text-primary)]">
-                  {current.author}
+              <div>
+                <p className="font-[family-name:var(--font-display)] font-semibold text-[15px] text-[var(--text-primary)]">
+                  {testimonials[active].author}
                 </p>
-                <p className="text-label text-[var(--text-muted)]">{current.role}</p>
-                <a
-                  href={`/work/${current.slug}`}
-                  className="text-label text-[var(--accent-amber)] mt-1 hover:opacity-70 transition-opacity flex items-center gap-1"
-                >
-                  View {current.project} Case Study
-                  <svg width="8" height="8" viewBox="0 0 12 12" fill="none">
-                    <path d="M1 6H11M11 6L7 2M11 6L7 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <p className="text-[12px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] uppercase tracking-[0.1em] mt-1">
+                  {testimonials[active].role}
+                </p>
+                <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] uppercase tracking-[0.12em] mt-1.5">
+                  Project: {testimonials[active].project}
+                </p>
               </div>
             </motion.div>
           </AnimatePresence>
@@ -152,11 +100,11 @@ export default function Testimonials() {
                     ? "w-8 h-2 bg-[var(--accent-amber)]"
                     : "w-2 h-2 bg-[var(--border)] hover:bg-[var(--text-dim)]"
                 }`}
-                aria-label={`View testimonial ${i + 1}`}
+                aria-label={`Go to testimonial ${i + 1}`}
               />
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

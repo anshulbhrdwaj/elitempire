@@ -3,7 +3,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero';
 import TrustBar from '@/components/home/TrustBar';
 import Marquee from '@/components/home/Marquee';
-import ProblemSection from '@/components/home/ProblemSection';
 import Services from '@/components/home/Services';
 import WorkPreview from '@/components/home/WorkPreview';
 import Manifesto from '@/components/home/Manifesto';
@@ -18,33 +17,27 @@ const homeKeywords = [
   'Hire SaaS Developers',
   'SaaS Development Agency',
   'Full Stack Development Studio',
-  'React Next.js Web App Developer',
+  'React and Next.js Web Apps',
   'Custom Software Engineering Studio',
   'MVP Development Company',
   'Enterprise Web Application Developers',
   'B2B SaaS Platform Development',
-  'Hire Full Stack Developer India',
-  'Web App Development Studio',
-  'Software Development Agency Jaipur',
-  'Mobile App Development React Native',
-  'Fixed Price Software Development',
   'Elitempire',
-  'Ria Sekhri',
-  'Anshul Bhardwaj'
+  'Umang Bhardwaj',
+  'Ria Sekhri'
 ];
 ---
 
 <BaseLayout
-  title="Elitempire — Custom Web Application & SaaS Development Studio | Hire Expert Developers"
-  description="Elitempire builds custom web applications, SaaS platforms, and enterprise software that converts. Fixed pricing, weekly sprints, 100% code ownership. Get a proposal in 24 hours."
-  ogTitle="Elitempire — The Digital Architecture People Depend On"
-  ogDescription="Stop paying agencies by the hour for code you don't own. Elitempire delivers complete web apps, SaaS platforms & mobile software — fixed price, 3–14 weeks, 100% yours."
+  title="Elitempire — Custom Web Application & SaaS Development Studio"
+  description="Hire Elitempire to design, build, and scale custom web applications, SaaS platforms, and enterprise software. Fast turnaround, clean architectures, and high-impact digital products."
+  ogTitle="Elitempire — Custom Web Application & SaaS Development Studio"
+  ogDescription="Top-tier web development and software engineering studio by Umang Bhardwaj & Ria Sekhri. We build high-converting web apps, SaaS platforms, and custom software."
   keywords={homeKeywords}
 >
   <Hero client:load />
   <TrustBar client:visible />
   <Marquee client:visible />
-  <ProblemSection client:visible />
   <Services client:visible />
   <WorkPreview client:visible />
   <Manifesto client:visible />

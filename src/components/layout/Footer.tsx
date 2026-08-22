@@ -49,7 +49,7 @@ export default function Footer() {
               />
             </a>
             <p className="text-body max-w-xs mb-6">
-              {t("footer.tagline", "Software & App Development studio by Ria Sekhri & Anshul Bhardwaj. We build apps, webapps, software & SaaS.")}
+              {t("footer.tagline", "Software & App Development studio by Umang Bhardwaj & Ria Sekhri. We build apps, webapps, software & SaaS.")}
             </p>
             <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] tracking-[0.1em] uppercase">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />

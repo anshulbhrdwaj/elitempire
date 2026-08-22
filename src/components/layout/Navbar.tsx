@@ -16,7 +16,6 @@ export default function Navbar() {
   const navLinks = [
     { label: t("nav.work", "Work"), href: "/work" },
     { label: t("nav.about", "About"), href: "/about" },
-    { label: t("nav.blog", "Blog"), href: "/blog" },
     { label: t("nav.contact", "Contact"), href: "/contact" },
   ];
 

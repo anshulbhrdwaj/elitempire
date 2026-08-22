@@ -1,255 +1,217 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
 
-const lines = [
-  { text: "WE BUILD THE", delay: 0.35 },
-  { text: "DIGITAL", delay: 0.48 },
-];
+function ParticleCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouse = useRef({ x: -9999, y: -9999 });
 
-export default function Hero() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const meshRef = useRef<HTMLDivElement>(null);
-
-  // Parallax on scroll
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (meshRef.current) {
-        meshRef.current.style.transform = `translateY(${y * 0.25}px)`;
-      }
-      if (scrollRef.current) {
-        scrollRef.current.style.opacity = String(Math.max(0, 1 - y / 180));
-      }
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animationId: number;
+    let particles: {
+      x: number; y: number;
+      ox: number; oy: number;
+      vx: number; vy: number;
+      r: number; alpha: number; baseAlpha: number;
+    }[] = [];
+
+    const INTERACTION_RADIUS = 150;
+    const PUSH_FORCE = 8;
+    const RETURN_SPEED = 0.03;
+
+    const resize = () => {
+      canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+      canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    const init = () => {
+      const count = Math.min(80, Math.floor((canvas.offsetWidth * canvas.offsetHeight) / 10000));
+      particles = Array.from({ length: count }, () => {
+        const x = Math.random() * canvas.offsetWidth;
+        const y = Math.random() * canvas.offsetHeight;
+        const baseAlpha = Math.random() * 0.4 + 0.1;
+        return { x, y, ox: x, oy: y, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: Math.random() * 1.8 + 0.5, alpha: baseAlpha, baseAlpha };
+      });
+    };
+
+    const draw = () => {
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+      ctx.clearRect(0, 0, w, h);
+      const mx = mouse.current.x;
+      const my = mouse.current.y;
+
+      particles.forEach((p) => {
+        p.ox += p.vx;
+        p.oy += p.vy;
+        if (p.ox < 0 || p.ox > w) p.vx *= -1;
+        if (p.oy < 0 || p.oy > h) p.vy *= -1;
+        p.ox = Math.max(0, Math.min(w, p.ox));
+        p.oy = Math.max(0, Math.min(h, p.oy));
+
+        const dx = p.ox - mx;
+        const dy = p.oy - my;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < INTERACTION_RADIUS && dist > 0) {
+          const force = (1 - dist / INTERACTION_RADIUS) * PUSH_FORCE;
+          const angle = Math.atan2(dy, dx);
+          p.x += (p.ox + Math.cos(angle) * force - p.x) * 0.15;
+          p.y += (p.oy + Math.sin(angle) * force - p.y) * 0.15;
+          p.alpha += (Math.min(p.baseAlpha + 0.5, 0.9) - p.alpha) * 0.1;
+        } else {
+          p.x += (p.ox - p.x) * RETURN_SPEED;
+          p.y += (p.oy - p.y) * RETURN_SPEED;
+          p.alpha += (p.baseAlpha - p.alpha) * 0.05;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(153, 121, 80, ${p.alpha})`;
+        ctx.fill();
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 140) {
+            const midX = (particles[i].x + particles[j].x) / 2;
+            const midY = (particles[i].y + particles[j].y) / 2;
+            const mDist = Math.sqrt((midX - mx) ** 2 + (midY - my) ** 2);
+            const cursorBoost = mDist < INTERACTION_RADIUS ? 0.12 * (1 - mDist / INTERACTION_RADIUS) : 0;
+
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(153, 121, 80, ${(0.08 + cursorBoost) * (1 - d / 140)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+
+      animationId = requestAnimationFrame(draw);
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    };
+    const handleMouseLeave = () => { mouse.current = { x: -9999, y: -9999 }; };
+
+    resize();
+    init();
+    draw();
+
+    canvas.addEventListener("mousemove", handleMouseMove);
+    canvas.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("resize", () => { resize(); init(); });
+
+    return () => {
+      cancelAnimationFrame(animationId);
+      canvas.removeEventListener("mousemove", handleMouseMove);
+      canvas.removeEventListener("mouseleave", handleMouseLeave);
+    };
   }, []);
 
+  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" style={{ pointerEvents: "auto" }} />;
+}
+
+
+import { useLanguage } from "@/context/LanguageContext";
+
+export default function Hero() {
+  const [mounted, setMounted] = useState(false);
+  const { t } = useLanguage();
+  useEffect(() => setMounted(true), []);
+
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-24 pb-16">
-      {/* ── BACKGROUND MESH ───────────────────────────────── */}
-      <div ref={meshRef} className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        {/* Deep base */}
-        <div className="absolute inset-0 bg-[var(--bg)]" />
+    <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 md:px-10 pt-28 md:pt-32 overflow-hidden">
+      <ParticleCanvas />
 
-        {/* Radial amber glow — top right */}
-        <div
-          className="absolute -top-40 -right-40 w-[900px] h-[900px] rounded-full opacity-[0.07]"
-          style={{
-            background: "radial-gradient(circle, #997950 0%, transparent 65%)",
-          }}
-        />
-        {/* Deep blue glow — bottom left */}
-        <div
-          className="absolute -bottom-60 -left-32 w-[700px] h-[700px] rounded-full opacity-[0.06]"
-          style={{
-            background: "radial-gradient(circle, #5C2C06 0%, transparent 65%)",
-          }}
-        />
-        {/* Center soft glow */}
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-[0.04]"
-          style={{
-            background: "radial-gradient(ellipse, #997950 0%, transparent 70%)",
-          }}
-        />
+      {/* Radial glow */}
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(153, 121, 80, 0.08) 0%, transparent 70%)"
+      }} />
 
-        {/* Grid pattern */}
-        <div className="absolute inset-0 grid-pattern opacity-30" />
+      <div className="relative z-10 max-w-4xl">
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          animate={mounted ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-label text-[var(--accent-amber)] mb-6 md:mb-8 block"
+        >
+          RIA SEKHRI × ANSHUL BHARDWAJ
+        </motion.span>
 
-        {/* Horizontal scan lines */}
-        <div
-          className="absolute inset-0 opacity-[0.015]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(0deg, var(--accent-amber) 0px, transparent 1px, transparent 80px)",
-          }}
-        />
-      </div>
-
-      {/* ── FLOATING BADGE ────────────────────────────────── */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.15 }}
-        className="relative z-10 flex justify-center mb-10 md:mb-12"
-      >
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[var(--accent-amber)]/30 bg-[var(--accent-amber)]/6 backdrop-blur-sm">
-          {/* <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-glow" /> */}
-          <span className="text-label text-[var(--accent-amber)] tracking-[0.22em] text-[10px]">
-            ELITE IS NOT A TITLE, BUT A STANDARD
-          </span>
-        </div>
-      </motion.div>
-
-      {/* ── HEADLINE ──────────────────────────────────────── */}
-      <div className="relative z-10 px-6 md:px-10 text-center">
-        {/* SEO H1 hidden */}
+        {/* SEO H1 — visually hidden, keyword-rich for crawlers */}
         <h1 className="sr-only">
-          Elitempire — Custom Web Application &amp; SaaS Development Studio
+          Elitempire — Custom Web Application &amp; SaaS Development Studio | Hire Full-Stack Developers
         </h1>
 
-        <div
-          className="font-[family-name:var(--font-display)] font-bold leading-[0.88] tracking-[-0.03em]"
-          style={{ fontSize: "clamp(48px, 10vw, 148px)" }}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={mounted ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.9, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
+          className="text-display-xl mb-6"
           role="presentation"
-          aria-hidden="true"
         >
-          {/* Line 1 + 2 */}
-          {lines.map(({ text, delay }) => (
-            <div key={text} className="overflow-hidden">
-              <motion.div
-                initial={{ y: "110%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 0.95, delay, ease: [0.76, 0, 0.24, 1] }}
-              >
-                {text}
-              </motion.div>
-            </div>
-          ))}
+          <span className="block text-[0.55em] sm:text-[0.6em] md:text-[0.65em] font-medium tracking-tight text-[var(--text-primary)]/90 mb-1 sm:mb-2">
+            Elite is not a title,
+          </span>
+          <span className="text-accent block">But a Standard.</span>
+        </motion.div>
 
-          {/* Accent line — Canterbury italic */}
-          <div className="overflow-hidden">
-            <motion.div
-              initial={{ y: "110%" }}
-              animate={{ y: "0%" }}
-              transition={{ duration: 0.95, delay: 0.61, ease: [0.76, 0, 0.24, 1] }}
-              className="text-[var(--accent-amber)] font-[family-name:var(--font-accent-display)] font-normal italic"
-            >
-              Architecture
-            </motion.div>
-          </div>
-
-          {/* Line 4 */}
-          <div className="overflow-hidden">
-            <motion.div
-              initial={{ y: "110%" }}
-              animate={{ y: "0%" }}
-              transition={{ duration: 0.95, delay: 0.74, ease: [0.76, 0, 0.24, 1] }}
-              className="text-[var(--text-primary)]"
-            >
-              PEOPLE DEPEND ON.
-            </motion.div>
-          </div>
-        </div>
-
-        {/* ── SUB + CTAs ────────────────────────────────── */}
         <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.05 }}
-          className="text-body-lg text-[var(--text-muted)] max-w-md mx-auto mt-8 mb-10"
+          initial={{ opacity: 0, y: 20 }}
+          animate={mounted ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="text-body-lg max-w-lg mx-auto mb-10"
         >
-          Apps · SaaS · Software · Systems — built by Ria &amp; Anshul
+          {t("hero.subtitle", "Apps. Web Apps. Software. SaaS. The architecture behind digital products people depend on.")}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.22 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={mounted ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.9 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <MagneticButton variant="primary" href="#inquiry" size="lg">
-            <span>Start a Project</span>
-            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" className="ml-2">
+          <MagneticButton variant="filled" href="/work">
+            {t("hero.ctaWork", "View Our Work")}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="ml-1.5">
               <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </MagneticButton>
-          <MagneticButton variant="ghost" href="/work" size="lg">
-            <span>View Our Work</span>
+          <MagneticButton variant="outlined" href="/contact">
+            {t("hero.ctaContact", "Get in Touch")}
           </MagneticButton>
         </motion.div>
       </div>
 
-      {/* ── FLOATING PROOF CARDS ──────────────────────────── */}
-      {/* Left card — live project badge */}
+      {/* Scroll indicator */}
       <motion.div
-        initial={{ opacity: 0, x: -30, rotate: -3 }}
-        animate={{ opacity: 1, x: 0, rotate: -2 }}
-        transition={{ duration: 0.9, delay: 1.5, ease: [0.34, 1.56, 0.64, 1] }}
-        className="absolute left-3 sm:left-6 lg:left-[4%] xl:left-[6%] top-[38%] -translate-y-1/2 z-20 hidden lg:block"
+        initial={{ opacity: 0 }}
+        animate={mounted ? { opacity: 1 } : {}}
+        transition={{ duration: 0.6, delay: 1.5 }}
+        className="absolute bottom-8 flex flex-col items-center"
       >
-        <div className="animate-float">
-          <div className="glass rounded-2xl p-4 w-[200px] shadow-2xl shadow-black/40 border border-[var(--accent-amber)]/20 backdrop-blur-md">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
-              <span className="text-label text-emerald-400 text-[9px]">LIVE PROJECT</span>
-            </div>
-            <p className="text-[11px] font-[family-name:var(--font-display)] font-semibold text-[var(--text-primary)] mb-1">
-              Your Platform
-            </p>
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] text-[var(--text-dim)] font-[family-name:var(--font-mono)]">
-                CVR
-              </span>
-              <span className="text-[var(--accent-amber)] font-[family-name:var(--font-mono)] font-bold text-[13px]">
-                +4× ↑
-              </span>
-            </div>
-            <div className="mt-2.5 h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
-              <motion.div
-                initial={{ width: "20%" }}
-                animate={{ width: "80%" }}
-                transition={{ duration: 2, delay: 2, ease: "easeOut" }}
-                className="h-full rounded-full bg-gradient-to-r from-[var(--accent-amber)] to-amber-300"
-              />
-            </div>
-          </div>
-        </div>
+        <span className="text-label text-[var(--text-dim)] text-[10px] mb-2">SCROLL</span>
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" className="animate-scroll-bounce text-[var(--text-dim)]">
+          <path d="M8 2V22M8 22L2 16M8 22L14 16" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </motion.div>
-
-      {/* Right card — tech stack / sprint tracker */}
-      <motion.div
-        initial={{ opacity: 0, x: 30, rotate: 3 }}
-        animate={{ opacity: 1, x: 0, rotate: 2 }}
-        transition={{ duration: 0.9, delay: 1.65, ease: [0.34, 1.56, 0.64, 1] }}
-        className="absolute right-3 sm:right-6 lg:right-[4%] xl:right-[6%] top-[38%] -translate-y-1/2 z-20 hidden lg:block"
-      >
-        <div className="animate-float" style={{ animationDelay: "1s" }}>
-          <div className="glass rounded-2xl p-4 w-[190px] shadow-2xl shadow-black/40 border border-[var(--accent-amber)]/20 backdrop-blur-md">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-2 h-2 rounded-full bg-[var(--accent-amber)]" />
-              <span className="text-label text-[var(--text-dim)] text-[9px]">SPRINT 3 OF 4</span>
-            </div>
-            <p className="text-[11px] font-[family-name:var(--font-display)] font-semibold text-[var(--text-primary)] mb-2.5">
-              SaaS Dashboard
-            </p>
-            <div className="space-y-1.5">
-              {[
-                { label: "Design", done: true },
-                { label: "Backend API", done: true },
-                { label: "Frontend", done: true },
-                { label: "QA & Deploy", done: false },
-              ].map((item) => (
-                <div key={item.label} className="flex items-center gap-2">
-                  <div className={`w-3 h-3 rounded-sm border flex items-center justify-center ${item.done ? "border-[var(--accent-amber)] bg-[var(--accent-amber)]/20" : "border-[var(--border)]"}`}>
-                    {item.done && (
-                      <svg width="6" height="5" viewBox="0 0 8 6" fill="none">
-                        <path d="M1 3L3 5L7 1" stroke="#997950" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    )}
-                  </div>
-                  <span className={`text-[10px] font-[family-name:var(--font-mono)] ${item.done ? "text-[var(--text-muted)]" : "text-[var(--text-dim)]"}`}>
-                    {item.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* ── SCROLL INDICATOR ──────────────────────────────── */}
-      <div
-        ref={scrollRef}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10 pointer-events-none"
-      >
-        <span className="text-label text-[var(--text-dim)] text-[9px] tracking-[0.25em]">SCROLL</span>
-        <div className="w-px h-10 bg-gradient-to-b from-[var(--accent-amber)] to-transparent animate-scroll-bounce" />
-      </div>
     </section>
   );
 }

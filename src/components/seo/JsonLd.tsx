@@ -8,22 +8,22 @@ export default function JsonLd() {
     "url": "https://elitempire.in",
     "logo": "https://elitempire.in/logo-transparent.png",
     "image": "https://elitempire.in/logo-transparent.png",
-    "description": "Elitempire is a high-performance software engineering studio by Ria Sekhri & Anshul Bhardwaj. We build apps, web applications, custom software, and SaaS platforms.",
+    "description": "Elitempire is a high-performance software engineering studio by Umang Bhardwaj & Ria Sekhri. We build apps, web applications, custom software, and SaaS platforms.",
     "founder": [
       {
         "@type": "Person",
-        "name": "Ria Sekhri",
-        "jobTitle": "UI/UX & Product Engineer",
+        "name": "Umang Bhardwaj",
+        "jobTitle": "Full-Stack Developer & Software Architect",
         "sameAs": [
+          "https://github.com/anshulbhrdwaj/",
           "https://www.linkedin.com/company/elitempire-in"
         ]
       },
       {
         "@type": "Person",
-        "name": "Anshul Bhardwaj",
-        "jobTitle": "Full-Stack Developer & Software Architect",
+        "name": "Ria Sekhri",
+        "jobTitle": "UI/UX & Product Engineer",
         "sameAs": [
-          "https://github.com/anshulbhrdwaj/",
           "https://www.linkedin.com/company/elitempire-in"
         ]
       }

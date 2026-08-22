@@ -107,7 +107,7 @@ export default function CaseStudyHero({ project }: { project: CaseStudy }) {
             transition={{ duration: 0.8, delay: 1 }}
             className="mt-12 w-full h-[400px] sm:h-[500px] md:h-[600px]"
           >
-            <IframePreview url={project.liveUrl} title={project.title} accentColor={project.accentColor} coverImage={project.coverImage} interactive={true} />
+            <IframePreview url={project.liveUrl} title={project.title} accentColor={project.accentColor} interactive={true} />
           </motion.div>
         )}
       </div>

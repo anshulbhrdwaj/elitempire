@@ -15,10 +15,10 @@ const team = [
     side: "left" as const,
   },
   {
-    name: "Anshul Bhardwaj",
+    name: "Umang Bhardwaj",
     role: "FULL-STACK DEVELOPER",
     roleColor: "#997950",
-    bio: "Architect of invisible systems. Anshul builds digital infrastructure that scales — from real-time dashboards to elegant SaaS platforms that enterprises depend on. Every architecture decision serves the next three years.",
+    bio: "Architect of invisible systems. Umang builds digital infrastructure that scales — from real-time dashboards to elegant SaaS platforms that enterprises depend on. Every architecture decision serves the next three years.",
     skills: ["React", "Next.js", "Node.js", "PostgreSQL", "DevOps", "TypeScript"],
     link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/elitempire-in" },
     side: "right" as const,
@@ -136,7 +136,7 @@ export default function TeamSection() {
           <div className="absolute inset-0">
             <img
               src="/images/us2.png"
-              alt="Ria Sekhri and Anshul Bhardwaj — the Elitempire team"
+              alt="Ria Sekhri and Umang Bhardwaj — the Elitempire team"
               className="w-full h-full object-contain object-bottom scale-140"
               loading="eager"
             />
@@ -184,7 +184,7 @@ export default function TeamSection() {
                 Full-Stack Developer
               </span>
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
-                Anshul
+                Umang
               </h3>
               <span className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)]/60 leading-none">
                 Bhardwaj
