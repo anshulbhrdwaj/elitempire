@@ -1,4 +1,5 @@
 ---
+export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero';
 import TrustBar from '@/components/home/TrustBar';
@@ -36,13 +37,13 @@ const homeKeywords = [
   keywords={homeKeywords}
 >
   <Hero client:load />
-  <TrustBar client:visible />
-  <Marquee client:visible />
-  <Services client:visible />
-  <WorkPreview client:visible />
-  <Manifesto client:visible />
-  <Testimonials client:visible />
-  <TeamSection client:visible />
-  <FAQSection client:visible />
-  <CTASection client:visible />
+  <TrustBar client:load />
+  <Marquee client:load />
+  <Services client:load />
+  <WorkPreview client:load />
+  <Manifesto client:load />
+  <Testimonials client:load />
+  <TeamSection client:load />
+  <FAQSection client:load />
+  <CTASection client:load />
 </BaseLayout>

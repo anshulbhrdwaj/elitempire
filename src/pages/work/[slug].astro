@@ -1,15 +1,17 @@
 ---
+export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { works, getWorkBySlug } from '@/lib/works';
 import CaseStudyContent from '@/components/work/CaseStudyContent';
 
-const { slug } = Astro.params;
-const project = slug ? getWorkBySlug(slug) : undefined;
-
-if (!project) {
-  return Astro.redirect('/404');
+export function getStaticPaths() {
+  return works.map((work) => ({
+    params: { slug: work.slug },
+    props: { project: work },
+  }));
 }
 
+const { project } = Astro.props;
 const nextProject = getWorkBySlug(project.nextProject);
 
 const breadcrumbs = [
