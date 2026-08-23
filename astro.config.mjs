@@ -5,7 +5,7 @@ import vercel from '@astrojs/vercel';
 
 export default defineConfig({
   site: 'https://elitempire.in',
-  output: 'static',
+  output: 'server',
   adapter: vercel(),
   integrations: [
     react(),
