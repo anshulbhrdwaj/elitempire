@@ -128,7 +128,7 @@ export const translations: Record<string, Record<string, any>> = {
     hero: {
       badge: "ELITEMPIRE STUDIO",
       title: "We craft digital experiences & high-growth software",
-      subtitle: "Software & App Development studio by Anshul Bhardwaj & Ria Sekhri. We build webapps, mobile apps, software & SaaS platforms.",
+      subtitle: "You have a problem that needs solving. We write the code that solves it — and ship it before your deadline becomes a crisis.",
       ctaWork: "View Selected Work",
       ctaContact: "Get in Touch",
     },
@@ -179,7 +179,7 @@ export const translations: Record<string, Record<string, any>> = {
     hero: {
       badge: "एलीटसाम्राज्य स्टूडियो",
       title: "हम डिजिटल अनुभव और उच्च-विकास सॉफ्टवेयर बनाते हैं",
-      subtitle: "अंशुल भारद्वाज और रिया सेखरी द्वारा संचालित सॉफ्टवेयर और ऐप डेवलपमेंट स्टूडियो। हम वेब ऐप, मोबाइल ऐप, सॉफ्टवेयर और सास प्लेटफॉर्म बनाते हैं।",
+      subtitle: "आपके पास एक समस्या है जिसे हल करने की ज़रूरत है। हम वह कोड लिखते हैं जो इसे सुलझाता है — और आपकी डेडलाइन से पहले शिप करते हैं।",
       ctaWork: "हमारे प्रोजेक्ट्स देखें",
       ctaContact: "संपर्क करें",
     },
@@ -230,7 +230,7 @@ export const translations: Record<string, Record<string, any>> = {
     hero: {
       badge: "ESTUDIO ELITEMPIRE",
       title: "Creamos experiencias digitales y software de alto crecimiento",
-      subtitle: "Estudio de desarrollo de software por Anshul Bhardwaj y Ria Sekhri. Creamos aplicaciones web, móviles y plataformas SaaS.",
+      subtitle: "Tienes un problema que necesita solución. Escribimos el código que lo resuelve — y lo entregamos antes de que tu fecha límite se convierta en crisis.",
       ctaWork: "Ver Proyectos",
       ctaContact: "Ponerse en Contacto",
     },

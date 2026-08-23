@@ -179,7 +179,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="text-body-lg max-w-lg mx-auto mb-10"
         >
-          {t("hero.subtitle", "Apps. Web Apps. Software. SaaS. The architecture behind digital products people depend on.")}
+          {t("hero.subtitle", "You have a problem that needs solving. We write the code that solves it — and ship it before your deadline becomes a crisis.")}
         </motion.p>
 
         <motion.div

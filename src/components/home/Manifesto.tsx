@@ -5,13 +5,13 @@ import { motion, useInView } from "framer-motion";
 import NumberCounter from "@/components/ui/NumberCounter";
 
 const manifestoWords = [
-  "We", "don't", "build", "websites.", "We", "build", "{systems}", "that", "{compound.}",
-  "Every", "line", "of", "code,", "crafted", "with", "intent—designed", "to", "{transcend}", "{trends.}",
-  "Built", "to", "{endure.}", "Engineered", "to", "{lead.}",
+  "We", "don't", "do", "generic.", "Every", "{problem}", "you're", "sitting", "on", "has", "a", "{solution}", "that", "ships.",
+  "Manual", "chaos?", "{Automated.}", "Overloaded", "team?", "{Unblocked.}", "Figma", "collecting", "dust?", "{Built.}",
+  "We", "solve", "the", "problem", "—", "then", "we", "make", "it", "{scale.}",
 ];
 
 const stats = [
-  { value: 47, suffix: "+", label: "Projects" },
+  { value: 45, suffix: "+", label: "Projects" },
   { value: 12, suffix: "+", label: "Countries" },
   { value: 3.2, suffix: "M+", label: "Reach" },
   { value: 98, suffix: "%", label: "On-time" },

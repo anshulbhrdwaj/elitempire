@@ -44,8 +44,8 @@ export default function CTASection() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-display-lg mb-6 leading-tight"
           >
-            Let&apos;s build something{" "}
-            <span className="text-accent">remarkable.</span>
+            Tell us what&apos;s{" "}
+            <span className="text-accent">broken.</span>
           </motion.h2>
 
           <motion.p
@@ -54,7 +54,7 @@ export default function CTASection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-body-lg text-[var(--text-muted)] max-w-xl mx-auto"
           >
-            Tell us about your upcoming web application, SaaS platform, or custom software. We'll review your goals and provide an engineering proposal within 24 hours.
+            Whether it's an MVP you need in 6 weeks, a spreadsheet you've outgrown, a Figma file nobody will build, or a SaaS product you've been delaying — describe the problem. We'll tell you exactly how we solve it.
           </motion.p>
         </div>
 
@@ -170,10 +170,10 @@ export default function CTASection() {
           >
             <div className="mb-6">
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[22px] sm:text-[24px] text-[var(--text-primary)]">
-                Project Inquiry Details
+                Describe the problem
               </h3>
-              <p className="text-body text-[13px] text-[var(--text-muted)]">
-                Fill out the details below to receive a customized technical breakdown and timeline estimate.
+              <p className="text-body text-[13px] text-[var(--text-muted)] mt-1">
+                No sales calls. No NDAs before the first reply. Just tell us what&apos;s blocking you — we respond within 24 hours with a concrete plan.
               </p>
             </div>
 
