@@ -52,7 +52,7 @@ export default function Footer() {
               {t("footer.tagline", "Software & App Development studio by Anshul Bhardwaj & Ria Sekhri. We build apps, webapps, software & SaaS.")}
             </p>
             <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] tracking-[0.1em] uppercase">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
               {t("footer.available", "Available for projects")}
             </div>
           </motion.div>

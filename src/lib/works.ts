@@ -244,7 +244,7 @@ export const works: CaseStudy[] = [
     year: 2026,
     services: ["Web Apps", "Software"],
     coverImage: "/works/paasolar.jpg",
-    accentColor: "#10B981",
+    accentColor: "#997950",
     liveUrl: "https://www.paasolar.com/",
     challenge:
       "Engineered a high-performance digital platform for India's premier Solar EPC company. The site showcases 24%+ TOPCon & HJT solar panel tech, commercial rooftop solutions, PM-KUSUM government schemes, and international solar exports — converting enterprise visitors into qualified clean energy leads.",

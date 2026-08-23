@@ -83,7 +83,7 @@ export const POST: APIRoute = async ({ request }) => {
                               ? `<td width="50%" style="padding-left: 8px;">
                                   <div style="background-color: #14141a; border: 1px solid #22222a; border-radius: 12px; padding: 16px;">
                                     <div style="font-size: 10px; color: #71717a; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; font-weight: 600;">Budget Target</div>
-                                    <div style="font-size: 15px; color: #10b981; font-weight: 600;">${safeBudget}</div>
+                                    <div style="font-size: 15px; color: #997950; font-weight: 600;">${safeBudget}</div>
                                   </div>
                                 </td>`
                               : ''
@@ -212,14 +212,14 @@ export const POST: APIRoute = async ({ request }) => {
                       </div>
 
                       <!-- Urgent WhatsApp Option -->
-                      <div style="background-color: #064e3b20; border: 1px solid #04785740; border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 32px;">
-                        <div style="font-size: 14px; color: #34d399; font-weight: 600; margin-bottom: 8px;">
+                      <div style="background-color: #99795015; border: 1px solid #99795040; border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 32px;">
+                        <div style="font-size: 14px; color: #997950; font-weight: 600; margin-bottom: 8px;">
                           Need a faster response?
                         </div>
                         <p style="margin: 0 0 16px 0; font-size: 13px; color: #a1a1aa;">
                           Connect directly with our team on WhatsApp for instant discussions.
                         </p>
-                        <a href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20follow%20up%20on%20my%20project%20inquiry." style="display: inline-block; background-color: #10b981; color: #000000; font-size: 13px; font-weight: 700; text-decoration: none; padding: 10px 22px; border-radius: 9999px;">
+                        <a href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20follow%20up%20on%20my%20project%20inquiry." style="display: inline-block; background-color: #997950; color: #0A0A0B; font-size: 13px; font-weight: 700; text-decoration: none; padding: 10px 22px; border-radius: 9999px;">
                           Chat on WhatsApp (+91 9257507337)
                         </a>
                       </div>

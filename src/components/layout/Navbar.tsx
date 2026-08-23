@@ -96,7 +96,7 @@ export default function Navbar() {
 
             {/* Availability pill */}
             <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] tracking-[0.1em] uppercase">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
               {t("nav.available", "Available for projects")}
             </div>
 
@@ -187,7 +187,7 @@ export default function Navbar() {
               >
                 <LanguageSwitcher />
                 <div className="flex items-center gap-2 text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-muted)]">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
                   {t("nav.available", "Available for projects")}
                 </div>
               </motion.div>

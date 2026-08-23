@@ -35,9 +35,9 @@ function FloatingCodeCard() {
       className="absolute top-6 right-4 md:top-12 md:right-6 w-[220px] md:w-[280px] glass rounded-2xl p-3 md:p-4 z-20 animate-float hidden sm:block"
     >
       <div className="flex items-center gap-1.5 mb-2">
-        <div className="w-2 h-2 rounded-full bg-red-500/60" />
-        <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
-        <div className="w-2 h-2 rounded-full bg-green-500/60" />
+        <div className="w-2 h-2 rounded-full bg-[var(--text-dim)]" />
+        <div className="w-2 h-2 rounded-full bg-[var(--text-muted)]/50" />
+        <div className="w-2 h-2 rounded-full bg-[var(--accent-amber)]/70" />
         <span className="ml-2 text-[8px] font-[family-name:var(--font-mono)] text-[var(--text-dim)]">
           optimize.ts
         </span>

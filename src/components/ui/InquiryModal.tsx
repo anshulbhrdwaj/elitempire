@@ -89,9 +89,9 @@ export default function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
             {/* Form body */}
             <div className="px-6 md:px-10 py-8">
               {/* Contact options */}
-              <div className="mb-8 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between gap-4 flex-wrap">
+              <div className="mb-8 p-4 rounded-xl bg-[var(--accent-amber)]/10 border border-[var(--accent-amber)]/25 flex items-center justify-between gap-4 flex-wrap">
                 <div>
-                  <span className="text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-emerald-400 font-semibold block mb-0.5">
+                  <span className="text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-[var(--accent-amber)] font-semibold block mb-0.5">
                     Prefer real-time chat?
                   </span>
                   <span className="text-[12px] text-[var(--text-muted)]">
@@ -102,7 +102,7 @@ export default function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                   href="https://wa.me/919257507337?text=Hello%20Elitempire!%20I'd%20like%20to%20discuss%20a%20project."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-2 text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full bg-emerald-500 text-black font-bold hover:brightness-110 transition-all duration-300"
+                  className="shrink-0 inline-flex items-center gap-2 text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full bg-[var(--accent-amber)] text-[var(--bg)] font-bold hover:brightness-110 transition-all duration-300 shadow-md shadow-[var(--accent-amber)]/20"
                 >
                   WhatsApp ↗
                 </a>

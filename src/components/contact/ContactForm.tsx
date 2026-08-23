@@ -119,7 +119,7 @@ export default function ContactForm() {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 200 }}
-          className="w-16 h-16 rounded-full border-2 border-emerald-400 flex items-center justify-center mb-6"
+          className="w-16 h-16 rounded-full border-2 border-[var(--accent-amber)] flex items-center justify-center mb-6"
         >
           <motion.svg
             width="24"
@@ -132,7 +132,7 @@ export default function ContactForm() {
           >
             <motion.path
               d="M5 13L9 17L19 7"
-              stroke="#4ADE80"
+              stroke="#997950"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -151,7 +151,7 @@ export default function ContactForm() {
           href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I%20just%20submitted%20a%20project%20inquiry%20on%20your%20website."
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-[12px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-5 py-2.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition-all duration-300"
+          className="inline-flex items-center gap-2 text-[12px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-5 py-2.5 rounded-full bg-[var(--accent-amber)]/10 border border-[var(--accent-amber)]/30 text-[var(--accent-amber)] hover:bg-[var(--accent-amber)]/20 transition-all duration-300"
         >
           Follow up instantly on WhatsApp →
         </a>

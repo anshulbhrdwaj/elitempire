@@ -81,10 +81,10 @@ export default function CTASection() {
               </div>
 
               {/* Instant WhatsApp */}
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+              <div className="p-4 rounded-xl bg-[var(--accent-amber)]/10 border border-[var(--accent-amber)]/25">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
-                  <span className="text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] text-emerald-400 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
+                  <span className="text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] text-[var(--accent-amber)] font-semibold">
                     Instant WhatsApp Connect
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export default function CTASection() {
                   href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project%20inquiry."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[12px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full bg-emerald-500 text-black font-bold hover:brightness-110 transition-all duration-300 shadow-md shadow-emerald-500/20"
+                  className="inline-flex items-center gap-2 text-[12px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full bg-[var(--accent-amber)] text-[var(--bg)] font-bold hover:brightness-110 transition-all duration-300 shadow-md shadow-[var(--accent-amber)]/20"
                 >
                   Chat on WhatsApp (+91 9257507337)
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
