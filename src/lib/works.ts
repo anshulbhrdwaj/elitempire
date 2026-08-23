@@ -14,6 +14,12 @@ export interface CaseStudy {
   nextProject: string;
   featured?: boolean;
   liveUrl?: string;
+  credentials?: {
+    label?: string;
+    email: string;
+    password: string;
+    note?: string;
+  };
 }
 
 export const works: CaseStudy[] = [
@@ -27,6 +33,12 @@ export const works: CaseStudy[] = [
     coverImage: "/works/anyflix.jpg",
     accentColor: "#997950",
     liveUrl: "https://anyflix-frontend.vercel.app/",
+    credentials: {
+      label: "Premium Demo Login",
+      email: "premium@anyflix.fun",
+      password: "@Premium.fun",
+      note: "Use these demo credentials to test full premium streaming features and exclusive content.",
+    },
     challenge:
       "Build a progressive web app that delivers a native-like streaming experience across all devices. The platform needed offline support, instant loading, and a cinematic dark UI — all while running entirely in the browser without an app store listing.",
     process: [

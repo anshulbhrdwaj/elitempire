@@ -1,11 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import type { CaseStudy } from "@/lib/works";
 import TextReveal from "@/components/ui/TextReveal";
 import IframePreview from "@/components/ui/IframePreview";
 
 export default function CaseStudyHero({ project }: { project: CaseStudy }) {
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
+  const copyToClipboard = (text: string, field: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2500);
+  };
+
   return (
     <section className="relative min-h-[80vh] flex items-end overflow-hidden">
       {/* Background */}
@@ -99,13 +108,94 @@ export default function CaseStudyHero({ project }: { project: CaseStudy }) {
           </div>
         </motion.div>
 
+        {/* Credentials / Demo Login Card */}
+        {project.credentials && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.9 }}
+            className="mt-8 p-5 sm:p-6 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--accent-amber)]/30 shadow-xl relative overflow-hidden"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
+                  <span className="text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.14em] text-[var(--accent-amber)] font-bold">
+                    {project.credentials.label || "Demo Login Credentials"}
+                  </span>
+                </div>
+                <p className="text-[13px] text-[var(--text-muted)] max-w-xl">
+                  {project.credentials.note || "Use these credentials to experience full platform access."}
+                </p>
+              </div>
+
+              {/* Credential Pills */}
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                {/* ID / Email Pill */}
+                <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] font-[family-name:var(--font-mono)] text-[12px]">
+                  <span className="text-[var(--text-dim)] text-[10px] uppercase tracking-wider">ID:</span>
+                  <span className="text-[var(--text-primary)] font-semibold">{project.credentials.email}</span>
+                  <button
+                    onClick={() => copyToClipboard(project.credentials!.email, "email")}
+                    className="ml-1 p-1 text-[var(--text-muted)] hover:text-[var(--accent-amber)] transition-colors"
+                    title="Copy Email ID"
+                    aria-label="Copy Email ID"
+                  >
+                    {copiedField === "email" ? (
+                      <span className="text-[10px] text-[var(--accent-amber)] font-bold">✓ Copied</span>
+                    ) : (
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
+
+                {/* Password Pill */}
+                <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] font-[family-name:var(--font-mono)] text-[12px]">
+                  <span className="text-[var(--text-dim)] text-[10px] uppercase tracking-wider">PASS:</span>
+                  <span className="text-[var(--accent-amber)] font-semibold">{project.credentials.password}</span>
+                  <button
+                    onClick={() => copyToClipboard(project.credentials!.password, "password")}
+                    className="ml-1 p-1 text-[var(--text-muted)] hover:text-[var(--accent-amber)] transition-colors"
+                    title="Copy Password"
+                    aria-label="Copy Password"
+                  >
+                    {copiedField === "password" ? (
+                      <span className="text-[10px] text-[var(--accent-amber)] font-bold">✓ Copied</span>
+                    ) : (
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
+
+                {/* Live Link Button */}
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--accent-amber)] text-[var(--bg)] font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-md shadow-[var(--accent-amber)]/20"
+                  >
+                    <span>Open App ↗</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+
         {/* Live Website Preview Browser Window */}
         {project.liveUrl && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1 }}
-            className="mt-12 w-full h-[400px] sm:h-[500px] md:h-[600px]"
+            className="mt-8 sm:mt-12 w-full h-[400px] sm:h-[500px] md:h-[600px]"
           >
             <IframePreview url={project.liveUrl} title={project.title} accentColor={project.accentColor} interactive={true} />
           </motion.div>
