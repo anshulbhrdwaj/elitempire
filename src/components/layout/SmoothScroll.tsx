@@ -6,7 +6,7 @@ import Lenis from "lenis";
 export default function SmoothScroll({
   children,
 }: {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -31,5 +31,5 @@ export default function SmoothScroll({
     };
   }, []);
 
-  return <>{children}</>;
+  return children ? <>{children}</> : null;
 }
