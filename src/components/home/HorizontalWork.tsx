@@ -1,9 +1,8 @@
 "use client";
 
-// ── GSAP Horizontal Pan — Work Gallery
-// Pinned viewport track with luxury project cards on desktop (>= 1024px).
-// Fluid, evenly-spaced vertical grid on mobile (<1024px).
-// Opacity is preserved 100% across all viewports and scroll states.
+// ── GSAP Horizontal Pan — Selected Work Showcase
+// Awwwards-tier luxury gallery with pinned GSAP horizontal scroll on desktop (>=1024px)
+// and an airy, responsive bento grid on mobile (<1024px).
 
 import { useRef, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -22,42 +21,43 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, index, total, isDesktopScroll = false }: ProjectCardProps) {
   const [imgError, setImgError] = useState(false);
+  const [showCreds, setShowCreds] = useState(false);
   const primaryResult = project.results?.[0];
 
   return (
-    <div
-      className={`group relative flex flex-col justify-between rounded-[24px] sm:rounded-[28px] border border-[var(--border)] hover:border-[var(--accent)]/40 transition-all duration-500 p-5 sm:p-7 bg-[var(--surface)] shadow-2xl overflow-hidden ${
+    <article
+      className={`group relative flex flex-col justify-between rounded-[24px] sm:rounded-[32px] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-700 p-5 sm:p-7 bg-[var(--surface-elevated)]/90 backdrop-blur-xl shadow-2xl overflow-hidden ${
         isDesktopScroll
-          ? "flex-shrink-0 h-[72vh] max-h-[640px] min-h-[480px] w-[clamp(340px,36vw,520px)]"
-          : "w-full min-h-[460px] sm:min-h-[500px]"
+          ? "flex-shrink-0 h-[72vh] max-h-[660px] min-h-[490px] w-[clamp(350px,38vw,540px)]"
+          : "w-full min-h-[480px] sm:min-h-[520px]"
       }`}
       style={{
-        boxShadow: "0 20px 50px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+        boxShadow: "0 30px 60px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(200, 169, 126, 0.12)",
       }}
     >
-      {/* Ambient background glow matching project accent */}
+      {/* Ambient Radial Accent Glow */}
       <div
-        className="absolute -right-20 -bottom-20 w-64 h-64 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-[80px]"
+        className="absolute -right-24 -bottom-24 w-80 h-80 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-1000 blur-[100px]"
         style={{
           backgroundColor: project.accentColor || "var(--accent)",
         }}
       />
 
       {/* Top Meta Bar */}
-      <div className="relative z-10 flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-[var(--border)]/70">
-        <div className="flex items-center gap-2 sm:gap-2.5">
-          <span className="text-label text-[var(--accent)] text-[9px] sm:text-[10px] font-mono font-bold tracking-wider">
+      <div className="relative z-10 flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-[var(--border)]/80">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="text-label text-[var(--accent)] text-[10px] sm:text-[11px] font-mono font-bold tracking-widest">
             {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
-          <span className="text-[var(--text-dim)]">•</span>
-          <span className="text-label text-[var(--text-muted)] text-[9px] sm:text-[10px]">
+          <span className="text-[var(--text-dim)] text-[10px]">•</span>
+          <span className="text-label text-[var(--text-muted)] text-[9px] sm:text-[10px] tracking-wider">
             {project.client}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
           {project.liveUrl && (
-            <span className="inline-flex items-center gap-1.5 text-[8px] sm:text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] text-emerald-400/90 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+            <span className="inline-flex items-center gap-1.5 text-[8px] sm:text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-emerald-400/90 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Live
             </span>
@@ -68,74 +68,91 @@ function ProjectCard({ project, index, total, isDesktopScroll = false }: Project
         </div>
       </div>
 
-      {/* Visual Showcase Window */}
-      <div className="relative z-10 my-3 sm:my-4 flex-1 w-full rounded-2xl overflow-hidden border border-[var(--border)]/60 bg-[var(--surface-elevated)] min-h-[200px] xs:min-h-[220px] sm:min-h-[240px]">
+      {/* Image Showcase Frame */}
+      <div className="relative z-10 my-3 sm:my-4 flex-1 w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg)] min-h-[200px] xs:min-h-[220px] sm:min-h-[250px] group/img">
         <img
           src={!imgError && project.coverImage ? project.coverImage : `https://picsum.photos/seed/elitempire-${project.slug}/800/600`}
           alt={project.title}
           width={1376}
           height={768}
           onError={() => setImgError(true)}
-          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+          className="w-full h-full object-cover object-top transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/img:scale-105"
           loading={index < 2 ? "eager" : "lazy"}
           decoding="async"
         />
 
-        {/* Subtle gradient vignette */}
+        {/* Ambient Overlay Gradient */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: "linear-gradient(to top, rgba(6,6,8,0.7) 0%, transparent 40%, rgba(6,6,8,0.2) 100%)",
+            background: "linear-gradient(to top, rgba(6,6,8,0.75) 0%, transparent 45%, rgba(6,6,8,0.25) 100%)",
           }}
         />
 
-        {/* Highlight Metric Pill on image */}
+        {/* Key Metric Pill Overlay */}
         {primaryResult && (
-          <div className="absolute bottom-3 left-3 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--bg)]/90 backdrop-blur-md border border-[var(--border)]">
-            <span className="font-[family-name:var(--font-display)] font-bold text-[11px] sm:text-[12px] text-[var(--accent)]">
+          <div className="absolute bottom-3 left-3 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg)]/90 backdrop-blur-md border border-[var(--border-accent)] shadow-lg">
+            <span className="font-[family-name:var(--font-display)] font-bold text-[11px] sm:text-[12px] text-[var(--accent)] tracking-tight">
               {primaryResult.value}
             </span>
-            <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] uppercase tracking-wider">
+            <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-secondary)] uppercase tracking-wider">
               {primaryResult.metric}
             </span>
           </div>
         )}
+
+        {/* Demo Credentials Pill if available */}
+        {project.credentials && (
+          <div className="absolute top-3 right-3 z-20">
+            <button
+              onClick={() => setShowCreds(!showCreds)}
+              className="text-[9px] font-[family-name:var(--font-mono)] text-[var(--accent)] bg-[var(--bg)]/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-[var(--border-accent)] hover:bg-[var(--accent-dim)] transition-colors cursor-pointer"
+            >
+              {showCreds ? "Hide Demo Login" : "Demo Login"}
+            </button>
+            {showCreds && (
+              <div className="absolute right-0 top-7 w-64 p-3 rounded-xl bg-[var(--surface-card)] border border-[var(--border-accent)] shadow-2xl text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-secondary)] space-y-1 z-30">
+                <p className="text-[var(--accent)] font-bold mb-1">{project.credentials.label || "Demo Login"}</p>
+                <p><span className="text-[var(--text-dim)]">User:</span> {project.credentials.email}</p>
+                <p><span className="text-[var(--text-dim)]">Pass:</span> {project.credentials.password}</p>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Content & Actions */}
+      {/* Content & Service Badges */}
       <div className="relative z-10 flex flex-col gap-2.5 sm:gap-3">
         <div>
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] xs:text-[22px] sm:text-[24px] md:text-[26px] text-[var(--text-primary)] leading-tight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-300">
-              {project.title}
-            </h3>
-          </div>
-          <p className="text-body text-[12px] sm:text-[13px] text-[var(--text-muted)] line-clamp-2 leading-relaxed">
+          <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] xs:text-[22px] sm:text-[24px] md:text-[26px] text-[var(--text-primary)] leading-tight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-300">
+            {project.title}
+          </h3>
+          <p className="text-body text-[12px] sm:text-[13px] text-[var(--text-muted)] line-clamp-2 leading-relaxed mt-1">
             {project.tagline}
           </p>
         </div>
 
-        {/* Services / Tags */}
-        <div className="flex flex-wrap gap-1.5 pt-1.5 sm:pt-2">
+        {/* Services Badges */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
           {project.services.map((service) => (
             <span
               key={service}
-              className="text-[8px] xs:text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--text-dim)] group-hover:border-[var(--accent)]/30 group-hover:text-[var(--text-muted)] transition-colors"
+              className="text-[8px] xs:text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/80 text-[var(--text-muted)] group-hover:border-[var(--border-accent)] transition-colors"
             >
               {service}
             </span>
           ))}
         </div>
 
-        {/* Buttons footer */}
-        <div className="flex items-center justify-between gap-3 pt-3 mt-1 border-t border-[var(--border)]/70">
+        {/* Actions Footer */}
+        <div className="flex items-center justify-between gap-3 pt-3 mt-1 border-t border-[var(--border)]/80">
           <a
             href={`/work/${project.slug}`}
-            className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.14em] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+            className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.14em] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors group/link"
           >
             Case Study
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="transition-transform duration-300 group-hover:translate-x-1">
-              <path d="M1 6H11M11 6L6 1M1 6L6 11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="transition-transform duration-300 group-hover/link:translate-x-1">
+              <path d="M1 6H11M11 6L6 1M11 6L6 11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </a>
 
@@ -144,7 +161,7 @@ function ProjectCard({ project, index, total, isDesktopScroll = false }: Project
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-[var(--accent)] hover:text-[var(--accent-light)] hover:underline transition-colors"
+              className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-[var(--accent)] hover:text-[var(--accent-light)] transition-colors"
             >
               Live Demo
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
@@ -154,7 +171,7 @@ function ProjectCard({ project, index, total, isDesktopScroll = false }: Project
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -164,8 +181,9 @@ export default function HorizontalWork() {
   const progressRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
 
-  // Detect mobile on mount and on resize
+  // Detect mobile viewport on mount & resize
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 1024);
     check();
@@ -173,6 +191,7 @@ export default function HorizontalWork() {
     return () => window.removeEventListener("resize", check);
   }, []);
 
+  // GSAP Horizontal Pinned Scroll
   useEffect(() => {
     if (reduce || isMobile || !wrapRef.current || !trackRef.current) return;
 
@@ -193,6 +212,8 @@ export default function HorizontalWork() {
             if (progressRef.current) {
               progressRef.current.style.transform = `scaleX(${self.progress})`;
             }
+            const current = Math.min(works.length - 1, Math.floor(self.progress * works.length * 0.999));
+            setActiveIdx(current);
           },
         },
       });
@@ -201,18 +222,18 @@ export default function HorizontalWork() {
     return () => ctx.revert();
   }, [reduce, isMobile]);
 
-  // Fallback: mobile (<1024px) OR reduced-motion — clean, evenly-spaced vertical grid
+  // Mobile (<1024px) or Reduced Motion View
   if (reduce || isMobile) {
     return (
-      <section className="section-pad" aria-label="Selected work">
+      <section className="section-pad bg-[var(--bg)]" aria-label="Selected work">
         <div className="container">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 gap-6 border-b border-[var(--border)] pb-6">
             <div>
               <span className="text-label text-[var(--accent)] tracking-[0.22em] text-[9px] mb-2 block">
                 SELECTED CLIENT WORKS
               </span>
-              <h2 className="text-display-lg">
-                The proof is in <span className="text-accent">the pixels.</span>
+              <h2 className="text-display-lg leading-[0.95]">
+                The proof is in <span className="text-accent font-[family-name:var(--font-canterbury)] font-normal italic">the pixels.</span>
               </h2>
             </div>
             <a href="/work" className="btn-outlined self-start sm:self-end shrink-0 py-2.5 px-6 text-[10px]">
@@ -236,10 +257,10 @@ export default function HorizontalWork() {
     );
   }
 
-  // Desktop (>=1024px) pinned horizontal gallery
+  // Desktop (>=1024px) Pinned Horizontal Gallery
   return (
     <section ref={wrapRef} className="relative overflow-hidden bg-[var(--bg)]" aria-label="Selected work">
-      {/* Top Header & Interactive Scrub Progress Bar */}
+      {/* Header Bar with Counter & Progress Line */}
       <div className="container absolute top-8 sm:top-10 left-1/2 -translate-x-1/2 z-30 pointer-events-none w-full">
         <div className="flex flex-col gap-4">
           <motion.div
@@ -254,21 +275,25 @@ export default function HorizontalWork() {
                 SELECTED CLIENT WORKS
               </span>
               <h2 className="text-display-lg leading-[0.95]">
-                The proof is in <span className="text-accent">the pixels.</span>
+                The proof is in <span className="text-accent font-[family-name:var(--font-canterbury)] font-normal italic">the pixels.</span>
               </h2>
             </div>
 
             <div className="flex items-center gap-6 pointer-events-auto">
-              <span className="hidden md:inline-block text-label text-[var(--text-dim)] text-[10px]">
-                SCROLL TO EXPLORE →
-              </span>
+              <div className="hidden md:flex items-center gap-3 font-[family-name:var(--font-mono)] text-[11px] text-[var(--text-muted)]">
+                <span className="text-[var(--accent)] font-bold">
+                  {String(activeIdx + 1).padStart(2, "0")}
+                </span>
+                <span className="text-[var(--text-dim)]">/</span>
+                <span>{String(works.length).padStart(2, "0")}</span>
+              </div>
               <a href="/work" className="btn-outlined py-2.5 px-6 text-[10px]">
                 All Case Studies
               </a>
             </div>
           </motion.div>
 
-          {/* Scrub Track Line */}
+          {/* Scrub Progress Line */}
           <div className="w-full h-px bg-[var(--border)] relative overflow-hidden">
             <div
               ref={progressRef}
@@ -278,7 +303,7 @@ export default function HorizontalWork() {
         </div>
       </div>
 
-      {/* Horizontal Pinned Track — Cards float centered vertically */}
+      {/* Horizontal Pinned Track */}
       <div
         ref={trackRef}
         className="flex h-[100dvh] items-center gap-6 sm:gap-8 pl-5 sm:pl-8 md:pl-12 lg:pl-16 xl:pl-20 2xl:pl-24 pr-24 pt-24"
