@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Cursor from '@/components/layout/Cursor';
 import NoiseOverlay from '@/components/ui/NoiseOverlay';
-import CloudPreloader from '@/components/ui/CloudPreloader';
+import CodePreloader from '@/components/ui/CodePreloader';
 import SmoothScroll from '@/components/layout/SmoothScroll';
 import { LanguageProvider } from '@/context/LanguageContext';
 
@@ -333,7 +333,7 @@ const breadcrumbSchema = breadcrumbItems.length > 0 ? {
     )}
   </head>
   <body class="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden">
-    <CloudPreloader client:load />
+    <CodePreloader client:load />
     <SmoothScroll client:load />
     <Cursor client:load />
     <NoiseOverlay client:load />
