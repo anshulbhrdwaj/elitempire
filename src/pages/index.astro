@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero';
 import TrustBar from '@/components/home/TrustBar';
@@ -39,30 +38,30 @@ const homeKeywords = [
   <!-- Section 1: Hero — split layout, R3F sphere, stat strip -->
   <Hero client:load />
 
-  <!-- Section 2: Trust bar — ONE marquee (MARQUEE MAX-ONE-PER-PAGE honored) -->
-  <TrustBar client:load />
+  <!-- Section 2: Trust bar — ONE marquee -->
+  <TrustBar client:visible />
 
-  <!-- Section 3: Services — GSAP sticky-stack (canonical 5.A) -->
-  <StickyServices client:load />
+  <!-- Section 3: Services — Sticky stack -->
+  <StickyServices client:visible />
 
-  <!-- Section 4: Work — GSAP horizontal pan (canonical 5.B) -->
-  <HorizontalWork client:load />
+  <!-- Section 4: Work — Horizontal pan -->
+  <HorizontalWork client:visible />
 
   <!-- Section 5: Manifesto / Stat grid -->
-  <Manifesto client:load />
+  <Manifesto client:visible />
 
   <!-- Section 6: Process — accordion reveal -->
-  <Process client:load />
+  <Process client:visible />
 
   <!-- Section 7: Testimonials — 3-column quote grid -->
-  <Testimonials client:load />
+  <Testimonials client:visible />
 
   <!-- Section 8: Team — split screen portrait -->
-  <TeamSection client:load />
+  <TeamSection client:visible />
 
   <!-- Section 9: FAQ — hairline accordion -->
-  <FAQSection client:load />
+  <FAQSection client:visible />
 
   <!-- Section 10: CTA — full-bleed with orb -->
-  <CTASection client:load />
+  <CTASection client:visible />
 </BaseLayout>

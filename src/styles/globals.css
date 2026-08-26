@@ -443,8 +443,8 @@ body {
 .hairline-accent { border-top: 1px solid var(--border-accent); }
 
 /* Section spacing — Disciplined rhythmic vertical scale */
-.section-pad { padding-top: 96px; padding-bottom: 96px; }
-.section-pad-lg { padding-top: 140px; padding-bottom: 140px; }
+.section-pad { padding-top: 96px; padding-bottom: 96px; content-visibility: auto; contain-intrinsic-size: 1px 600px; }
+.section-pad-lg { padding-top: 140px; padding-bottom: 140px; content-visibility: auto; contain-intrinsic-size: 1px 800px; }
 
 @media (min-width: 1024px) {
   .section-pad { padding-top: 130px; padding-bottom: 130px; }

@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ServicesHero from '@/components/services/ServicesHero';
 import ServicesList from '@/components/services/ServicesList';
@@ -13,6 +12,6 @@ import ServicesCTA from '@/components/services/ServicesCTA';
   ogDescription="Web development, SaaS platforms, MVPs, internal tools, Figma-to-code, and staff augmentation. Built by senior engineers, delivered on time."
 >
   <ServicesHero client:load />
-  <ServicesList client:load />
-  <ServicesCTA client:load />
+  <ServicesList client:visible />
+  <ServicesCTA client:visible />
 </BaseLayout>

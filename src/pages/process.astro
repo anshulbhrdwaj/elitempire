@@ -1,5 +1,4 @@
 ---
-export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Process from '@/components/home/Process';
 import CTASection from '@/components/home/CTASection';
@@ -23,6 +22,6 @@ import CTASection from '@/components/home/CTASection';
     </div>
   </section>
 
-  <Process client:load />
-  <CTASection client:load />
+  <Process client:visible />
+  <CTASection client:visible />
 </BaseLayout>

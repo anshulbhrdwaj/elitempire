@@ -334,14 +334,14 @@ const breadcrumbSchema = breadcrumbItems.length > 0 ? {
   </head>
   <body class="bg-[var(--bg)] text-[var(--text-primary)] overflow-x-hidden">
     <CodePreloader client:load />
-    <SmoothScroll client:load />
-    <Cursor client:load />
-    <NoiseOverlay client:load />
     <Navbar client:load />
+    <SmoothScroll client:idle />
+    <Cursor client:idle />
+    <NoiseOverlay client:idle />
     <main class="min-h-screen">
       <slot />
     </main>
-    <Footer client:load />
+    <Footer client:visible />
     <noscript>
       <div style="padding: 2rem; max-width: 800px; margin: 0 auto; font-family: system-ui, sans-serif; color: #e0d6c8; background: #0A0A0B;">
         <h2>Elitempire — Custom Web Application & SaaS Development Studio</h2>
