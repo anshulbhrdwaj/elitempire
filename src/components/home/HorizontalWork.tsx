@@ -19,7 +19,7 @@ export default function HorizontalWork() {
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
   const [showCreds, setShowCreds] = useState(false);
 
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const cardRef = useRef<HTMLDivElement>(null);
   const textContentRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -82,43 +82,14 @@ export default function HorizontalWork() {
         );
       }
 
-      // 2. 3D Stacked Cards Rotational Animation (GPU composited)
-      works.forEach((_, idx) => {
-        const cardEl = cardsRef.current[idx];
-        if (!cardEl) return;
-
-        const offset = idx - active;
-        const isActive = idx === active;
-        const isNeighbor = Math.abs(offset) === 1;
-        const isVisible = isActive || isNeighbor;
-
-        const targetRotate = isActive
-          ? 0
-          : offset > 0
-          ? idx % 2 === 0
-            ? 5
-            : -5
-          : idx % 2 === 0
-          ? -5
-          : 5;
-        const targetScale = isActive ? 1 : 0.92;
-        const targetY = isActive ? 0 : offset * 12;
-        const targetOpacity = isActive ? 1 : isNeighbor ? 0.35 : 0;
-        const targetZIndex = isActive ? 40 : isNeighbor ? 20 : 0;
-
-        gsap.to(cardEl, {
-          rotate: targetRotate,
-          scale: targetScale,
-          y: targetY,
-          opacity: targetOpacity,
-          zIndex: targetZIndex,
-          autoAlpha: isVisible ? targetOpacity : 0, // autoAlpha sets visibility: hidden when opacity is 0 (skips GPU raster)
-          duration: 0.5,
-          ease: "power3.out",
-          force3D: true,
-          overwrite: "auto",
-        });
-      });
+      // 2. Active Visible Card Animation (GPU composited)
+      if (cardRef.current) {
+        gsap.fromTo(
+          cardRef.current,
+          { opacity: 0, scale: 0.97, y: 12, force3D: true },
+          { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out", force3D: true }
+        );
+      }
     });
 
     return () => ctx.revert();
@@ -194,9 +165,9 @@ export default function HorizontalWork() {
         {/* Editorial Showcase Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
-          {/* Left Column: GSAP Stacked 3D Image Cards (7 cols) */}
+          {/* Left Column: Visual Showcase (Visible Card Only) (7 cols) */}
           <div className="lg:col-span-7 relative h-[360px] xs:h-[420px] sm:h-[500px] w-full flex items-center justify-center">
-            {/* Ambient Card Stack Glow mapped to active project accent */}
+            {/* Ambient Card Glow mapped to active project accent */}
             <div
               className="absolute inset-0 max-w-[550px] max-h-[440px] pointer-events-none transition-all duration-1000 opacity-30 blur-[80px] -z-10 rounded-full"
               style={{
@@ -204,94 +175,75 @@ export default function HorizontalWork() {
               }}
             />
 
-            {works.map((project, index) => {
-              const isActive = index === active;
-              const isNearby = Math.abs(index - active) <= 1;
+            <div
+              key={activeProject.slug}
+              ref={cardRef}
+              className="relative w-full h-full rounded-[28px] sm:rounded-[36px] overflow-hidden border border-[var(--border-accent)] bg-[var(--surface-elevated)] p-3 sm:p-4 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)] transition-colors duration-300"
+              style={{
+                transformOrigin: "50% 50%",
+                backfaceVisibility: "hidden",
+                contain: "paint",
+              }}
+            >
+              {/* Ambient Card Inner Glow */}
+              <div
+                className="absolute -inset-2 rounded-[32px] sm:rounded-[40px] pointer-events-none transition-opacity duration-700 opacity-25 blur-xl -z-10"
+                style={{
+                  background: `radial-gradient(circle at center, ${activeProject.accentColor || "var(--accent)"} 0%, transparent 70%)`,
+                }}
+              />
 
-              return (
-                <div
-                  key={project.slug}
-                  ref={(el) => { cardsRef.current[index] = el; }}
-                  onClick={() => {
-                    if (!isActive) setActive(index);
-                  }}
-                  className={`absolute inset-0 w-full h-full rounded-[28px] sm:rounded-[36px] overflow-hidden border bg-[var(--surface-elevated)] p-3 sm:p-4 shadow-xl transition-colors duration-300 cursor-pointer ${
-                    isActive
-                      ? "shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)] border-[var(--border-accent)]"
-                      : "border-[var(--border)]/60 hover:opacity-75"
-                  }`}
+              <div className="relative w-full h-full rounded-[20px] sm:rounded-[28px] overflow-hidden bg-[var(--bg)] group">
+                {/* Render Cover Image */}
+                <img
+                  src={!imgErrors[activeProject.slug] && activeProject.coverImage ? activeProject.coverImage : `https://picsum.photos/seed/elitempire-${activeProject.slug}/800/600`}
+                  alt={activeProject.title}
+                  width={1376}
+                  height={768}
+                  loading="eager"
+                  decoding="async"
+                  onError={() => setImgErrors((prev) => ({ ...prev, [activeProject.slug]: true }))}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   style={{
-                    transformOrigin: "50% 50%",
-                    transform: "translate3d(0,0,0)",
-                    backfaceVisibility: "hidden",
-                    contain: "paint",
+                    transform: "translateZ(0)",
                   }}
-                >
-                  {/* Ambient Card Inner Glow */}
-                  {isActive && (
-                    <div
-                      className="absolute -inset-2 rounded-[32px] sm:rounded-[40px] pointer-events-none transition-opacity duration-700 opacity-25 blur-xl -z-10"
-                      style={{
-                        background: `radial-gradient(circle at center, ${project.accentColor || "var(--accent)"} 0%, transparent 70%)`,
-                      }}
-                    />
+                />
+
+                {/* Glass Shine Highlight */}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%, rgba(6,6,8,0.7) 100%)",
+                  }}
+                />
+
+                {/* Top Badges */}
+                <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+                  <span className="text-[10px] sm:text-[11px] font-[family-name:var(--font-mono)] font-bold text-[var(--accent)] px-3.5 py-1 rounded-full bg-[var(--bg)] border border-[var(--border-accent)] shadow-md">
+                    {String(active + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}
+                  </span>
+
+                  {activeProject.liveUrl && (
+                    <span className="inline-flex items-center gap-1.5 text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-emerald-400 px-3 py-1 rounded-full bg-[var(--bg)] border border-emerald-500/40">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      Live Site
+                    </span>
                   )}
-
-                  <div className="relative w-full h-full rounded-[20px] sm:rounded-[28px] overflow-hidden bg-[var(--bg)] group">
-                    {/* Render Image (Eager for active, lazy for nearby, skipped for distant) */}
-                    {isNearby && (
-                      <img
-                        src={!imgErrors[project.slug] && project.coverImage ? project.coverImage : `https://picsum.photos/seed/elitempire-${project.slug}/800/600`}
-                        alt={project.title}
-                        width={1376}
-                        height={768}
-                        loading={isActive ? "eager" : "lazy"}
-                        decoding="async"
-                        onError={() => setImgErrors((prev) => ({ ...prev, [project.slug]: true }))}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                        style={{
-                          transform: "translateZ(0)",
-                        }}
-                      />
-                    )}
-
-                    {/* Glass Shine Highlight */}
-                    <div
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        background: "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%, rgba(6,6,8,0.7) 100%)",
-                      }}
-                    />
-
-                    {/* Top Badges */}
-                    <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-                      <span className="text-[10px] sm:text-[11px] font-[family-name:var(--font-mono)] font-bold text-[var(--accent)] px-3.5 py-1 rounded-full bg-[var(--bg)] border border-[var(--border-accent)] shadow-md">
-                        {String(index + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}
-                      </span>
-
-                      {project.liveUrl && (
-                        <span className="inline-flex items-center gap-1.5 text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-emerald-400 px-3 py-1 rounded-full bg-[var(--bg)] border border-emerald-500/40">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          Live Site
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Bottom Key Metric Overlay Pill */}
-                    {project.results?.[0] && (
-                      <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2.5 px-4 py-2 rounded-full bg-[var(--bg)] border border-[var(--border-accent)] shadow-lg">
-                        <span className="font-[family-name:var(--font-display)] font-bold text-[14px] sm:text-[15px] text-[var(--accent)]">
-                          {project.results[0].value}
-                        </span>
-                        <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-secondary)] uppercase tracking-wider">
-                          {project.results[0].metric}
-                        </span>
-                      </div>
-                    )}
-                  </div>
                 </div>
-              );
-            })}
+
+                {/* Bottom Key Metric Overlay Pill */}
+                {activeProject.results?.[0] && (
+                  <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2.5 px-4 py-2 rounded-full bg-[var(--bg)] border border-[var(--border-accent)] shadow-lg">
+                    <span className="font-[family-name:var(--font-display)] font-bold text-[14px] sm:text-[15px] text-[var(--accent)]">
+                      {activeProject.results[0].value}
+                    </span>
+                    <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-secondary)] uppercase tracking-wider">
+                      {activeProject.results[0].metric}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Right Column: GSAP Animated Text Details & Controls (5 cols) */}
