@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import Cursor from '@/components/layout/Cursor';
 import CodePreloader from '@/components/ui/CodePreloader';
 import SmoothScroll from '@/components/layout/SmoothScroll';
+import AudioPlayer from '@/components/ui/AudioPlayer';
 // NOTE: LanguageProvider is intentionally not mounted. Astro islands hydrate
 // independently, so a React context provider here could not reach them; every
 // consumer uses the localStorage-backed fallback in useLanguage() instead.
@@ -371,6 +372,7 @@ const breadcrumbSchema = breadcrumbItems.length > 0 ? {
     <Navbar client:load />
     <SmoothScroll client:idle />
     <Cursor client:idle />
+    <AudioPlayer client:load />
     <!-- Film grain. Static tiled texture + GPU-composited drift; see .noise-overlay
          in globals.css. This replaced a React island that regenerated a
          full-viewport ImageData 15x/s on every page. -->

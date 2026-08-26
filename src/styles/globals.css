@@ -587,3 +587,29 @@ font { background-color: transparent !important; box-shadow: none !important; }
 /* Hidden before paint so the preloader never flashes on devices that skip it.
    CodePreloader then unmounts itself on mount. */
 [data-perf="low"] .code-preloader { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   AUDIO EQUALIZER ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes eq-1 {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+@keyframes eq-2 {
+  0%, 100% { height: 14px; }
+  50% { height: 6px; }
+}
+@keyframes eq-3 {
+  0%, 100% { height: 8px; }
+  50% { height: 18px; }
+}
+@keyframes eq-4 {
+  0%, 100% { height: 16px; }
+  50% { height: 5px; }
+}
+
+.animate-eq-1 { animation: eq-1 0.8s ease-in-out infinite; }
+.animate-eq-2 { animation: eq-2 0.7s ease-in-out infinite 0.15s; }
+.animate-eq-3 { animation: eq-3 0.9s ease-in-out infinite 0.3s; }
+.animate-eq-4 { animation: eq-4 0.75s ease-in-out infinite 0.1s; }
+

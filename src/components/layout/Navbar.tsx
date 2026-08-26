@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import { SoundToggleNavbar } from "@/components/ui/AudioPlayer";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Navbar() {
@@ -104,6 +105,7 @@ export default function Navbar() {
 
           {/* Right side */}
           <div className="hidden lg:flex items-center gap-4">
+            <SoundToggleNavbar />
             <LanguageSwitcher />
 
             {/* Availability indicator */}
@@ -218,7 +220,10 @@ export default function Navbar() {
                 transition={{ duration: 0.5, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col items-center gap-4 mt-8"
               >
-                <LanguageSwitcher />
+                <div className="flex items-center gap-3">
+                  <SoundToggleNavbar />
+                  <LanguageSwitcher />
+                </div>
                 <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]" />
                   {t("nav.available", "Available for projects")}
