@@ -56,8 +56,10 @@ export default function Footer() {
               <img
                 src="/logo-clean.png"
                 alt="Elitempire"
-                width={2000}
-                height={487}
+                width={800}
+                height={195}
+                loading="lazy"
+                decoding="async"
                 className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
               />
             </a>

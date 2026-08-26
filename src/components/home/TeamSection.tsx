@@ -135,10 +135,13 @@ export default function TeamSection() {
           {/* Photo with GTA color grading */}
           <div className="absolute inset-0">
             <img
-              src="/images/us2.png"
+              src="/images/us2.webp"
               alt="Ria Sekhri and Anshul Bhardwaj — the Elitempire team"
+              width={1013}
+              height={1800}
               className="w-full h-full object-contain object-bottom scale-140"
               loading="eager"
+              decoding="async"
             />
           </div>
 

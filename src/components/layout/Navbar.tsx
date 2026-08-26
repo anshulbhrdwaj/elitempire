@@ -78,8 +78,9 @@ export default function Navbar() {
             <img
               src="/logo-clean.png"
               alt="Elitempire"
-              width={2000}
-              height={487}
+              width={800}
+              height={195}
+              decoding="async"
               className="h-7 sm:h-8 md:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
             />
           </a>

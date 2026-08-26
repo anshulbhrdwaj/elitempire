@@ -73,9 +73,12 @@ function ProjectCard({ project, index, total, isDesktopScroll = false }: Project
         <img
           src={!imgError && project.coverImage ? project.coverImage : `https://picsum.photos/seed/elitempire-${project.slug}/800/600`}
           alt={project.title}
+          width={1376}
+          height={768}
           onError={() => setImgError(true)}
           className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
           loading={index < 2 ? "eager" : "lazy"}
+          decoding="async"
         />
 
         {/* Subtle gradient vignette */}

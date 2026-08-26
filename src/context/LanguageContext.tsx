@@ -41,15 +41,109 @@ const defaultContextValue: LanguageContextType = {
 
 const LanguageContext = createContext<LanguageContextType>(defaultContextValue);
 
+// ── Google Translate, loaded on demand.
+//
+// This used to be injected on every page load, on every page — a third-party
+// script plus its DOM mutation observers on the critical path for the ~all-English
+// majority. It is now pulled in only when a non-English locale is actually in
+// play: either one was stored from a previous visit, or the user just picked one.
+//
+// Module-scoped so the promise survives provider remounts and is shared by the
+// island fallback in useLanguage().
+let gtReady: Promise<void> | null = null;
+let bootApplied = false;
+
+function ensureGoogleTranslate(): Promise<void> {
+  if (gtReady) return gtReady;
+  if (typeof document === "undefined") return Promise.resolve();
+
+  gtReady = new Promise<void>((resolve) => {
+    // The host element normally comes from LanguageProvider, but that provider is
+    // not mounted in BaseLayout — every consumer runs through the island fallback
+    // in useLanguage() — so create it here rather than depend on it existing.
+    if (!document.getElementById("google_translate_element")) {
+      const host = document.createElement("div");
+      host.id = "google_translate_element";
+      host.className = "hidden";
+      document.body.appendChild(host);
+    }
+
+    (window as any).googleTranslateElementInit = () => {
+      try {
+        if ((window as any).google?.translate?.TranslateElement) {
+          new (window as any).google.translate.TranslateElement(
+            { pageLanguage: "en", autoDisplay: false },
+            "google_translate_element"
+          );
+        }
+      } catch (err) {
+        console.warn("Google Translate init error:", err);
+      }
+      resolve();
+    };
+
+    const script = document.createElement("script");
+    script.id = "google-translate-script";
+    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    script.async = true;
+    script.onerror = () => {
+      console.warn("Google Translate script failed to load.");
+      resolve();
+    };
+    document.body.appendChild(script);
+  });
+
+  return gtReady;
+}
+
+async function applyGoogleTranslate(langCode: string) {
+  try {
+    const formattedCode = langCode.toLowerCase();
+    const domain = window.location.hostname;
+
+    // Cookies first: if the widget never comes up, a reload still lands on the
+    // right language.
+    document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${domain}`;
+    document.cookie = `googtrans=/en/${formattedCode}; path=/;`;
+    if (domain.includes(".")) {
+      const rootDomain = "." + domain.split(".").slice(-2).join(".");
+      document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${rootDomain}`;
+    }
+
+    await ensureGoogleTranslate();
+
+    const poke = (el: HTMLSelectElement) => {
+      el.value = formattedCode;
+      el.dispatchEvent(new Event("change"));
+      el.dispatchEvent(new Event("input"));
+    };
+
+    const selectEl = document.querySelector(".goog-te-combo") as HTMLSelectElement | null;
+    if (selectEl) {
+      poke(selectEl);
+      return;
+    }
+
+    setTimeout(() => {
+      const retrySelect = document.querySelector(".goog-te-combo") as HTMLSelectElement | null;
+      if (retrySelect) poke(retrySelect);
+      else window.location.reload();
+    }, 400);
+  } catch (e) {
+    console.warn("Failed to apply Google Translate:", e);
+  }
+}
+
 export function LanguageProvider({ children }: { children?: React.ReactNode }) {
   const [locale, setLocaleState] = useState<string>("en");
 
   useEffect(() => {
-    // 1. Read saved locale on mount
+    // 1. Read saved locale on mount. Only a non-English one needs the widget.
     try {
       const saved = localStorage.getItem("elitempire_locale");
       if (saved) {
         setLocaleState(saved);
+        if (saved !== "en") applyGoogleTranslate(saved);
       }
     } catch (e) {}
 
@@ -74,79 +168,11 @@ export function LanguageProvider({ children }: { children?: React.ReactNode }) {
     };
     window.addEventListener("unhandledrejection", handleUnhandledRejection);
 
-    // 4. Inject Google Translate script if not present
-    if (!document.getElementById("google-translate-script")) {
-      const script = document.createElement("script");
-      script.id = "google-translate-script";
-      script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      script.async = true;
-      script.onerror = () => {
-        console.warn("Google Translate script failed to load.");
-      };
-      document.body.appendChild(script);
-
-      (window as any).googleTranslateElementInit = () => {
-        try {
-          if ((window as any).google?.translate?.TranslateElement) {
-            new (window as any).google.translate.TranslateElement(
-              {
-                pageLanguage: "en",
-                autoDisplay: false,
-              },
-              "google_translate_element"
-            );
-
-            // Apply saved language if any
-            const savedLang = localStorage.getItem("elitempire_locale");
-            if (savedLang && savedLang !== "en") {
-              setTimeout(() => applyGoogleTranslate(savedLang), 300);
-            }
-          }
-        } catch (err) {
-          console.warn("Google Translate init error:", err);
-        }
-      };
-    }
-
     return () => {
       window.removeEventListener("elitempire_locale_change", handleLocaleSync);
       window.removeEventListener("unhandledrejection", handleUnhandledRejection);
     };
   }, []);
-
-  const applyGoogleTranslate = (langCode: string) => {
-    try {
-      const formattedCode = langCode.toLowerCase();
-      const domain = window.location.hostname;
-
-      document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${domain}`;
-      document.cookie = `googtrans=/en/${formattedCode}; path=/;`;
-      if (domain.includes(".")) {
-        const rootDomain = "." + domain.split(".").slice(-2).join(".");
-        document.cookie = `googtrans=/en/${formattedCode}; path=/; domain=${rootDomain}`;
-      }
-
-      const selectEl = document.querySelector(".goog-te-combo") as HTMLSelectElement;
-      if (selectEl) {
-        selectEl.value = formattedCode;
-        selectEl.dispatchEvent(new Event("change"));
-        selectEl.dispatchEvent(new Event("input"));
-      } else {
-        setTimeout(() => {
-          const retrySelect = document.querySelector(".goog-te-combo") as HTMLSelectElement;
-          if (retrySelect) {
-            retrySelect.value = formattedCode;
-            retrySelect.dispatchEvent(new Event("change"));
-            retrySelect.dispatchEvent(new Event("input"));
-          } else {
-            window.location.reload();
-          }
-        }, 400);
-      }
-    } catch (e) {
-      console.warn("Failed to apply Google Translate:", e);
-    }
-  };
 
   const setLocale = useCallback((newLocale: string) => {
     setLocaleState(newLocale);
@@ -154,7 +180,9 @@ export function LanguageProvider({ children }: { children?: React.ReactNode }) {
       localStorage.setItem("elitempire_locale", newLocale);
       window.dispatchEvent(new CustomEvent("elitempire_locale_change", { detail: newLocale }));
     } catch (e) {}
-    applyGoogleTranslate(newLocale);
+    // Switching back to English before the widget was ever loaded is a no-op —
+    // the page is already in its source language.
+    if (newLocale !== "en" || gtReady) applyGoogleTranslate(newLocale);
   }, []);
 
   const t = useCallback((path: string, fallback?: string): string => {
@@ -188,6 +216,17 @@ export function useLanguage() {
       }
     };
     window.addEventListener("elitempire_locale_change", handleLocaleSync);
+
+    // Restore a non-English locale from a previous visit. Guarded module-side
+    // because useLanguage() is called from many islands and this must run once.
+    if (!bootApplied) {
+      bootApplied = true;
+      try {
+        const saved = localStorage.getItem("elitempire_locale");
+        if (saved && saved !== "en") applyGoogleTranslate(saved);
+      } catch (e) {}
+    }
+
     return () => window.removeEventListener("elitempire_locale_change", handleLocaleSync);
   }, []);
 
@@ -195,12 +234,14 @@ export function useLanguage() {
     return context;
   }
 
-  // Island fallback when rendered independently
+  // Island fallback when rendered independently — in practice the live path,
+  // since LanguageProvider is not mounted.
   const setLocale = (newLocale: string) => {
     try {
       localStorage.setItem("elitempire_locale", newLocale);
       window.dispatchEvent(new CustomEvent("elitempire_locale_change", { detail: newLocale }));
     } catch (e) {}
+    if (newLocale !== "en" || gtReady) applyGoogleTranslate(newLocale);
   };
 
   return {

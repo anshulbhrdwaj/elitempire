@@ -104,6 +104,7 @@ export default function StackPage() {
                           width={24}
                           height={24}
                           loading="lazy"
+                          decoding="async"
                           className="w-6 h-6 opacity-60"
                         />
                       </div>

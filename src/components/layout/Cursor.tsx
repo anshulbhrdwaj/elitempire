@@ -1,7 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
-import { lerp, isTouchDevice } from "@/lib/utils";
+// ── Cursor — custom pointer, hover-capable devices only.
+//
+// Two changes from the original, both about idle cost:
+//  • The touch check now happens in an effect (via matchMedia) rather than in the
+//    render body. Branching on device capability during render disagrees with the
+//    SSR pass and produced a hydration mismatch; starting disabled and enabling
+//    after mount renders identically on both sides.
+//  • The rAF loop parks itself once the dot and ring have caught up with the
+//    pointer, and is woken by mousemove. Previously it ran at 60 fps forever,
+//    lerping values that had already converged.
+
+import { useEffect, useRef, useState } from "react";
+import { lerp } from "@/lib/utils";
 
 export default function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
@@ -10,22 +21,72 @@ export default function Cursor() {
   const mouse = useRef({ x: 0, y: 0 });
   const dotPos = useRef({ x: 0, y: 0 });
   const ringPos = useRef({ x: 0, y: 0 });
+  const [enabled, setEnabled] = useState(false);
   const [cursorState, setCursorState] = useState<"default" | "hover" | "view" | "hidden">("default");
   const [isVisible, setIsVisible] = useState(false);
 
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    mouse.current = { x: e.clientX, y: e.clientY };
-    if (!isVisible) setIsVisible(true);
-  }, [isVisible]);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+    setEnabled(true);
+  }, []);
 
   useEffect(() => {
-    if (isTouchDevice()) return;
+    if (!enabled) return;
 
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseleave", () => setIsVisible(false));
-    document.addEventListener("mouseenter", () => setIsVisible(true));
+    let raf = 0;
+    let running = false;
 
-    // Detect hover targets
+    const apply = (el: HTMLDivElement | null, x: number, y: number) => {
+      if (el) el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+    };
+
+    const animate = () => {
+      const { x, y } = mouse.current;
+
+      dotPos.current.x = lerp(dotPos.current.x, x, 0.15);
+      dotPos.current.y = lerp(dotPos.current.y, y, 0.15);
+      ringPos.current.x = lerp(ringPos.current.x, x, 0.08);
+      ringPos.current.y = lerp(ringPos.current.y, y, 0.08);
+
+      const settled =
+        Math.abs(dotPos.current.x - x) < 0.1 &&
+        Math.abs(dotPos.current.y - y) < 0.1 &&
+        Math.abs(ringPos.current.x - x) < 0.1 &&
+        Math.abs(ringPos.current.y - y) < 0.1;
+
+      if (settled) {
+        dotPos.current = { x, y };
+        ringPos.current = { x, y };
+      }
+
+      apply(dotRef.current, dotPos.current.x, dotPos.current.y);
+      apply(ringRef.current, ringPos.current.x, ringPos.current.y);
+      apply(labelRef.current, ringPos.current.x, ringPos.current.y);
+
+      if (settled) {
+        running = false;
+        return;
+      }
+      raf = requestAnimationFrame(animate);
+    };
+
+    const wake = () => {
+      if (running) return;
+      running = true;
+      raf = requestAnimationFrame(animate);
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouse.current.x = e.clientX;
+      mouse.current.y = e.clientY;
+      setIsVisible(true);
+      wake();
+    };
+
+    const handleLeave = () => setIsVisible(false);
+    const handleEnter = () => setIsVisible(true);
+
     const handleHoverIn = (e: Event) => {
       const target = e.target as HTMLElement;
       if (target.closest("a, button, [data-cursor='pointer']")) {
@@ -35,49 +96,25 @@ export default function Cursor() {
       }
     };
 
-    const handleHoverOut = () => {
-      setCursorState("default");
-    };
+    const handleHoverOut = () => setCursorState("default");
 
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseleave", handleLeave);
+    document.addEventListener("mouseenter", handleEnter);
     document.addEventListener("mouseover", handleHoverIn);
     document.addEventListener("mouseout", handleHoverOut);
-
-    // Animation loop
-    let raf: number;
-    const animate = () => {
-      const { x, y } = mouse.current;
-
-      dotPos.current.x = lerp(dotPos.current.x, x, 0.15);
-      dotPos.current.y = lerp(dotPos.current.y, y, 0.15);
-
-      ringPos.current.x = lerp(ringPos.current.x, x, 0.08);
-      ringPos.current.y = lerp(ringPos.current.y, y, 0.08);
-
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate(${dotPos.current.x}px, ${dotPos.current.y}px) translate(-50%, -50%)`;
-      }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate(${ringPos.current.x}px, ${ringPos.current.y}px) translate(-50%, -50%)`;
-      }
-      if (labelRef.current) {
-        labelRef.current.style.transform = `translate(${ringPos.current.x}px, ${ringPos.current.y}px) translate(-50%, -50%)`;
-      }
-
-      raf = requestAnimationFrame(animate);
-    };
-
-    raf = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseleave", handleLeave);
+      document.removeEventListener("mouseenter", handleEnter);
       document.removeEventListener("mouseover", handleHoverIn);
       document.removeEventListener("mouseout", handleHoverOut);
     };
-  }, [handleMouseMove]);
+  }, [enabled]);
 
-  // Hide on touch devices
-  if (typeof window !== "undefined" && isTouchDevice()) return null;
+  if (!enabled) return null;
 
   return (
     <>
@@ -119,13 +156,8 @@ export default function Cursor() {
 
       {/* View label */}
       {cursorState === "view" && (
-        <div
-          ref={labelRef}
-          className="fixed top-0 left-0 z-[999999] pointer-events-none"
-        >
-          <span className="text-label text-[var(--accent-amber)] text-[10px]">
-            VIEW
-          </span>
+        <div ref={labelRef} className="fixed top-0 left-0 z-[999999] pointer-events-none">
+          <span className="text-label text-[var(--accent-amber)] text-[10px]">VIEW</span>
         </div>
       )}
     </>
