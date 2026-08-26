@@ -1,5 +1,5 @@
 // Global Audio Manager for Background Ambience / Music
-// Handles singleton audio element, cross-page state persistence, smooth volume fading, and tab-visibility pausing.
+// Configured to be ON by default with immediate autoplay & interaction-fallback, full mute toggle, and cross-page state persistence.
 
 type AudioStateListener = (state: { isPlaying: boolean; volume: number; isMuted: boolean }) => void;
 
@@ -9,7 +9,7 @@ class AudioManager {
   private listeners: Set<AudioStateListener> = new Set();
   private isFading = false;
   private fadeTimer: number | null = null;
-  private targetVolume = 0.3; // Default elegant background level
+  private targetVolume = 0.35; // Ambient background volume
   private userMuted = false;
   private initialized = false;
 
@@ -29,13 +29,12 @@ class AudioManager {
     if (this.initialized || typeof window === "undefined") return;
     this.initialized = true;
 
-    // Load persisted settings (music is ON by default unless explicitly muted by user)
+    // Check if the user has explicitly muted audio previously
     try {
       const savedMuted = localStorage.getItem("elitempire_audio_muted");
-      if (savedMuted !== null) {
-        this.userMuted = savedMuted === "true";
+      if (savedMuted === "true") {
+        this.userMuted = true;
       } else {
-        // Default is unmuted (ON)
         this.userMuted = false;
       }
 
@@ -47,7 +46,7 @@ class AudioManager {
         }
       }
     } catch {
-      // Ignore storage errors
+      this.userMuted = false;
     }
 
     const audio = new Audio("/music.mp3");
@@ -79,6 +78,7 @@ class AudioManager {
     });
 
     audio.addEventListener("play", () => this.notify());
+    audio.addEventListener("playing", () => this.notify());
     audio.addEventListener("pause", () => this.notify());
     audio.addEventListener("volumechange", () => this.notify());
     audio.addEventListener("ended", () => this.notify());
@@ -89,7 +89,7 @@ class AudioManager {
       if (document.hidden) {
         if (this.isPlaying()) {
           wasPlayingBeforeHidden = true;
-          this.pause(false);
+          this.pause(false, false);
         }
       } else {
         if (wasPlayingBeforeHidden && !this.userMuted) {
@@ -115,28 +115,35 @@ class AudioManager {
       }
     });
 
-    // Autoplay by default: attempt direct playback immediately
+    // Start playback immediately by default (unless user explicitly muted previously)
     if (!this.userMuted) {
-      this.play(true).catch(() => {
-        // Browser autoplay policy blocked unprompted audio:
-        // Start playback seamlessly on the very first user interaction (click, touch, scroll, keydown)
-        const startOnUserGesture = () => {
-          if (!this.isPlaying() && !this.userMuted) {
-            this.play(true).catch(() => {});
-          }
-          cleanupGestureListeners();
-        };
-
-        const gestureEvents = ["pointerdown", "touchstart", "click", "scroll", "wheel", "keydown"];
-        const cleanupGestureListeners = () => {
-          gestureEvents.forEach((evt) => {
-            window.removeEventListener(evt, startOnUserGesture, true);
+      const startAudio = () => {
+        if (this.audio && !this.userMuted) {
+          this.audio.volume = this.targetVolume;
+          this.audio.play().then(() => {
+            this.notify();
+          }).catch(() => {
+            // Browser autoplay blocked unprompted start; wait for first interaction
           });
-        };
+        }
+      };
 
+      // 1. Direct autoplay attempt
+      startAudio();
+
+      // 2. Immediate user gesture fallback (ensures audio starts on first scroll, touch, or click)
+      const gestureEvents = ["pointerdown", "touchstart", "click", "scroll", "wheel", "keydown", "mousemove"];
+      const triggerOnFirstInteraction = () => {
+        if (!this.userMuted && (!this.audio || this.audio.paused)) {
+          startAudio();
+        }
         gestureEvents.forEach((evt) => {
-          window.addEventListener(evt, startOnUserGesture, { once: true, passive: true, capture: true });
+          window.removeEventListener(evt, triggerOnFirstInteraction, true);
         });
+      };
+
+      gestureEvents.forEach((evt) => {
+        window.addEventListener(evt, triggerOnFirstInteraction, { once: true, passive: true, capture: true });
       });
     }
   }
@@ -162,7 +169,7 @@ class AudioManager {
 
   public isPlaying(): boolean {
     if (!this.audio) return false;
-    return !this.audio.paused && !this.audio.ended && this.audio.readyState > 2;
+    return !this.audio.paused && !this.audio.ended;
   }
 
   public async play(fade = true): Promise<void> {
@@ -172,7 +179,6 @@ class AudioManager {
     this.userMuted = false;
     try {
       localStorage.setItem("elitempire_audio_muted", "false");
-      localStorage.setItem("elitempire_audio_playing", "true");
     } catch {}
 
     if (fade) {
@@ -181,7 +187,7 @@ class AudioManager {
       if (playPromise !== undefined) {
         await playPromise;
       }
-      this.fadeTo(this.targetVolume, 600);
+      this.fadeTo(this.targetVolume, 500);
     } else {
       this.audio.volume = this.targetVolume;
       await this.audio.play();
@@ -196,12 +202,11 @@ class AudioManager {
       this.userMuted = true;
       try {
         localStorage.setItem("elitempire_audio_muted", "true");
-        localStorage.setItem("elitempire_audio_playing", "false");
       } catch {}
     }
 
     if (fade) {
-      this.fadeTo(0, 400, () => {
+      this.fadeTo(0, 350, () => {
         this.audio?.pause();
         this.notify();
       });
@@ -216,7 +221,7 @@ class AudioManager {
       this.pause(true, true);
     } else {
       this.play(true).catch((err) => {
-        console.warn("Audio autoplay blocked by browser:", err);
+        console.warn("Audio play blocked by browser:", err);
       });
     }
   }
@@ -247,7 +252,7 @@ class AudioManager {
 
     this.isFading = true;
     const startVol = this.audio.volume;
-    const stepTime = 30;
+    const stepTime = 25;
     const totalSteps = Math.max(1, Math.floor(durationMs / stepTime));
     let step = 0;
 

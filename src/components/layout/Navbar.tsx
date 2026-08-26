@@ -128,10 +128,10 @@ export default function Navbar() {
             </MagneticButton>
           </div>
 
-          {/* Mobile hamburger */}
+          {/* Mobile hamburger — Clean Brass Lines (No ring/border) */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden flex flex-col gap-[5px] w-6 z-[70] relative"
+            className="lg:hidden flex flex-col justify-center items-center gap-[5px] w-7 h-7 z-[70] relative bg-transparent border-0 p-0 cursor-pointer"
             aria-label="Toggle menu"
           >
             <motion.span
@@ -139,18 +139,18 @@ export default function Navbar() {
                 rotate: mobileOpen ? 45 : 0,
                 y: mobileOpen ? 6.5 : 0,
               }}
-              className="block w-full h-[1.5px] bg-[var(--text-primary)] origin-center"
+              className="block w-6 h-[1.75px] bg-[var(--accent)] origin-center rounded-full"
             />
             <motion.span
               animate={{ opacity: mobileOpen ? 0 : 1, scaleX: mobileOpen ? 0 : 1 }}
-              className="block w-full h-[1.5px] bg-[var(--text-primary)] origin-center"
+              className="block w-6 h-[1.75px] bg-[var(--accent)] origin-center rounded-full"
             />
             <motion.span
               animate={{
                 rotate: mobileOpen ? -45 : 0,
                 y: mobileOpen ? -6.5 : 0,
               }}
-              className="block w-full h-[1.5px] bg-[var(--text-primary)] origin-center"
+              className="block w-6 h-[1.75px] bg-[var(--accent)] origin-center rounded-full"
             />
           </button>
         </nav>
