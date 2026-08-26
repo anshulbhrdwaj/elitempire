@@ -1,55 +1,63 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+// Single marquee — ONE per page rule (skill §5, MARQUEE MAX-ONE-PER-PAGE)
+// Shows tech stack and partner logos via Simple Icons CDN
+// NO category labels under logos (logo-only rule)
 
-const logos = [
-  { name: "Next.js", icon: "▲" },
-  { name: "React", icon: "⚛" },
-  { name: "Node.js", icon: "⬢" },
-  { name: "PostgreSQL", icon: "🐘" },
-  { name: "Vercel", icon: "▲" },
-  { name: "Figma", icon: "◆" },
+const LOGOS = [
+  { name: "React",       slug: "react"       },
+  { name: "Next.js",     slug: "nextdotjs"   },
+  { name: "TypeScript",  slug: "typescript"  },
+  { name: "Node.js",     slug: "nodedotjs"   },
+  { name: "PostgreSQL",  slug: "postgresql"  },
+  { name: "Supabase",    slug: "supabase"    },
+  { name: "Stripe",      slug: "stripe"      },
+  { name: "Vercel",      slug: "vercel"      },
+  { name: "Tailwind",    slug: "tailwindcss" },
+  { name: "AWS",         slug: "amazonaws"   },
+  { name: "Figma",       slug: "figma"       },
+  { name: "GitHub",      slug: "github"      },
 ];
 
-const trustStats = [
-  { value: "45+", label: "Live Products Shipped" },
-  { value: "100%", label: "Client Satisfaction" },
-  { value: "24hr", label: "Response Time" },
-  { value: "2026", label: "Actively Building" },
-];
+function LogoItem({ name, slug }: { name: string; slug: string }) {
+  return (
+    <span className="flex items-center gap-3 shrink-0 px-8">
+      {/* Simple Icons CDN — white color */}
+      <img
+        src={`https://cdn.simpleicons.org/${slug}/808080`}
+        alt={name}
+        width={20}
+        height={20}
+        loading="lazy"
+        decoding="async"
+        className="w-5 h-5 opacity-40 grayscale hover:opacity-70 hover:grayscale-0 transition-all duration-300"
+      />
+      <span className="text-label text-[var(--text-dim)] text-[10px]">{name}</span>
+    </span>
+  );
+}
 
 export default function TrustBar() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-10%" });
+  // Duplicate array for seamless loop
+  const items = [...LOGOS, ...LOGOS];
 
   return (
-    <section ref={ref} className="py-16 md:py-20 px-6 md:px-10 border-b border-[var(--border)]">
-      <div className="max-w-[1400px] mx-auto">
-        {/* Trust stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0">
-          {trustStats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className={`text-center py-4 ${
-                i < trustStats.length - 1
-                  ? "md:border-r border-[var(--border)]"
-                  : ""
-              }`}
-            >
-              <div className="font-[family-name:var(--font-display)] font-bold text-[28px] md:text-[36px] text-[var(--accent-amber)]">
-                {stat.value}
-              </div>
-              <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] uppercase tracking-[0.12em] mt-1">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+    <div className="relative w-full overflow-hidden py-6 border-t border-b border-[var(--border)]">
+      {/* Fade masks on edges */}
+      <div
+        className="absolute left-0 top-0 h-full w-24 z-10 pointer-events-none"
+        style={{ background: "linear-gradient(to right, var(--bg), transparent)" }}
+      />
+      <div
+        className="absolute right-0 top-0 h-full w-24 z-10 pointer-events-none"
+        style={{ background: "linear-gradient(to left, var(--bg), transparent)" }}
+      />
+
+      <div className="flex animate-marquee-left" style={{ width: "max-content" }}>
+        {items.map((logo, i) => (
+          <LogoItem key={`${logo.slug}-${i}`} name={logo.name} slug={logo.slug} />
+        ))}
       </div>
-    </section>
+    </div>
   );
 }

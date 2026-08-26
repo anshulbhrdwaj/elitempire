@@ -1,185 +1,122 @@
 "use client";
 
+// CTA — full-bleed dark section with animated gold orb.
+// Last section. ONE primary CTA: "Start a Project" (matching hero intent).
+// Full-viewport, no card, giant headline centered (editorial manifesto exception — ok for CTA sections).
+
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import ContactForm from "@/components/contact/ContactForm";
+import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function CTASection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-10%" });
+  const reduce = useReducedMotion();
+  const { t } = useLanguage();
 
   return (
     <section
-      id="inquiry"
-      ref={ref}
-      className="relative py-24 md:py-36 px-4 sm:px-6 md:px-10 border-t border-[var(--border)] overflow-hidden bg-[var(--bg)]"
+      className="relative min-h-[75vh] py-20 sm:py-28 flex items-center justify-center overflow-hidden border-t border-[var(--border)]"
+      aria-label="Get started CTA"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute inset-0 pointer-events-none">
+      {/* Dark background */}
+      <div className="absolute inset-0 bg-[var(--surface)]" />
+
+      {/* Animated orb */}
+      {!reduce && (
         <div
-          className="absolute inset-0"
+          className="absolute left-1/2 top-1/2 w-[80vw] max-w-[700px] aspect-square rounded-full pointer-events-none"
           style={{
-            background:
-              "radial-gradient(ellipse 70% 60% at 50% 30%, rgba(153, 121, 80, 0.09) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(200,169,126,0.09) 0%, rgba(200,169,126,0.03) 40%, transparent 70%)",
+            animation: "orb-pulse 7s ease-in-out infinite",
+            transform: "translate(-50%, -50%)",
+            transformOrigin: "50% 50%",
+            filter: "blur(12px)",
           }}
         />
-        <div className="absolute inset-0 grid-pattern opacity-15" />
-      </div>
+      )}
 
-      <div className="relative z-10 max-w-[1400px] mx-auto">
-        {/* Section Header */}
-        <div className="mb-14 md:mb-20 text-center max-w-3xl mx-auto">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-label text-[var(--accent-amber)] mb-4 block"
-          >
-            — START A PROJECT INQUIRY
-          </motion.span>
+      {/* Grid pattern */}
+      <div className="absolute inset-0 grid-pattern opacity-50 pointer-events-none" />
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-display-lg mb-6 leading-tight"
-          >
-            Tell us what&apos;s{" "}
-            <span className="text-accent">broken.</span>
-          </motion.h2>
+      {/* Accent line — top */}
+      <div
+        className="absolute top-0 left-0 right-0 h-px pointer-events-none"
+        style={{ background: "linear-gradient(to right, transparent 5%, var(--accent) 50%, transparent 95%)", opacity: 0.3 }}
+      />
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-body-lg text-[var(--text-muted)] max-w-xl mx-auto"
-          >
-            Whether it's an MVP you need in 6 weeks, a spreadsheet you've outgrown, a Figma file nobody will build, or a SaaS product you've been delaying — describe the problem. We'll tell you exactly how we solve it.
-          </motion.p>
-        </div>
+      {/* Content */}
+      <div className="relative z-10 flex flex-col items-center text-center px-6 md:px-10 max-w-[900px]">
+        <motion.span
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="text-label text-[var(--accent)] tracking-[0.22em] mb-10"
+        >
+          ELITEMPIRE STUDIO
+        </motion.span>
 
-        {/* Two Columns: Contact Details on Left, Interactive Form on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Direct Founder Contacts & Trust Badges */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="lg:col-span-5 space-y-8"
-          >
-            <div className="p-8 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface)]/70 backdrop-blur-sm space-y-6">
-              <div>
-                <span className="text-label text-[var(--accent-amber)] text-[10px] block mb-1">
-                  DIRECT FOUNDER COMMUNICATION
-                </span>
-                <h3 className="font-[family-name:var(--font-display)] font-bold text-[22px] text-[var(--text-primary)]">
-                  Anshul Bhardwaj & Ria Sekhri
-                </h3>
-                <p className="text-body text-[13px] text-[var(--text-muted)] mt-1">
-                  Full-Stack Architecture & UI/UX Product Engineering Studio
-                </p>
-              </div>
+        {/* Giant headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.95, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="text-display-2xl mb-8"
+        >
+          Let&apos;s build{" "}
+          <span className="text-accent">together.</span>
+        </motion.div>
 
-              {/* Instant WhatsApp */}
-              <div className="p-4 rounded-xl bg-[var(--accent-amber)]/10 border border-[var(--accent-amber)]/25">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
-                  <span className="text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] text-[var(--accent-amber)] font-semibold">
-                    Instant WhatsApp Connect
-                  </span>
-                </div>
-                <p className="text-[13px] text-[var(--text-muted)] mb-3">
-                  Need an urgent estimate or prefer real-time chat? Connect with us directly:
-                </p>
-                <a
-                  href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project%20inquiry."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[12px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-4 py-2 rounded-full bg-[var(--accent-amber)] text-[var(--bg)] font-bold hover:brightness-110 transition-all duration-300 shadow-md shadow-[var(--accent-amber)]/20"
-                >
-                  Chat on WhatsApp (+91 9257507337)
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-              </div>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="text-body-lg max-w-[42ch] mx-auto mb-14"
+        >
+          You have a problem that needs solving. We write the code that solves it.
+        </motion.p>
 
-              {/* Quick Info Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[var(--border)]/60">
-                <div>
-                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
-                    EMAIL
-                  </span>
-                  <a
-                    href="mailto:elitempire.in@gmail.com"
-                    className="text-[14px] font-[family-name:var(--font-mono)] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors"
-                  >
-                    elitempire.in@gmail.com
-                  </a>
-                </div>
+        {/* ONE CTA — same intent as hero: "Start a Project" */}
+        <motion.a
+          href="/contact"
+          className="btn-filled text-[12px] px-10 py-4"
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.7 }}
+          transition={{ duration: 0.6, delay: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
+          whileHover={{ scale: 1.03, y: -2 }}
+          whileTap={{ scale: 0.97 }}
+        >
+          Start a Project
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </motion.a>
 
-                <div>
-                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
-                    RESPONSE TIME
-                  </span>
-                  <p className="text-[14px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] font-medium">
-                    Within 24 Hours
-                  </p>
-                </div>
-
-                <div>
-                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
-                    STUDIO LOCATIONS
-                  </span>
-                  <p className="text-[13px] text-[var(--text-muted)]">
-                    Jaipur · Delhi NCR · Bengaluru
-                  </p>
-                </div>
-
-                <div>
-                  <span className="text-label text-[var(--text-dim)] text-[10px] block mb-1">
-                    AVAILABILITY
-                  </span>
-                  <p className="text-[13px] text-[var(--text-muted)]">
-                    Worldwide (US, UK, EU, UAE, India)
-                  </p>
-                </div>
-              </div>
-
-              {/* Guarantees */}
-              <div className="pt-3 border-t border-[var(--border)]/60 space-y-2 text-[12px] text-[var(--text-dim)] font-[family-name:var(--font-mono)]">
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--accent-amber)]">✓</span> 100% IP & Source Code Ownership
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--accent-amber)]">✓</span> Fixed Milestone-Based Pricing
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--accent-amber)]">✓</span> Continuous Staging Deployments
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Live Inquiry Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="lg:col-span-7 p-6 sm:p-10 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl shadow-black/40"
-          >
-            <div className="mb-6">
-              <h3 className="font-[family-name:var(--font-display)] font-bold text-[22px] sm:text-[24px] text-[var(--text-primary)]">
-                Describe the problem
-              </h3>
-              <p className="text-body text-[13px] text-[var(--text-muted)] mt-1">
-                No sales calls. No NDAs before the first reply. Just tell us what&apos;s blocking you — we respond within 24 hours with a concrete plan.
-              </p>
-            </div>
-
-            <ContactForm />
-          </motion.div>
-        </div>
+        {/* Studio trust guarantees */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ duration: 0.7, delay: 0.6 }}
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 mt-12 text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-muted)]"
+        >
+          <span className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+            48hr Scoping Turnaround
+          </span>
+          <span className="hidden sm:inline text-[var(--border)]">•</span>
+          <span className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+            Direct Engineer Access
+          </span>
+          <span className="hidden sm:inline text-[var(--border)]">•</span>
+          <span className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+            Fixed-Price Milestones
+          </span>
+        </motion.div>
       </div>
     </section>
   );

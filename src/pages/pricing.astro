@@ -1,0 +1,14 @@
+---
+export const prerender = true;
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PricingPage from '@/components/pricing/PricingPage';
+---
+
+<BaseLayout
+  title="Pricing — Elitempire Web Development Studio"
+  description="Transparent pricing for web development, SaaS platforms, and MVP builds. No agency markup. No hidden fees. Fixed-price projects and monthly retainers."
+  ogTitle="Pricing — Elitempire"
+  ogDescription="Transparent, honest pricing for custom web development and SaaS platforms."
+>
+  <PricingPage client:load />
+</BaseLayout>

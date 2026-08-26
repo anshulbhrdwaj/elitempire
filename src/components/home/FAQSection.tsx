@@ -1,114 +1,137 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+// FAQ — hairline accordion layout family.
+// No card containers. Just border-t hairlines. Airy.
+// Distinct from Process accordion (different visual treatment and section purpose).
 
-const faqs = [
+import { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+
+const FAQS = [
   {
-    q: "Do you work with early-stage startups?",
-    a: "Yes — if you're serious. We've taken ideas from a napkin sketch to a live product with paying users. What matters is clarity of vision and a real problem to solve, not an existing codebase.",
+    q: "How long does a typical project take?",
+    a: "Most MVPs ship in 4–8 weeks from kickoff to production. More complex SaaS platforms take 8–16 weeks. We give you a fixed timeline on day one and we hit it.",
   },
   {
-    q: "How much does it cost?",
-    a: "MVPs start from $5,000. Full SaaS platforms range from $15,000–$60,000 depending on scope. We price by milestone, not by the hour — you always know exactly what you're getting and when.",
+    q: "Do you work on fixed price or time and materials?",
+    a: "Both. We prefer fixed-scope, fixed-price for MVPs and defined projects. For ongoing retainers or evolving products, we work on a monthly engagement basis with clear sprint commitments.",
   },
   {
-    q: "How fast can you ship?",
-    a: "Most MVPs: 3–8 weeks. Full product builds: 8–14 weeks. We work in 1-week sprint cycles with continuous staging deployments — you see real progress every single week.",
+    q: "Can you work with our existing team?",
+    a: "Yes. Staff augmentation is one of our core services. We slot in as senior contributors, follow your existing processes, and hand off cleanly — no knowledge silos.",
   },
   {
-    q: "Who owns the code?",
-    a: "You do. 100%. Every line of code, every design file, every database schema. Full repository and deployment access transferred on final milestone.",
+    q: "What tech stack do you use?",
+    a: "Primarily React, Next.js, TypeScript, Node.js, PostgreSQL, and Supabase. We pick the right tools for the job, not the trendiest ones. Our stack page has the full picture.",
   },
   {
-    q: "Do you work with international clients?",
-    a: "Yes. We work with founders across the US, UK, Canada, Australia, UAE, Germany, and Singapore. Async-first workflow with overlap hours available for real-time calls.",
+    q: "Do you offer post-launch support?",
+    a: "Every project includes a 30-day post-launch window where we fix any issues at no extra cost. After that, we offer monthly retainer support — or you can take the code and run.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Fill in the contact form or book a 30-minute call. We'll scope the project within 48 hours and send a proposal. No obligation, no pressure.",
   },
 ];
 
 export default function FAQSection() {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-10%" });
+  const [open, setOpen] = useState<number | null>(null);
+  const reduce = useReducedMotion();
 
   return (
     <section
-      ref={ref}
-      className="py-24 md:py-36 px-6 md:px-10 border-t border-[var(--border)] bg-[var(--surface)]"
+      className="section-pad px-4 sm:px-6 md:px-10 border-t border-[var(--border)]"
+      aria-label="FAQ"
     >
-      <div className="max-w-[1400px] mx-auto">
-        {/* Header */}
-        <div className="mb-16 md:mb-20">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-label text-[var(--accent-amber)] mb-4 block"
-          >
-            — COMMON QUESTIONS
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-display-md"
-          >
-            Honest answers,{" "}
-            <span className="text-accent">no fluff.</span>
-          </motion.h2>
-        </div>
-
-        {/* Editorial Q&A layout */}
-        <div className="space-y-0 border border-[var(--border)] rounded-[var(--radius-xl)] overflow-hidden">
-          {faqs.map((faq, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 + i * 0.08 }}
-              className={`grid grid-cols-1 md:grid-cols-2 gap-0 ${
-                i < faqs.length - 1 ? "border-b border-[var(--border)]" : ""
-              } group hover:bg-[var(--surface-elevated)] transition-colors duration-400`}
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16 items-start">
+          {/* Left: sticky heading */}
+          <div className="lg:sticky lg:top-24">
+            <motion.h2
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="text-display-md mb-6"
             >
-              {/* Question — left */}
-              <div className="px-8 py-8 md:border-r border-[var(--border)] flex items-start gap-4">
-                <span className="text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] uppercase tracking-[0.15em] mt-1.5 shrink-0">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="font-[family-name:var(--font-display)] font-bold text-[16px] md:text-[18px] text-[var(--text-primary)] leading-[1.3]">
-                  {faq.q}
-                </p>
-              </div>
+              Common{" "}
+              <span className="text-accent">questions.</span>
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="text-body"
+            >
+              Everything you need to know before we start building.
+            </motion.p>
+          </div>
 
-              {/* Answer — right */}
-              <div className="px-8 py-8 flex items-start">
-                <p className="text-body text-[14px] text-[var(--text-muted)] leading-[1.7]">
-                  {faq.a}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+          {/* Right: hairline accordion */}
+          <div className="flex flex-col">
+            {FAQS.map((faq, i) => {
+              const isOpen = open === i;
+              return (
+                <motion.div
+                  key={faq.q}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: i * 0.05,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="border-t border-[var(--border)] last:border-b"
+                >
+                  <button
+                    className="w-full flex items-center justify-between gap-6 py-7 text-left group"
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                  >
+                    <span
+                      className={`font-[family-name:var(--font-body)] text-[15px] sm:text-[16px] transition-colors duration-300 leading-snug tracking-[-0.01em] ${
+                        isOpen ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {faq.q}
+                    </span>
+                    <motion.span
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="shrink-0 text-[var(--text-dim)] group-hover:text-[var(--accent)] transition-colors"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 1V13M1 7H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      </svg>
+                    </motion.span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="answer"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          height: { duration: reduce ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] },
+                          opacity: { duration: reduce ? 0 : 0.25 },
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-body text-[14px] pb-8 max-w-[54ch] leading-relaxed">
+                          {faq.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
-
-        {/* Still have questions? */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-10 text-center"
-        >
-          <p className="text-body text-[var(--text-muted)] mb-4">
-            Still have questions?
-          </p>
-          <a
-            href="#inquiry"
-            className="inline-flex items-center gap-2 text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.15em] text-[var(--accent-amber)] hover:opacity-80 transition-opacity"
-          >
-            Ask us directly
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M1 6H11M11 6L7 2M11 6L7 10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
-        </motion.div>
       </div>
     </section>
   );

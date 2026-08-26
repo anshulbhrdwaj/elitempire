@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
-
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -14,9 +13,11 @@ export default function Navbar() {
   const { t } = useLanguage();
 
   const navLinks = [
+    { label: t("nav.services", "Services"), href: "/services" },
     { label: t("nav.work", "Work"), href: "/work" },
+    { label: t("nav.pricing", "Pricing"), href: "/pricing" },
     { label: t("nav.about", "About"), href: "/about" },
-    { label: t("nav.contact", "Contact"), href: "/contact" },
+    { label: t("nav.blog", "Blog"), href: "/blog" },
   ];
 
   useEffect(() => {
@@ -25,7 +26,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
+      setScrolled(window.scrollY > 60);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -41,9 +42,7 @@ export default function Navbar() {
     } else {
       document.body.style.overflow = "";
     }
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
   return (
@@ -51,36 +50,49 @@ export default function Navbar() {
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-500 ${
           scrolled
-            ? "bg-[#0A0A0B]/90 backdrop-blur-md border-b border-[var(--border)]"
+            ? "bg-[var(--bg)]/92 backdrop-blur-xl border-b border-[var(--border)]"
             : "bg-transparent"
         }`}
+        style={{ height: scrolled ? "64px" : "72px" }}
       >
-        <nav className="relative mx-auto max-w-[1400px] flex items-center justify-between px-6 md:px-10 h-[88px] md:h-[96px]">
+        {/* Accent gradient line — top of nav */}
+        <div
+          className="absolute top-0 left-0 right-0 h-px pointer-events-none"
+          style={{
+            background: scrolled
+              ? "linear-gradient(to right, transparent 5%, rgba(200,169,126,0.15) 50%, transparent 95%)"
+              : "transparent",
+            transition: "background 0.5s ease",
+          }}
+        />
+
+        <nav className="relative mx-auto max-w-[1400px] flex items-center justify-between px-6 md:px-10 h-full">
+          {/* Logo */}
           <a
             href="/"
-            className="flex items-center group py-1"
+            className="flex items-center group py-1 shrink-0"
           >
             <img
-              src="/logo-transparent.png"
-              alt="Logo"
-              width={1000}
-              height={1000}
-              className="w-26 h-16 md:w-40 md:h-20 object-cover transition-transform duration-300 group-hover:scale-105"
+              src="/logo-clean.png"
+              alt="Elitempire"
+              width={2000}
+              height={487}
+              className="h-7 sm:h-8 md:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
             />
           </a>
 
-          {/* Desktop Nav — Perfectly Centered */}
-          <div className="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+          {/* Desktop Nav — centered, single line */}
+          <div className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-label underline-slide transition-colors duration-300 ${
+                className={`text-label text-[10px] underline-slide transition-colors duration-300 ${
                   pathname === link.href || pathname?.startsWith(link.href + "/")
-                    ? "text-[var(--accent-amber)]"
+                    ? "text-[var(--accent)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -90,19 +102,18 @@ export default function Navbar() {
           </div>
 
           {/* Right side */}
-          <div className="hidden md:flex items-center gap-5">
-            {/* Language Switcher */}
+          <div className="hidden lg:flex items-center gap-4">
             <LanguageSwitcher />
 
-            {/* Availability pill */}
-            <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] tracking-[0.1em] uppercase">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
-              {t("nav.available", "Available for projects")}
+            {/* Availability indicator */}
+            <div className="flex items-center gap-2 text-[9px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] tracking-[0.12em] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]" />
+              {t("nav.available", "Available")}
             </div>
 
             <MagneticButton variant="outlined" href="/contact" size="sm">
-              <span>{t("nav.talk", "Let's Talk")}</span>
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="ml-1">
+              <span>{t("nav.talk", "Start a Project")}</span>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" className="ml-1">
                 <path
                   d="M1 11L11 1M11 1H3M11 1V9"
                   stroke="currentColor"
@@ -114,16 +125,16 @@ export default function Navbar() {
             </MagneticButton>
           </div>
 
-          {/* Mobile hamburger — z-index higher than overlay */}
+          {/* Mobile hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden flex flex-col gap-[6px] w-7 z-[70] relative"
+            className="lg:hidden flex flex-col gap-[5px] w-6 z-[70] relative"
             aria-label="Toggle menu"
           >
             <motion.span
               animate={{
                 rotate: mobileOpen ? 45 : 0,
-                y: mobileOpen ? 7.5 : 0,
+                y: mobileOpen ? 6.5 : 0,
               }}
               className="block w-full h-[1.5px] bg-[var(--text-primary)] origin-center"
             />
@@ -134,7 +145,7 @@ export default function Navbar() {
             <motion.span
               animate={{
                 rotate: mobileOpen ? -45 : 0,
-                y: mobileOpen ? -7.5 : 0,
+                y: mobileOpen ? -6.5 : 0,
               }}
               className="block w-full h-[1.5px] bg-[var(--text-primary)] origin-center"
             />
@@ -142,7 +153,7 @@ export default function Navbar() {
         </nav>
       </motion.header>
 
-      {/* Mobile overlay — below the header z-index so hamburger stays clickable */}
+      {/* Mobile overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -152,7 +163,7 @@ export default function Navbar() {
             transition={{ duration: 0.4 }}
             className="fixed inset-0 z-[55] bg-[var(--bg)] flex flex-col items-center justify-center"
           >
-            <nav className="flex flex-col items-center gap-8">
+            <nav className="flex flex-col items-center gap-7">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
@@ -161,16 +172,16 @@ export default function Navbar() {
                   exit={{ opacity: 0, y: 30 }}
                   transition={{
                     duration: 0.5,
-                    delay: i * 0.1,
-                    ease: [0.76, 0, 0.24, 1],
+                    delay: i * 0.07,
+                    ease: [0.16, 1, 0.3, 1],
                   }}
                 >
                   <a
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`text-display-md hover:text-[var(--accent-amber)] transition-colors duration-300 ${
+                    className={`text-display-sm hover:text-[var(--accent)] transition-colors duration-300 ${
                       pathname === link.href
-                        ? "text-[var(--accent-amber)]"
+                        ? "text-[var(--accent)]"
                         : "text-[var(--text-primary)]"
                     }`}
                   >
@@ -178,16 +189,37 @@ export default function Navbar() {
                   </a>
                 </motion.div>
               ))}
+
+              {/* Contact CTA in mobile menu */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 30 }}
-                transition={{ duration: 0.5, delay: 0.3, ease: [0.76, 0, 0.24, 1] }}
-                className="flex flex-col items-center gap-4 mt-6"
+                transition={{ duration: 0.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <a
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className={`text-display-sm hover:text-[var(--accent)] transition-colors duration-300 ${
+                    pathname === "/contact"
+                      ? "text-[var(--accent)]"
+                      : "text-[var(--text-primary)]"
+                  }`}
+                >
+                  Contact
+                </a>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 30 }}
+                transition={{ duration: 0.5, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col items-center gap-4 mt-8"
               >
                 <LanguageSwitcher />
-                <div className="flex items-center gap-2 text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-muted)]">
-                  <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
+                <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]" />
                   {t("nav.available", "Available for projects")}
                 </div>
               </motion.div>

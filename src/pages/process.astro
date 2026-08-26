@@ -1,0 +1,28 @@
+---
+export const prerender = true;
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Process from '@/components/home/Process';
+import CTASection from '@/components/home/CTASection';
+---
+
+<BaseLayout
+  title="Our Process — Elitempire Web Development Studio"
+  description="From discovery to launch in 4 phases. Learn how Elitempire scopes, designs, builds, and ships web applications and SaaS platforms."
+  ogTitle="Our Process — Elitempire"
+  ogDescription="Four phases. No surprises. Discover how we turn ideas into shipped products."
+>
+  <section class="relative pt-36 pb-16 px-4 sm:px-6 md:px-10 border-b border-[var(--border)]">
+    <div class="absolute inset-0 grid-pattern pointer-events-none"></div>
+    <div class="container relative z-10">
+      <h1 class="text-display-xl mb-6">
+        How we <span class="text-accent">work.</span>
+      </h1>
+      <p class="text-body-lg max-w-[48ch]">
+        Four phases. No surprises. You're in the loop at every step from discovery to production.
+      </p>
+    </div>
+  </section>
+
+  <Process client:load />
+  <CTASection client:load />
+</BaseLayout>

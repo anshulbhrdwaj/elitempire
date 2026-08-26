@@ -1,0 +1,14 @@
+---
+export const prerender = true;
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StackPage from '@/components/stack/StackPage';
+---
+
+<BaseLayout
+  title="Our Tech Stack — Elitempire Web Development Studio"
+  description="React, Next.js, TypeScript, PostgreSQL, Supabase, Vercel, GSAP, Three.js — the tools we use and why we chose them."
+  ogTitle="Our Tech Stack — Elitempire"
+  ogDescription="The tools and frameworks behind every Elitempire project."
+>
+  <StackPage client:load />
+</BaseLayout>

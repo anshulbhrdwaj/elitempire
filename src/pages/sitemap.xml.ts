@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { works } from '@/lib/works';
+import { BLOG_POSTS } from '@/lib/blog';
 
 export const GET: APIRoute = async () => {
   const baseUrl = 'https://elitempire.in';
@@ -7,9 +8,15 @@ export const GET: APIRoute = async () => {
 
   const coreRoutes = [
     { path: '', priority: '1.0', changefreq: 'weekly' },
+    { path: '/services', priority: '0.95', changefreq: 'weekly' },
     { path: '/work', priority: '0.9', changefreq: 'weekly' },
+    { path: '/pricing', priority: '0.9', changefreq: 'monthly' },
+    { path: '/process', priority: '0.85', changefreq: 'monthly' },
+    { path: '/stack', priority: '0.8', changefreq: 'monthly' },
     { path: '/about', priority: '0.8', changefreq: 'monthly' },
-    { path: '/contact', priority: '0.85', changefreq: 'monthly' },
+    { path: '/careers', priority: '0.75', changefreq: 'monthly' },
+    { path: '/blog', priority: '0.85', changefreq: 'weekly' },
+    { path: '/contact', priority: '0.9', changefreq: 'monthly' },
   ];
 
   const coreUrls = coreRoutes.map((route) => `
@@ -28,11 +35,19 @@ export const GET: APIRoute = async () => {
       <priority>0.8</priority>
     </url>`).join('');
 
+  const blogUrls = BLOG_POSTS.map((post) => `
+    <url>
+      <loc>${baseUrl}/blog/${post.slug}</loc>
+      <lastmod>${now}</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.75</priority>
+    </url>`).join('');
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-${coreUrls}${workUrls}
+${coreUrls}${workUrls}${blogUrls}
 </urlset>`.trim();
 
   return new Response(xml, {

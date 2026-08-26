@@ -3,10 +3,10 @@ export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero';
 import TrustBar from '@/components/home/TrustBar';
-import Marquee from '@/components/home/Marquee';
-import Services from '@/components/home/Services';
-import WorkPreview from '@/components/home/WorkPreview';
+import StickyServices from '@/components/home/StickyServices';
+import HorizontalWork from '@/components/home/HorizontalWork';
 import Manifesto from '@/components/home/Manifesto';
+import Process from '@/components/home/Process';
 import Testimonials from '@/components/home/Testimonials';
 import TeamSection from '@/components/home/TeamSection';
 import FAQSection from '@/components/home/FAQSection';
@@ -36,14 +36,33 @@ const homeKeywords = [
   ogDescription="Top-tier web development and software engineering studio by Anshul Bhardwaj & Ria Sekhri. We build high-converting web apps, SaaS platforms, and custom software."
   keywords={homeKeywords}
 >
+  <!-- Section 1: Hero — split layout, R3F sphere, stat strip -->
   <Hero client:load />
+
+  <!-- Section 2: Trust bar — ONE marquee (MARQUEE MAX-ONE-PER-PAGE honored) -->
   <TrustBar client:load />
-  <Marquee client:load />
-  <Services client:load />
-  <WorkPreview client:load />
+
+  <!-- Section 3: Services — GSAP sticky-stack (canonical 5.A) -->
+  <StickyServices client:load />
+
+  <!-- Section 4: Work — GSAP horizontal pan (canonical 5.B) -->
+  <HorizontalWork client:load />
+
+  <!-- Section 5: Manifesto / Stat grid -->
   <Manifesto client:load />
+
+  <!-- Section 6: Process — accordion reveal -->
+  <Process client:load />
+
+  <!-- Section 7: Testimonials — 3-column quote grid -->
   <Testimonials client:load />
+
+  <!-- Section 8: Team — split screen portrait -->
   <TeamSection client:load />
+
+  <!-- Section 9: FAQ — hairline accordion -->
   <FAQSection client:load />
+
+  <!-- Section 10: CTA — full-bleed with orb -->
   <CTASection client:load />
 </BaseLayout>

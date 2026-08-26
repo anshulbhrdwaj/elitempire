@@ -1,0 +1,31 @@
+---
+export const prerender = true;
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogPostContent from '@/components/blog/BlogPost';
+import { BLOG_POSTS } from '@/lib/blog';
+
+export function getStaticPaths() {
+  return BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://elitempire.in/' },
+  { name: 'Blog', url: 'https://elitempire.in/blog' },
+  { name: post.title, url: `https://elitempire.in/blog/${post.slug}` },
+];
+---
+
+<BaseLayout
+  title={`${post.title} — Elitempire Blog`}
+  description={post.excerpt}
+  ogTitle={post.title}
+  ogDescription={post.excerpt}
+  breadcrumbs={breadcrumbs}
+>
+  <BlogPostContent post={post} client:load />
+</BaseLayout>

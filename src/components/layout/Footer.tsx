@@ -1,145 +1,265 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+// ── Footer — Awwwards-tier architectural studio footer
+// Refined 12-column responsive layout, crisp typographic hierarchy,
+// verified contact routes, subtle ambient glow, and back-to-top interaction.
+// Accent: Warm Gold (#C8A97E) · Dark Theme Locked
+
 import { useLanguage } from "@/context/LanguageContext";
-import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
 export default function Footer() {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-5%" });
   const { t } = useLanguage();
+  const year = new Date().getFullYear();
 
-  const footerLinks = {
-    [t("footer.navigation", "Navigation")]: [
-      { label: t("nav.work", "Work"), href: "/work" },
-      { label: t("nav.about", "About"), href: "/about" },
-      { label: t("nav.contact", "Contact"), href: "/contact" },
-    ],
-    [t("footer.connect", "Connect")]: [
-      { label: "Instagram", href: "https://www.instagram.com/elitempire.in/", external: true },
-      { label: "X (Twitter)", href: "https://x.com/Elitempire_", external: true },
-      { label: "Reddit", href: "https://www.reddit.com/user/elitempire/", external: true },
-      { label: "LinkedIn", href: "https://www.linkedin.com/company/elitempire-in", external: true },
-      { label: "GitHub", href: "https://github.com/anshulbhrdwaj/", external: true },
-    ],
+  const studioLinks = [
+    { label: "Services", href: "/services" },
+    { label: "Selected Work", href: "/work" },
+    { label: "About Studio", href: "/about" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Our Process", href: "/process" },
+  ];
+
+  const resourceLinks = [
+    { label: "Tech Stack", href: "/stack" },
+    { label: "Engineering Blog", href: "/blog" },
+    { label: "Careers", href: "/careers" },
+    { label: "Case Studies", href: "/work" },
+    { label: "Contact Us", href: "/contact" },
+  ];
+
+  const scrollToTop = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
     <footer
-      ref={ref}
-      className="border-t border-[var(--border)] bg-[var(--surface)]"
+      className="relative border-t border-[var(--border)] bg-[var(--bg)] overflow-hidden"
+      aria-label="Site footer"
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
-          {/* Brand */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="md:col-span-5"
-          >
-            <a href="/" className="inline-block mb-5 group">
+      {/* ── Ambient background warm glow ── */}
+      <div
+        className="absolute -bottom-28 left-1/2 -translate-x-1/2 w-[700px] h-[280px] pointer-events-none opacity-25"
+        style={{
+          background: "radial-gradient(ellipse at center, rgba(200,169,126,0.3) 0%, transparent 70%)",
+          filter: "blur(70px)",
+        }}
+      />
+
+      {/* ── Main Footer Content ── */}
+      <div className="container pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-8 lg:gap-12 items-start">
+          {/* ── Column 1: Brand & Studio Mission (4 cols on desktop) ── */}
+          <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-col gap-6">
+            <a href="/" className="inline-block group w-fit" aria-label="Elitempire Home">
               <img
-                src="/logo-transparent.png"
-                alt="Logo"
-                width={64}
-                height={64}
-                className="w-12 h-12 md:w-14 md:h-14 object-contain transition-transform duration-300 group-hover:scale-105"
+                src="/logo-clean.png"
+                alt="Elitempire"
+                width={2000}
+                height={487}
+                className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
               />
             </a>
-            <p className="text-body max-w-xs mb-6">
-              {t("footer.tagline", "Software & App Development studio by Anshul Bhardwaj & Ria Sekhri. We build apps, webapps, software & SaaS.")}
+
+            <p className="text-[14px] sm:text-[15px] font-[family-name:var(--font-body)] text-[var(--text-secondary)] leading-relaxed max-w-[36ch]">
+              High-performance web applications, scalable SaaS architectures, and bespoke software engineering. Built by senior engineers for founders who value speed and craft.
             </p>
-            <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] tracking-[0.1em] uppercase">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-pulse-glow" />
-              {t("footer.available", "Available for projects")}
+
+            {/* Live Availability Status */}
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] w-fit mt-1">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span className="text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] tracking-wider uppercase">
+                {t("nav.available", "Available for new projects")}
+              </span>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Links */}
-          {Object.entries(footerLinks).map(([title, links], i) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 + i * 0.1 }}
-              className="md:col-span-2"
-            >
-              <h4 className="text-label text-[var(--text-dim)] mb-5">{title}</h4>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    {"external" in link && link.external ? (
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-body text-[13px] hover:text-[var(--accent-amber)] transition-colors duration-300 inline-flex items-center gap-1.5"
-                      >
-                        {link.label}
-                        <svg width="8" height="8" viewBox="0 0 12 12" fill="none" className="opacity-40">
-                          <path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </a>
-                    ) : (
-                      <a
-                        href={link.href}
-                        className="text-body text-[13px] hover:text-[var(--accent-amber)] transition-colors duration-300"
-                      >
-                        {link.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+          {/* ── Column 2: Studio Links (2 cols on desktop) ── */}
+          <div className="col-span-1 lg:col-span-2 flex flex-col gap-4">
+            <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
+              Studio
+            </span>
+            <div className="flex flex-col gap-2.5">
+              {studioLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-[13px] sm:text-[14px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
 
-          {/* Contact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="md:col-span-3"
-          >
-            <h4 className="text-label text-[var(--text-dim)] mb-5">
-              {t("footer.getInTouch", "Get in touch")}
-            </h4>
+          {/* ── Column 3: Resources Links (2 cols on desktop) ── */}
+          <div className="col-span-1 lg:col-span-2 flex flex-col gap-4">
+            <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
+              Resources
+            </span>
+            <div className="flex flex-col gap-2.5">
+              {resourceLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-[13px] sm:text-[14px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Column 4: Direct Inquiries & Connect (4 cols on desktop) ── */}
+          <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-col gap-5 sm:pl-0 lg:pl-4">
+            <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
+              Start a Conversation
+            </span>
+
+            <div className="flex flex-col gap-2">
+              <a
+                href="mailto:elitempire.in@gmail.com"
+                className="text-[15px] font-[family-name:var(--font-mono)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2 group w-fit"
+              >
+                <span>elitempire.in@gmail.com</span>
+                <svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[var(--accent)]"
+                >
+                  <path
+                    d="M1 11L11 1M11 1H4M11 1V8"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+
+              <a
+                href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[13px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors w-fit"
+              >
+                +91 9257507337 (WhatsApp)
+              </a>
+            </div>
+
+            {/* Social Channels Row */}
+            <div className="flex items-center gap-2.5 pt-1">
+              {/* GitHub */}
+              <a
+                href="https://github.com/anshulbhrdwaj"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 hover:bg-[var(--surface-elevated)] transition-all duration-300"
+                aria-label="GitHub Profile"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </a>
+
+              {/* LinkedIn */}
+              <a
+                href="https://www.linkedin.com/company/elitempire-in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 hover:bg-[var(--surface-elevated)] transition-all duration-300"
+                aria-label="LinkedIn Profile"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.97 0 1.75-.79 1.75-1.76s-.78-1.75-1.75-1.75a1.75 1.75 0 0 0-1.75 1.75c0 .97.78 1.76 1.75 1.76m1.39 9.74v-8.37H5.07v8.37h2.78z" />
+                </svg>
+              </a>
+
+              {/* Twitter / X */}
+              <a
+                href="https://x.com/Elitempire_"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 hover:bg-[var(--surface-elevated)] transition-all duration-300"
+                aria-label="Twitter X Profile"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+            </div>
+
+            {/* Primary Action Button */}
             <a
-              href="mailto:elitempire.in@gmail.com"
-              className="text-body text-[14px] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors duration-300 underline-slide block mb-2"
+              href="/contact"
+              className="btn-filled text-[11px] px-6 py-3 w-fit mt-1"
             >
-              elitempire.in@gmail.com
+              <span>Start a Project</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path
+                  d="M1 6H11M11 6L6 1M11 6L6 11"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </a>
-            <a
-              href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-body text-[14px] text-[var(--text-primary)] hover:text-[var(--accent-amber)] transition-colors duration-300 underline-slide block mb-4"
-            >
-              +91 9257507337 (WhatsApp)
-            </a>
-            <p className="text-body text-[13px] mb-6">
-              Jaipur, India
-              <br />
-              Available globally
-            </p>
-
-            <LanguageSwitcher />
-          </motion.div>
+          </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-[var(--border)] px-6 md:px-10">
-        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between py-5 gap-3">
-          <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] tracking-[0.08em]">
-            © {new Date().getFullYear()} Elitempire. {t("footer.rights", "All rights reserved.")}
-          </p>
-          <p className="text-[11px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] tracking-[0.08em]">
-            {t("footer.builtBy", "Designed & built by Elitempire")}
-          </p>
+      {/* ── Giant Architectural Watermark Signature ── */}
+      <div className="relative border-t border-[var(--border)]/70 py-8 sm:py-12 select-none pointer-events-none overflow-hidden text-center">
+        <span
+          className="font-[family-name:var(--font-display)] font-extrabold text-[clamp(48px,11vw,150px)] tracking-[-0.04em] uppercase leading-none block text-transparent"
+          style={{
+            WebkitTextStroke: "1px rgba(200, 169, 126, 0.12)",
+            letterSpacing: "0.04em",
+          }}
+        >
+          ELITEMPIRE
+        </span>
+      </div>
+
+      {/* ── Bottom Sub-footer Bar ── */}
+      <div className="border-t border-[var(--border)] bg-[var(--surface)]/60">
+        <div className="container py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="text-[11px] sm:text-[12px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] text-center sm:text-left">
+            &copy; {year} Elitempire Studio. All rights reserved.
+          </span>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-[11px] sm:text-[12px] font-[family-name:var(--font-mono)] text-[var(--text-muted)]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]/60" />
+              Jaipur &middot; Delhi &middot; Global
+            </span>
+
+            <span className="hidden sm:inline-block text-[var(--border)]">|</span>
+
+            <button
+              onClick={scrollToTop}
+              className="hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              aria-label="Scroll to top of page"
+            >
+              <span>Back to top</span>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path
+                  d="M5 9V1M5 1L1 5M5 1L9 5"
+                  stroke="currentColor"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </footer>

@@ -91,7 +91,7 @@ export const works: CaseStudy[] = [
     client: "Aashray (Author)",
     year: 2025,
     services: ["Web Apps"],
-    coverImage: "/works/kaash.jpg",
+    coverImage: "/works/kaash-book.jpg",
     accentColor: "#F472B6",
     liveUrl: "https://aashrayabhishek.in",
     challenge:
@@ -146,7 +146,7 @@ export const works: CaseStudy[] = [
     client: "Psychiartist",
     year: 2026,
     services: ["SaaS", "Software"],
-    coverImage: "/works/psychdesk.jpg",
+    coverImage: "/works/psychiartist.jpg",
     accentColor: "#34D399",
     liveUrl: "https://psychiartist.vercel.app",
     challenge:
@@ -255,7 +255,7 @@ export const works: CaseStudy[] = [
     client: "Paa Solar (Ekchakra Group)",
     year: 2026,
     services: ["Web Apps", "Software"],
-    coverImage: "/works/paasolar.jpg",
+    coverImage: "/works/paa-solar.jpg",
     accentColor: "#997950",
     liveUrl: "https://www.paasolar.com/",
     challenge:

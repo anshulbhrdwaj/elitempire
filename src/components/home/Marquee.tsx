@@ -75,9 +75,9 @@ function MarqueeRow({
 
 export default function Marquee() {
   return (
-    <section className="border-t border-b border-[var(--border-light)] bg-[var(--surface)] relative overflow-hidden">
+    <section className="border-t border-b border-[var(--border)] bg-[var(--surface)] relative overflow-hidden">
       <MarqueeRow items={row1Items} direction="left" speed={40} />
-      <div className="border-t border-[var(--border-light)]" />
+      <div className="border-t border-[var(--border)]" />
       <MarqueeRow items={row2Items} direction="right" speed={45} />
     </section>
   );
