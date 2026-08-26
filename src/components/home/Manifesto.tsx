@@ -20,7 +20,7 @@ export default function Manifesto() {
   const reduce = useReducedMotion();
 
   return (
-    <section ref={ref} className="section-pad px-4 sm:px-6 md:px-10 border-t border-[var(--border)]" aria-label="Studio stats">
+    <section ref={ref} className="section-pad border-t border-[var(--border)]" aria-label="Studio stats">
       <div className="container">
         {/* Single headline — no eyebrow */}
         <motion.h2

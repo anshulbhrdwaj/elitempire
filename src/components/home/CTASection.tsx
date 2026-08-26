@@ -14,7 +14,7 @@ export default function CTASection() {
 
   return (
     <section
-      className="relative min-h-[75vh] py-20 sm:py-28 flex items-center justify-center overflow-hidden border-t border-[var(--border)]"
+      className="relative min-h-[85vh] py-24 sm:py-32 lg:py-36 flex items-center justify-center overflow-hidden border-t border-[var(--border)]"
       aria-label="Get started CTA"
     >
       {/* Dark background */}
@@ -23,7 +23,7 @@ export default function CTASection() {
       {/* Animated orb */}
       {!reduce && (
         <div
-          className="absolute left-1/2 top-1/2 w-[80vw] max-w-[700px] aspect-square rounded-full pointer-events-none"
+          className="absolute left-1/2 top-1/2 w-[80vw] max-w-[800px] aspect-square rounded-full pointer-events-none"
           style={{
             background: "radial-gradient(ellipse, rgba(200,169,126,0.09) 0%, rgba(200,169,126,0.03) 40%, transparent 70%)",
             animation: "orb-pulse 7s ease-in-out infinite",
@@ -44,7 +44,7 @@ export default function CTASection() {
       />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center text-center px-6 md:px-10 max-w-[900px]">
+      <div className="container relative z-10 flex flex-col items-center text-center">
         <motion.span
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}

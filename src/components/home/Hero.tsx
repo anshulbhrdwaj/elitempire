@@ -215,7 +215,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={mounted ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 1.4 }}
-        className="absolute bottom-4 sm:bottom-6 md:bottom-8 left-6 md:left-16 flex items-center gap-2 pointer-events-none z-20"
+        className="container absolute bottom-4 sm:bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-none z-20"
       >
         <span className="text-label text-[var(--text-muted)] text-[9px]">BY</span>
         <span className="text-label text-[var(--text-primary)] text-[9px] font-medium">ANSHUL BHARDWAJ</span>

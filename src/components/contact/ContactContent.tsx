@@ -9,8 +9,8 @@ export default function ContactContent() {
   const { t } = useLanguage();
 
   return (
-    <section className="pt-32 md:pt-44 pb-20 md:pb-32 px-6 md:px-10">
-      <div className="max-w-[1400px] mx-auto">
+    <section className="pt-36 md:pt-48 pb-24 md:pb-36">
+      <div className="container">
         {/* Hero text */}
         <div className="mb-16 md:mb-24">
           <h1 className="text-display-lg">

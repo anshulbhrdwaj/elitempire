@@ -65,7 +65,7 @@ const SERVICES = [
 function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: number }) {
   return (
     <div
-      className="stack-card sticky top-0 min-h-[100dvh] flex items-center px-4 sm:px-6 md:px-10"
+      className="stack-card sticky top-0 min-h-[100dvh] flex items-center justify-center py-6"
       style={{ zIndex: 10 + index }}
     >
       <div className="container w-full">

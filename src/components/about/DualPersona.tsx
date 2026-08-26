@@ -51,8 +51,8 @@ export default function DualPersona() {
   const isInView = useInView(ref, { once: true, margin: "-10%" });
 
   return (
-    <section ref={ref} className="py-20 md:py-32 px-6 md:px-10">
-      <div className="max-w-[1400px] mx-auto">
+    <section ref={ref} className="section-pad border-t border-[var(--border)]">
+      <div className="container">
         {team.map((person, personIndex) => (
           <div
             key={person.name}

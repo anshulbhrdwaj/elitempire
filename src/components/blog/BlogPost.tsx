@@ -5,7 +5,7 @@ import type { BlogPost } from "@/lib/blog";
 
 export default function BlogPostContent({ post }: { post: BlogPost }) {
   return (
-    <article className="min-h-screen pt-36 pb-24 px-4 sm:px-6 md:px-10">
+    <article className="min-h-screen pt-36 pb-24">
       <div className="container max-w-3xl">
         {/* Back Link */}
         <a

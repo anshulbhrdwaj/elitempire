@@ -100,7 +100,7 @@ export default function TeamSection() {
   return (
     <section ref={ref} className="bg-[var(--surface)] border-t border-[var(--border)] overflow-hidden">
       {/* Section header */}
-      <div className="px-6 md:px-10 pt-16 md:pt-28 pb-8 md:pb-12 max-w-[1400px] mx-auto">
+      <div className="container pt-16 md:pt-28 pb-8 md:pb-12">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -123,7 +123,7 @@ export default function TeamSection() {
       </div>
 
       {/* GTA-style hero photo with team info overlaid */}
-      <div className="relative max-w-[1400px] mx-auto px-4 md:px-6">
+      <div className="container relative">
         {/* Main photo */}
         <motion.div
           initial={{ opacity: 0, scale: 1.05 }}
@@ -195,7 +195,7 @@ export default function TeamSection() {
       </div>
 
       {/* Team info cards below */}
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 border-t border-[var(--border)]">
+      <div className="container grid grid-cols-1 md:grid-cols-2 border-t border-[var(--border)]">
         {team.map((person, i) => (
           <motion.div
             key={person.name}

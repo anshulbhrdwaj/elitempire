@@ -38,9 +38,9 @@ export default function AboutContent() {
       {/* Mission */}
       <section
         ref={missionRef}
-        className="pt-40 md:pt-52 pb-20 md:pb-32 px-6 md:px-10"
+        className="pt-36 md:pt-48 pb-20 md:pb-28"
       >
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="container max-w-4xl text-center">
           <h1 className="text-display-md leading-[1.15]">
             <TextReveal stagger delay={300}>
               Elitempire is what happens when a
@@ -76,8 +76,8 @@ export default function AboutContent() {
       <ProcessTimeline />
 
       {/* Values */}
-      <section ref={valuesRef} className="py-24 md:py-32 px-6 md:px-10">
-        <div className="max-w-[1200px] mx-auto">
+      <section ref={valuesRef} className="section-pad border-t border-[var(--border)]">
+        <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={valuesInView ? { opacity: 1, y: 0 } : {}}

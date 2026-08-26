@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function ServicesCTA() {
   return (
-    <section className="section-pad px-4 sm:px-6 md:px-10 border-t border-[var(--border)] bg-[var(--surface)]">
+    <section className="section-pad border-t border-[var(--border)] bg-[var(--surface)]">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
           <motion.div

@@ -44,7 +44,7 @@ export default function StackPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-36 pb-16 px-4 sm:px-6 md:px-10 border-b border-[var(--border)] overflow-hidden">
+      <section className="relative pt-36 pb-20 border-b border-[var(--border)] overflow-hidden">
         <div className="absolute inset-0 grid-pattern pointer-events-none" />
         <div className="container relative z-10">
           <motion.h1
@@ -67,7 +67,7 @@ export default function StackPage() {
       </section>
 
       {/* Stack groups */}
-      <section className="section-pad px-4 sm:px-6 md:px-10">
+      <section className="section-pad">
         <div className="container">
           <div className="flex flex-col gap-20">
             {STACK_GROUPS.map((group, gi) => (

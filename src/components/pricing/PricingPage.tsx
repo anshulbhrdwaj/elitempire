@@ -64,7 +64,7 @@ export default function PricingPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-36 pb-16 px-4 sm:px-6 md:px-10 border-b border-[var(--border)] overflow-hidden">
+      <section className="relative pt-36 pb-20 border-b border-[var(--border)] overflow-hidden">
         <div className="absolute inset-0 grid-pattern pointer-events-none" />
         <div className="container relative z-10">
           <motion.h1
@@ -88,7 +88,7 @@ export default function PricingPage() {
       </section>
 
       {/* Pricing cards */}
-      <section className="section-pad px-4 sm:px-6 md:px-10">
+      <section className="section-pad">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {TIERS.map((tier, i) => (

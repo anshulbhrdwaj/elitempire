@@ -43,7 +43,7 @@ export default function CaseStudyHero({ project }: { project: CaseStudy }) {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 w-full px-6 md:px-10 pb-16 md:pb-24 pt-32 max-w-[1400px] mx-auto">
+      <div className="container relative z-10 w-full pb-16 md:pb-24 pt-36">
         {/* Back link */}
         <motion.a
           href="/work"

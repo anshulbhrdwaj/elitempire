@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function ServicesHero() {
   return (
-    <section className="relative min-h-[55dvh] flex items-end overflow-hidden pt-32 pb-16 px-4 sm:px-6 md:px-10 border-b border-[var(--border)]">
+    <section className="relative min-h-[55dvh] flex items-end overflow-hidden pt-36 pb-20 border-b border-[var(--border)]">
       {/* Grid background */}
       <div className="absolute inset-0 grid-pattern pointer-events-none" />
 

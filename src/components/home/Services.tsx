@@ -85,8 +85,8 @@ export default function Services() {
   const isInView = useInView(ref, { once: true, margin: "-5%" });
 
   return (
-    <section ref={ref} className="py-20 md:py-28 px-4 sm:px-6 md:px-10">
-      <div className="max-w-[1400px] mx-auto">
+    <section ref={ref} className="section-pad">
+      <div className="container">
         {/* Header */}
         <div className="mb-12 md:mb-16">
           <motion.span

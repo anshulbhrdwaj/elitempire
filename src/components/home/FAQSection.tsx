@@ -40,7 +40,7 @@ export default function FAQSection() {
 
   return (
     <section
-      className="section-pad px-4 sm:px-6 md:px-10 border-t border-[var(--border)]"
+      className="section-pad border-t border-[var(--border)]"
       aria-label="FAQ"
     >
       <div className="container">

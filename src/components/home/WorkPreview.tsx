@@ -132,8 +132,8 @@ export default function WorkPreview() {
   const isInView = useInView(ref, { once: true, margin: "-5%" });
 
   return (
-    <section className="py-20 md:py-28 px-4 sm:px-6 md:px-10" ref={ref}>
-      <div className="mx-auto max-w-[1400px]">
+    <section className="section-pad" ref={ref}>
+      <div className="container">
         {/* Section header */}
         <div className="mb-12 md:mb-16">
           <motion.span

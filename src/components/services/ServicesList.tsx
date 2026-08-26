@@ -55,7 +55,7 @@ const SERVICES = [
 
 export default function ServicesList() {
   return (
-    <section className="section-pad px-4 sm:px-6 md:px-10" aria-label="All services">
+    <section className="section-pad" aria-label="All services">
       <div className="container">
         <div className="flex flex-col gap-0">
           {SERVICES.map((service, i) => (

@@ -69,7 +69,7 @@ export default function Navbar() {
           }}
         />
 
-        <nav className="relative mx-auto max-w-[1400px] flex items-center justify-between px-6 md:px-10 h-full">
+        <nav className="container relative flex items-center justify-between h-full">
           {/* Logo */}
           <a
             href="/"

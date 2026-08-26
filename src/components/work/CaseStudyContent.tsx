@@ -38,8 +38,8 @@ function ChallengeSection({ challenge }: { challenge: string }) {
   const isInView = useInView(ref, { once: true, margin: "-10%" });
 
   return (
-    <section ref={ref} className="py-24 md:py-32 px-6 md:px-10">
-      <div className="max-w-[800px] mx-auto">
+    <section ref={ref} className="section-pad">
+      <div className="container max-w-4xl">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -74,9 +74,9 @@ function ProcessSection({
   return (
     <section
       ref={ref}
-      className="py-24 md:py-32 px-6 md:px-10 bg-[var(--surface)] border-t border-b border-[var(--border)]"
+      className="section-pad bg-[var(--surface)] border-t border-b border-[var(--border)]"
     >
-      <div className="max-w-[1000px] mx-auto">
+      <div className="container max-w-5xl">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -134,12 +134,12 @@ function ResultsSection({
   return (
     <section
       ref={ref}
-      className="py-24 md:py-32 px-6 md:px-10"
+      className="section-pad"
       style={{
         background: `linear-gradient(135deg, ${accentColor}08, var(--bg) 60%, ${accentColor}04)`,
       }}
     >
-      <div className="max-w-[1200px] mx-auto">
+      <div className="container">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -190,9 +190,9 @@ function NextProjectSection({ project }: { project: CaseStudy }) {
   return (
     <section
       ref={ref}
-      className="py-24 md:py-32 border-t border-[var(--border)]"
+      className="section-pad border-t border-[var(--border)]"
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 text-center">
+      <div className="container text-center">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}

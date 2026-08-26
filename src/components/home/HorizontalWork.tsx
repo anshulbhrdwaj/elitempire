@@ -191,7 +191,7 @@ export default function HorizontalWork() {
   // Fallback: reduced-motion OR mobile — clean vertical stacked grid
   if (reduce || isMobile) {
     return (
-      <section className="section-pad px-4 sm:px-6 md:px-10" aria-label="Selected work">
+      <section className="section-pad" aria-label="Selected work">
         <div className="container">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-6">
             <div>
@@ -217,7 +217,7 @@ export default function HorizontalWork() {
   return (
     <section ref={wrapRef} className="relative overflow-hidden bg-[var(--bg)]" aria-label="Selected work">
       {/* Top Header & Interactive Scrub Progress Bar */}
-      <div className="absolute top-8 left-0 right-0 z-30 pointer-events-none px-6 sm:px-10 md:px-16">
+      <div className="container absolute top-8 sm:top-10 left-1/2 -translate-x-1/2 z-30 pointer-events-none w-full">
         <div className="flex flex-col gap-4">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -258,7 +258,7 @@ export default function HorizontalWork() {
       {/* Horizontal Pinned Track — Cards float centered vertically */}
       <div
         ref={trackRef}
-        className="flex h-[100dvh] items-center gap-6 sm:gap-8 pl-6 sm:pl-10 md:pl-16 pr-24 pt-20"
+        className="flex h-[100dvh] items-center gap-6 sm:gap-8 pl-5 sm:pl-8 md:pl-12 lg:pl-16 xl:pl-20 2xl:pl-24 pr-24 pt-20"
       >
         {works.map((project, i) => (
           <ProjectCard
