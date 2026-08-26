@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
 // Lazy-load HeroGlobe (Three.js — heavy, SSR-incompatible)
@@ -49,14 +49,34 @@ export default function Hero() {
   const [mounted, setMounted] = useState(false);
   const { t } = useLanguage();
   const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => setMounted(true), []);
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"]
+  });
+
+  // Transforms
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
+  const contentY = useTransform(scrollYProgress, [0, 0.25], [0, -100]);
+  
+  const glowOpacity = useTransform(scrollYProgress, [0.05, 0.4], [1, 0]);
+  const globeScale = useTransform(scrollYProgress, [0.05, 0.65], [1, 3.6]);
+  const globeY = useTransform(scrollYProgress, [0.05, 0.65], [0, -100]);
+  
+  const eliteOpacity = useTransform(scrollYProgress, [0.35, 0.5, 0.7, 0.9], [0, 1, 1, 0]);
+  const eliteScale = useTransform(scrollYProgress, [0.35, 0.7], [0.8, 1.1]);
+  const eliteY = useTransform(scrollYProgress, [0.35, 0.7], [50, -50]);
+
   return (
     <section
-      className="relative h-[100dvh] max-h-[100dvh] w-full flex flex-col items-center justify-center sm:justify-start overflow-hidden pt-0 sm:pt-[15vh] md:pt-[18vh] pb-[60px] sm:pb-0"
+      ref={sectionRef}
+      className="relative h-[300vh] w-full bg-[var(--bg-primary)]"
       aria-label="Hero"
     >
+      <div className="sticky top-0 h-[100dvh] w-full flex flex-col items-center justify-center sm:justify-start overflow-hidden pt-0 sm:pt-[15vh] md:pt-[18vh] pb-[60px] sm:pb-0">
       {/* ── SEO H1 — hidden visually, keyword-rich for crawlers ── */}
       <h1 className="sr-only">
         Elitempire — Custom Web Application &amp; SaaS Development Studio | Elite Web Developers for Hire
@@ -84,7 +104,10 @@ export default function Hero() {
       />
 
       {/* ── Center Content Block (Moved above the massive 70% globe horizon) ── */}
-      <div className="container relative z-30 w-full flex flex-col items-center text-center max-w-[980px] mx-auto px-4 sm:px-6">
+      <motion.div 
+        style={reduce ? {} : { opacity: contentOpacity, y: contentY }}
+        className="container relative z-30 w-full flex flex-col items-center text-center max-w-[980px] mx-auto px-4 sm:px-6"
+      >
 
         {/* Studio eyebrow */}
         <motion.div
@@ -180,15 +203,16 @@ export default function Hero() {
             </div>
           ))}
         </motion.div>
-      </div>
+      </motion.div>
 
-      {/* ── Absolute Bottom-Center Half Globe Horizon (Does NOT stretch document flow) ── */}
-      <div className="absolute inset-x-0 bottom-0 pointer-events-none overflow-hidden h-[180px] xs:h-[220px] sm:h-[280px] md:h-[340px] lg:h-[400px] flex justify-center items-end">
+      {/* ── Absolute Bottom-Center Half Globe Horizon ── */}
+      <div className="absolute inset-x-0 bottom-0 pointer-events-none flex justify-center items-end h-[100dvh] z-10">
         
         {/* Ambient Atmosphere Glow behind Globe Horizon */}
-        <div
+        <motion.div
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[480px] md:w-[680px] lg:w-[860px] h-[160px] sm:h-[240px] md:h-[320px] pointer-events-none rounded-t-full"
           style={{
+            opacity: reduce ? 1 : glowOpacity,
             background: "radial-gradient(ellipse at 50% 100%, rgba(200,169,126,0.2) 0%, rgba(200,169,126,0.05) 45%, transparent 75%)",
             filter: "blur(36px)",
           }}
@@ -199,17 +223,38 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={mounted ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-auto absolute left-1/2 -translate-x-1/2 bottom-[-170px] xs:bottom-[-210px] sm:bottom-[-270px] md:bottom-[-330px] lg:bottom-[-390px] w-[360px] xs:w-[440px] sm:w-[560px] md:w-[680px] lg:w-[800px] aspect-square"
+          style={
+            reduce
+              ? {}
+              : {
+                  x: "-50%",
+                  scale: globeScale,
+                  y: globeY,
+                  transformOrigin: "center 75%",
+                }
+          }
+          className="pointer-events-auto absolute left-1/2 bottom-[-170px] xs:bottom-[-210px] sm:bottom-[-270px] md:bottom-[-330px] lg:bottom-[-390px] w-[360px] xs:w-[440px] sm:w-[560px] md:w-[680px] lg:w-[800px] aspect-square"
         >
           {mounted && <LazyHeroGlobe />}
         </motion.div>
       </div>
+
+      {/* ── "Entering Elite World" Scroll Text ── */}
+      <motion.div
+        style={reduce ? { opacity: 0, display: "none" } : { opacity: eliteOpacity, scale: eliteScale, y: eliteY }}
+        className="absolute inset-0 z-40 pointer-events-none flex items-center justify-center"
+      >
+        <h2 className="font-[family-name:var(--font-display)] font-bold text-[clamp(40px,8vw,120px)] leading-[1] tracking-[-0.035em] text-[var(--text-primary)] text-center drop-shadow-2xl">
+          Entering<br className="sm:hidden" /> Elite <span className="text-accent">World</span>
+        </h2>
+      </motion.div>
 
       {/* ── Founders credit — top right watermark ── */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={mounted ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 1.2 }}
+        style={reduce ? {} : { opacity: contentOpacity }}
         className="absolute top-20 sm:top-22 right-6 sm:right-10 hidden md:flex items-center gap-2 pointer-events-none z-20"
       >
         <span className="text-label text-[var(--text-muted)] text-[9px]">FOUNDED BY</span>
@@ -217,6 +262,7 @@ export default function Hero() {
         <span className="text-[var(--accent)] text-[9px]">&amp;</span>
         <span className="text-label text-[var(--text-primary)] text-[9px] font-medium">RIA SEKHRI</span>
       </motion.div>
+      </div>
     </section>
   );
 }
