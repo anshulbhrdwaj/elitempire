@@ -35,6 +35,9 @@
   --accent-light:     #E8D5B0;
   --accent-dim:       rgba(200, 169, 126, 0.12);
   --accent-glow:      rgba(200, 169, 126, 0.06);
+  --accent-amber:     #C8A97E;
+  --accent-amber-dim: rgba(200, 169, 126, 0.12);
+  --transition:       cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Typography */
   --font-display:     'Outfit', system-ui, sans-serif;

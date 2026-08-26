@@ -93,7 +93,7 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={mounted ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="order-1 lg:order-2 relative h-[220px] xs:h-[250px] sm:h-[320px] md:h-[400px] lg:h-[75vh] w-full flex items-center justify-center -my-1 sm:my-0"
+            className="order-1 lg:order-2 relative h-[220px] xs:h-[250px] sm:h-[320px] md:h-[400px] lg:h-[75vh] w-full flex items-center justify-center -my-1 sm:my-0 overflow-visible"
           >
             {/* Ambient orb behind globe */}
             <div

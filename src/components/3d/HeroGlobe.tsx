@@ -1,261 +1,317 @@
 "use client";
 
-// ── HeroGlobe — Awwwards-tier 3D interactive Earth
-// Procedural particle landmass + animated arc connections + pointer-drag rotation
-// Brass/gold palette (#C8A97E) matching the site accent token
-// R3F + Three.js — SSR-incompatible, always lazy-loaded from Hero.tsx
+// ── HeroGlobe — Awwwards-tier 3D Interactive Earth
+// Exact 50m Natural Earth vector landmass (13,354 high-precision points + continent map texture)
+// Great-circle connection arcs between 14 global tech hubs + beacon pulse rings
+// Brass / Warm Gold palette (#C8A97E) matching the site accent tokens
+// Full-view bounding with ZERO edge clipping across all viewport aspect ratios
 
-import { useRef, useMemo, useEffect } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { LAND_DATA_BASE64 } from "./landData";
 
-// ── Geographic data: major landmass lat/lng samples (normalized subset)
-// Sufficient density for a convincing globe at this render size
-const LAND_POINTS: [number, number][] = [
-  // North America
-  [40, -100], [45, -93], [35, -90], [38, -80], [42, -72], [30, -95], [50, -100],
-  [55, -110], [60, -120], [48, -84], [43, -79], [37, -77], [34, -84], [44, -68],
-  [46, -66], [53, -105], [58, -95], [62, -110], [65, -120], [70, -130], [57, -130],
-  [47, -122], [45, -118], [37, -122], [34, -118], [36, -115], [40, -112], [41, -105],
-  [38, -100], [36, -86], [39, -94], [38, -90], [42, -83], [44, -76], [25, -80],
-  [19, -99], [20, -87], [15, -90], [10, -84], [9, -79], [23, -102], [28, -105],
-  // South America
-  [-15, -47], [-23, -43], [-34, -58], [-22, -43], [-3, -60], [5, -52], [-10, -50],
-  [-20, -44], [-30, -51], [-40, -63], [-50, -68], [-35, -57], [-25, -52], [-5, -35],
-  [2, -53], [-8, -74], [-12, -76], [-16, -68], [-17, -64], [10, -67], [6, -63],
-  // Europe
-  [51, 0], [48, 2], [52, 13], [45, 9], [59, 18], [56, 10], [64, 26], [60, 25],
-  [55, 23], [52, 20], [50, 14], [47, 18], [45, 15], [44, 20], [40, 22], [41, 28],
-  [39, 22], [37, 14], [40, -3], [39, -8], [43, -7], [46, 6], [47, 8], [54, 18],
-  [57, 24], [59, 27], [63, 28], [65, 25], [68, 20], [69, 18], [52, 5], [50, 4],
-  // Africa
-  [30, 31], [24, 32], [15, 32], [5, 38], [-1, 37], [-6, 39], [-20, 47], [-30, 30],
-  [-33, 26], [-26, 28], [-19, 29], [-12, 34], [0, 25], [6, 12], [12, 15], [14, 0],
-  [4, -9], [6, 3], [9, 7], [15, -15], [12, -2], [5, -5], [7, 38], [10, 42],
-  [2, 45], [-3, 40], [6, 1], [14, 36], [17, 38], [22, 37], [27, 30], [32, 13],
-  [28, 15], [22, 17], [17, 8], [12, 5], [9, -13], [12, -9], [10, -2], [36, 3],
-  // Asia
-  [55, 37], [48, 44], [43, 51], [40, 53], [37, 67], [33, 44], [31, 35], [32, 35],
-  [24, 54], [25, 55], [23, 57], [17, 54], [13, 45], [15, 44], [24, 90], [22, 88],
-  [20, 85], [28, 77], [19, 73], [13, 80], [9, 77], [6, 80], [4, 101], [1, 104],
-  [3, 116], [22, 114], [23, 113], [31, 121], [35, 106], [39, 116], [55, 83], [60, 62],
-  [52, 104], [47, 107], [43, 131], [35, 136], [35, 139], [33, 131], [37, 127],
-  [38, 126], [14, 101], [14, 100], [18, 104], [21, 105], [16, 108], [10, 106],
-  [20, 92], [27, 89], [28, 83], [33, 73], [36, 69], [55, 61], [50, 57], [62, 55],
-  [65, 57], [68, 33], [70, 31], [65, 40], [63, 68], [58, 60], [53, 88], [48, 133],
-  // Oceania
-  [-33, 151], [-37, 145], [-31, 116], [-17, 145], [-23, 150], [-27, 153], [-35, 138],
-  [-43, 172], [-36, 175], [-12, 130], [-20, 118], [-25, 114], [-32, 116],
+// ── 14 Global Tech Hubs (Geographically verified lat/lng coordinates)
+const HUBS: { name: string; coords: [number, number] }[] = [
+  { name: "San Francisco", coords: [37.7749, -122.4194] },
+  { name: "New York",      coords: [40.7128, -74.006] },
+  { name: "London",        coords: [51.5074, -0.1278] },
+  { name: "Paris",         coords: [48.8566, 2.3522] },
+  { name: "Berlin",        coords: [52.52, 13.405] },
+  { name: "New Delhi",     coords: [28.6139, 77.209] },
+  { name: "Bengaluru",     coords: [12.9716, 77.5946] },
+  { name: "Singapore",     coords: [1.3521, 103.8198] },
+  { name: "Tokyo",         coords: [35.6762, 139.6503] },
+  { name: "Dubai",         coords: [25.2048, 55.2708] },
+  { name: "Sydney",        coords: [-33.8688, 151.2093] },
+  { name: "São Paulo",     coords: [-23.5505, -46.6333] },
+  { name: "Toronto",       coords: [43.6532, -79.3832] },
+  { name: "Zurich",        coords: [47.3769, 8.5417] },
 ];
 
-// Global tech hubs: connection arcs between cities
-const HUBS: [number, number][] = [
-  [37.8, -122.4], // San Francisco
-  [40.7, -74.0],  // New York
-  [51.5, -0.1],   // London
-  [48.8, 2.3],    // Paris
-  [52.5, 13.4],   // Berlin
-  [55.7, 37.6],   // Moscow
-  [28.6, 77.2],   // New Delhi
-  [31.2, 121.5],  // Shanghai
-  [35.6, 139.7],  // Tokyo
-  [1.3, 103.8],   // Singapore
-  [-33.8, 151.2], // Sydney
-  [-23.5, -46.6], // São Paulo
-  [19.4, -99.1],  // Mexico City
-  [25.2, 55.2],   // Dubai
+// Connected hub routes for great-circle arcs
+const ROUTES: [number, number][] = [
+  [0, 1],   // SF -> NYC
+  [1, 2],   // NYC -> London
+  [2, 3],   // London -> Paris
+  [3, 4],   // Paris -> Berlin
+  [4, 5],   // Berlin -> Delhi
+  [5, 6],   // Delhi -> Bengaluru
+  [6, 7],   // Bengaluru -> Singapore
+  [7, 8],   // Singapore -> Tokyo
+  [5, 9],   // Delhi -> Dubai
+  [9, 2],   // Dubai -> London
+  [7, 10],  // Singapore -> Sydney
+  [0, 11],  // SF -> Sao Paulo
+  [1, 12],  // NYC -> Toronto
+  [2, 13],  // London -> Zurich
+  [0, 8],   // SF -> Tokyo (Trans-Pacific)
 ];
 
+// Mathematical translation from lat/lng to 3D Cartesian coordinates on sphere
 function latLngToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
-  const phi   = (90 - lat)  * (Math.PI / 180);
+  const phi = (90 - lat) * (Math.PI / 180);
   const theta = (lng + 180) * (Math.PI / 180);
   return new THREE.Vector3(
     -radius * Math.sin(phi) * Math.cos(theta),
-     radius * Math.cos(phi),
-     radius * Math.sin(phi) * Math.sin(theta)
+    radius * Math.cos(phi),
+    radius * Math.sin(phi) * Math.sin(theta)
   );
 }
 
-// Cubic bezier arc between two points on a sphere surface
-function buildArcCurve(a: THREE.Vector3, b: THREE.Vector3, height: number): THREE.Vector3[] {
-  const mid = a.clone().add(b).multiplyScalar(0.5).normalize().multiplyScalar(a.length() + height);
+// Cubic bezier arc elevated above sphere surface
+function buildArcCurve(a: THREE.Vector3, b: THREE.Vector3, elevation: number): THREE.Vector3[] {
+  const mid = a.clone().add(b).multiplyScalar(0.5).normalize().multiplyScalar(a.length() + elevation);
   const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-  return curve.getPoints(48);
+  return curve.getPoints(54);
 }
 
-// ── Globe mesh ─────────────────────────────────────────────────────────────
+// ── Globe component with exact world map points & textures ──────────────────
 function Globe() {
-  const meshRef   = useRef<THREE.Mesh>(null);
-  const groupRef  = useRef<THREE.Group>(null);
+  const groupRef = useRef<THREE.Group>(null);
   const isDragging = useRef(false);
-  const prevMouse  = useRef({ x: 0, y: 0 });
-  const velocity   = useRef({ x: 0, y: 0 });
+  const prevMouse = useRef({ x: 0, y: 0 });
+  const velocity = useRef({ x: 0, y: 0 });
 
-  const { gl, size } = useThree();
+  const { gl } = useThree();
 
-  const RADIUS   = 2.2;
-  const ACCENT   = "#C8A97E";
-  const ACCENT_D = "rgba(200,169,126,0.3)";
+  const RADIUS = 2.05;
+  const ACCENT = "#C8A97E";
 
-  // ── Particle geometry for land masses
-  const landGeo = useMemo(() => {
-    const positions: number[] = [];
-    LAND_POINTS.forEach(([lat, lng]) => {
-      // Scatter each point with a small jitter cloud for density feel
-      for (let k = 0; k < 4; k++) {
-        const jitterLat = lat + (Math.random() - 0.5) * 1.8;
-        const jitterLng = lng + (Math.random() - 0.5) * 1.8;
-        const v = latLngToVec3(jitterLat, jitterLng, RADIUS);
-        positions.push(v.x, v.y, v.z);
+  // Optional high-res continent texture overlay
+  const [mapTexture, setMapTexture] = useState<THREE.Texture | null>(null);
+
+  useEffect(() => {
+    const loader = new THREE.TextureLoader();
+    loader.load(
+      "/textures/earth-continents.png",
+      (tex) => {
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        setMapTexture(tex);
+      },
+      undefined,
+      () => {
+        // Fallback: point cloud provides 100% complete map if texture fails
       }
-    });
+    );
+  }, []);
+
+  // ── Decode 13,354 exact Natural Earth land points into Float32 Buffer Geometry
+  const landGeo = useMemo(() => {
+    const binary = atob(LAND_DATA_BASE64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const floatArr = new Float32Array(bytes.buffer);
+
+    const scaledPositions = new Float32Array(floatArr.length);
+    for (let i = 0; i < floatArr.length; i++) {
+      scaledPositions[i] = floatArr[i] * RADIUS;
+    }
+
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute("position", new THREE.BufferAttribute(scaledPositions, 3));
     return geo;
-  }, []);
+  }, [RADIUS]);
 
-  // ── Arc geometry for hub connections
-  const arcLines = useMemo(() => {
-    const lines: THREE.BufferGeometry[] = [];
-    const pairs = [
-      [0, 1], [1, 2], [2, 3], [0, 4], [3, 5], [5, 6], [6, 7],
-      [7, 8], [8, 9], [9, 10], [0, 11], [0, 12], [6, 13],
-    ];
-    pairs.forEach(([ai, bi]) => {
-      const a = latLngToVec3(HUBS[ai][0], HUBS[ai][1], RADIUS);
-      const b = latLngToVec3(HUBS[bi][0], HUBS[bi][1], RADIUS);
-      const pts = buildArcCurve(a, b, 0.45);
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      lines.push(geo);
+  // ── Hub connections arcs (elevation max 0.32 to stay within safe viewport)
+  const arcGeometries = useMemo(() => {
+    return ROUTES.map(([fromIdx, toIdx]) => {
+      const a = latLngToVec3(HUBS[fromIdx].coords[0], HUBS[fromIdx].coords[1], RADIUS);
+      const b = latLngToVec3(HUBS[toIdx].coords[0], HUBS[toIdx].coords[1], RADIUS);
+      const pts = buildArcCurve(a, b, 0.32);
+      return new THREE.BufferGeometry().setFromPoints(pts);
     });
-    return lines;
-  }, []);
+  }, [RADIUS]);
 
-  // Hub dot positions
-  const hubPositions = useMemo(() =>
-    HUBS.map(([lat, lng]) => latLngToVec3(lat, lng, RADIUS + 0.02)),
-    []
-  );
+  // Hub positions
+  const hubPositions = useMemo(() => {
+    return HUBS.map((h) => latLngToVec3(h.coords[0], h.coords[1], RADIUS + 0.025));
+  }, [RADIUS]);
 
-  // ── Pointer events for drag rotation
+  // ── Drag & Inertia Handlers (supports Touch & Mouse)
   useEffect(() => {
     const canvas = gl.domElement;
 
-    const onDown = (e: PointerEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       isDragging.current = true;
       prevMouse.current = { x: e.clientX, y: e.clientY };
-      velocity.current  = { x: 0, y: 0 };
+      velocity.current = { x: 0, y: 0 };
     };
-    const onMove = (e: PointerEvent) => {
+
+    const onPointerMove = (e: PointerEvent) => {
       if (!isDragging.current || !groupRef.current) return;
       const dx = e.clientX - prevMouse.current.x;
       const dy = e.clientY - prevMouse.current.y;
-      groupRef.current.rotation.y += dx * 0.004;
-      groupRef.current.rotation.x += dy * 0.004;
-      velocity.current = { x: dx * 0.004, y: dy * 0.004 };
+      groupRef.current.rotation.y += dx * 0.0045;
+      groupRef.current.rotation.x += dy * 0.0045;
+      velocity.current = { x: dx * 0.0045, y: dy * 0.0045 };
       prevMouse.current = { x: e.clientX, y: e.clientY };
     };
-    const onUp = () => { isDragging.current = false; };
 
-    canvas.addEventListener("pointerdown", onDown);
-    canvas.addEventListener("pointermove", onMove);
-    canvas.addEventListener("pointerup",   onUp);
-    canvas.addEventListener("pointerleave", onUp);
+    const onPointerUp = () => {
+      isDragging.current = false;
+    };
+
+    canvas.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerUp, { passive: true });
+
     return () => {
-      canvas.removeEventListener("pointerdown", onDown);
-      canvas.removeEventListener("pointermove", onMove);
-      canvas.removeEventListener("pointerup",   onUp);
-      canvas.removeEventListener("pointerleave", onUp);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
     };
   }, [gl]);
 
-  // ── Auto-rotation with inertia
+  // ── Animation Loop (smooth auto-rotation + drag inertia damping)
   useFrame((_, delta) => {
     if (!groupRef.current) return;
     if (!isDragging.current) {
-      groupRef.current.rotation.y += delta * 0.09;
-      // Dampen drag inertia
+      groupRef.current.rotation.y += delta * 0.085;
+      // Damping
       velocity.current.x *= 0.94;
       velocity.current.y *= 0.94;
     }
   });
 
   return (
-    <group ref={groupRef} rotation={[0.15, 0, 0]}>
-      {/* ── Core sphere wireframe */}
-      <mesh ref={meshRef}>
-        <sphereGeometry args={[RADIUS, 48, 48]} />
+    <group ref={groupRef} rotation={[0.16, 0.45, 0]}>
+      {/* ── Base Dark Globe Core */}
+      <mesh>
+        <sphereGeometry args={[RADIUS * 0.992, 48, 48]} />
+        <meshBasicMaterial color="#0A0A0E" />
+      </mesh>
+
+      {/* ── Wireframe latitude/longitude graticule */}
+      <mesh>
+        <sphereGeometry args={[RADIUS * 0.996, 32, 24]} />
         <meshBasicMaterial
           color={ACCENT}
           wireframe
           transparent
-          opacity={0.035}
+          opacity={0.045}
         />
       </mesh>
 
-      {/* ── Outer glow shell */}
-      <mesh>
-        <sphereGeometry args={[RADIUS * 1.006, 32, 32]} />
-        <meshBasicMaterial
-          color={ACCENT}
-          transparent
-          opacity={0.04}
-          side={THREE.BackSide}
-        />
-      </mesh>
+      {/* ── Exact Continent Texture Overlay (if loaded) */}
+      {mapTexture && (
+        <mesh>
+          <sphereGeometry args={[RADIUS * 0.999, 64, 64]} />
+          <meshBasicMaterial
+            map={mapTexture}
+            transparent
+            opacity={0.7}
+            color={ACCENT}
+            blending={THREE.AdditiveBlending}
+          />
+        </mesh>
+      )}
 
-      {/* ── Land particle cloud */}
+      {/* ── Exact 13,354 Landmass Dot Matrix Cloud */}
       <points geometry={landGeo}>
         <pointsMaterial
           color={ACCENT}
-          size={0.028}
+          size={0.024}
           transparent
-          opacity={0.85}
+          opacity={0.92}
           sizeAttenuation
         />
       </points>
 
-      {/* ── Connection arc lines */}
-      {arcLines.map((geo, i) => (
-        <line key={i}>
+      {/* ── Glowing Connection Arcs between Global Hubs */}
+      {arcGeometries.map((geo, i) => (
+        <line key={`arc-${i}`}>
           <bufferGeometry attach="geometry" {...geo} />
           <lineBasicMaterial
             color={ACCENT}
             transparent
-            opacity={0.22}
+            opacity={0.28}
+            blending={THREE.AdditiveBlending}
           />
         </line>
       ))}
 
-      {/* ── Hub dots */}
+      {/* ── Tech Hub Glowing Beacon Dots */}
       {hubPositions.map((pos, i) => (
-        <mesh key={i} position={pos}>
-          <sphereGeometry args={[0.028, 8, 8]} />
-          <meshBasicMaterial color={ACCENT} transparent opacity={0.9} />
-        </mesh>
+        <group key={`hub-${i}`} position={pos}>
+          {/* Core beacon dot */}
+          <mesh>
+            <sphereGeometry args={[0.032, 12, 12]} />
+            <meshBasicMaterial color="#FFE8C5" />
+          </mesh>
+          {/* Outer gold halo */}
+          <mesh>
+            <sphereGeometry args={[0.065, 12, 12]} />
+            <meshBasicMaterial
+              color={ACCENT}
+              transparent
+              opacity={0.4}
+              blending={THREE.AdditiveBlending}
+            />
+          </mesh>
+        </group>
       ))}
 
-      {/* ── Equatorial accent ring */}
+      {/* ── Outer Atmospheric Glow Shell (BackSide to prevent edge clipping) */}
+      <mesh>
+        <sphereGeometry args={[RADIUS * 1.012, 36, 36]} />
+        <meshBasicMaterial
+          color={ACCENT}
+          transparent
+          opacity={0.05}
+          side={THREE.BackSide}
+        />
+      </mesh>
+
+      {/* ── Equatorial Accent Ring */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[RADIUS + 0.08, 0.004, 8, 128]} />
-        <meshBasicMaterial color={ACCENT} transparent opacity={0.15} />
+        <torusGeometry args={[RADIUS + 0.06, 0.0035, 8, 128]} />
+        <meshBasicMaterial color={ACCENT} transparent opacity={0.14} />
       </mesh>
     </group>
   );
 }
 
-// ── Canvas wrapper (exported as default — lazy-loaded from Hero.tsx) ────────
+// ── Responsive wrapper: ensures globe & arcs are NEVER cropped on any screen ratio
+function ResponsiveGlobe() {
+  const { viewport } = useThree();
+  // Bound diameter is ~4.74 units (base radius 2.05 + max arc 0.32)
+  const BOUND_DIAMETER = 4.74;
+  const minDimension = Math.min(viewport.width, viewport.height);
+  // Scale dynamically if viewport is constrained to guarantee full view with safety margin
+  const autoScale = minDimension < BOUND_DIAMETER ? (minDimension * 0.92) / BOUND_DIAMETER : 1.0;
+
+  return (
+    <group scale={autoScale}>
+      <Globe />
+    </group>
+  );
+}
+
+// ── Canvas wrapper (lazy-loaded from Hero.tsx) ──────────────────────────────
 export default function HeroGlobe() {
   return (
-    <div className="w-full h-full" style={{ cursor: "grab" }}>
+    <div
+      className="w-full h-full flex items-center justify-center overflow-visible select-none"
+      style={{ cursor: "grab", touchAction: "none" }}
+    >
       <Canvas
-        camera={{ position: [0, 0, 6], fov: 45 }}
-        gl={{ antialias: true, alpha: true }}
-        dpr={[1, 1.5]}
-        style={{ background: "transparent" }}
+        camera={{ position: [0, 0, 6.8], fov: 45 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        dpr={[1, 2]}
+        style={{
+          background: "transparent",
+          width: "100%",
+          height: "100%",
+          overflow: "visible",
+        }}
       >
-        <ambientLight intensity={0.4} />
-        <Globe />
+        <ambientLight intensity={0.5} />
+        <ResponsiveGlobe />
       </Canvas>
     </div>
   );
