@@ -73,11 +73,11 @@ export default function Process() {
 
   return (
     <section className="section-pad bg-[var(--bg)] relative overflow-hidden select-none" aria-label="Our process">
-      {/* Background ambient radial gold glow */}
+      {/* Background ambient radial burgundy glow */}
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] pointer-events-none opacity-20 blur-[140px]"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] pointer-events-none opacity-30 blur-[140px]"
         style={{
-          background: "radial-gradient(circle, rgba(200,169,126,0.25) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(40,0,10,0.85) 0%, rgba(158,27,50,0.12) 45%, transparent 70%)",
         }}
       />
 
@@ -137,7 +137,7 @@ export default function Process() {
             <div className="relative w-[280px] h-[280px] xs:w-[340px] xs:h-[340px] sm:w-[420px] sm:h-[420px] flex items-center justify-center">
               
               {/* Outer Circular Orbit Ring Boundary */}
-              <div className="absolute inset-0 rounded-full border border-[var(--border)]/70 shadow-[0_0_50px_rgba(200,169,126,0.06)]" />
+              <div className="absolute inset-0 rounded-full border border-[var(--border)]/70 shadow-[0_0_50px_rgba(230,74,110,0.08)]" />
               
               {/* Animated Dashed Orbit SVG Ring */}
               <svg className="absolute inset-0 w-full h-full animate-[spin_60s_linear_infinite] opacity-40 pointer-events-none" viewBox="0 0 400 400">
@@ -188,7 +188,7 @@ export default function Process() {
                       positionClasses[idx]
                     } ${
                       isActive
-                        ? "w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 bg-[var(--surface-elevated)] border-2 border-[var(--border-accent)] text-[var(--accent)] shadow-[0_0_35px_rgba(200,169,126,0.35)] scale-110"
+                        ? "w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 bg-[var(--surface-elevated)] border-2 border-[var(--border-accent)] text-[var(--accent)] shadow-[0_0_35px_rgba(230,74,110,0.4)] scale-110"
                         : "w-12 h-12 xs:w-13 xs:h-13 sm:w-16 sm:h-16 bg-[var(--surface)]/90 border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border)] hover:scale-105"
                     }`}
                   >

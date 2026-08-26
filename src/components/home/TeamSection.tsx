@@ -8,19 +8,39 @@ const team = [
   {
     name: "Ria Sekhri",
     role: "UI/UX & PRODUCT ENGINEER",
-    roleColor: "#997950",
+    roleColor: "#9E1B32",
     bio: "Architect of intuitive digital interfaces. Ria designs pixel-perfect web apps, SaaS platforms, and seamless software interfaces engineered for maximum user engagement.",
-    skills: ["UI/UX", "Product Design", "Figma", "Design Systems", "Web Apps", "Mobile UX"],
-    link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/elitempire-in" },
+    skills: [
+      "UI/UX",
+      "Product Design",
+      "Figma",
+      "Design Systems",
+      "Web Apps",
+      "Mobile UX",
+    ],
+    link: {
+      label: "View LinkedIn",
+      href: "https://www.linkedin.com/company/elitempire-in",
+    },
     side: "left" as const,
   },
   {
     name: "Anshul Bhardwaj",
     role: "FULL-STACK DEVELOPER",
-    roleColor: "#997950",
+    roleColor: "#9E1B32",
     bio: "Architect of invisible systems. Anshul builds digital infrastructure that scales — from real-time dashboards to elegant SaaS platforms that enterprises depend on. Every architecture decision serves the next three years.",
-    skills: ["React", "Next.js", "Node.js", "PostgreSQL", "DevOps", "TypeScript"],
-    link: { label: "View LinkedIn", href: "https://www.linkedin.com/company/elitempire-in" },
+    skills: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "DevOps",
+      "TypeScript",
+    ],
+    link: {
+      label: "View LinkedIn",
+      href: "https://www.linkedin.com/company/elitempire-in",
+    },
     side: "right" as const,
   },
 ];
@@ -37,12 +57,12 @@ function FloatingCodeCard() {
       <div className="flex items-center gap-1.5 mb-2">
         <div className="w-2 h-2 rounded-full bg-[var(--text-dim)]" />
         <div className="w-2 h-2 rounded-full bg-[var(--text-muted)]/50" />
-        <div className="w-2 h-2 rounded-full bg-[var(--accent-amber)]/70" />
+        <div className="w-2 h-2 rounded-full bg-[var(--accent)]/70" />
         <span className="ml-2 text-[8px] font-[family-name:var(--font-mono)] text-[var(--text-dim)]">
           optimize.ts
         </span>
       </div>
-      <pre className="text-[9px] md:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] leading-[1.5] overflow-hidden">
+      <pre className="text-[9px] md:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent)] leading-[1.5] overflow-hidden">
         <code>{`async function optimize<T>(
   query: QueryBuilder<T>,
 ) {
@@ -73,8 +93,8 @@ function FloatingChartCard() {
         <span className="text-[8px] md:text-[9px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] uppercase tracking-wider">
           Growth Metrics
         </span>
-        <span className="text-[9px] font-[family-name:var(--font-mono)] font-bold text-accent-400 flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent-400 animate-pulse" />
+        <span className="text-[9px] font-[family-name:var(--font-mono)] font-bold text-[var(--accent)] flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
           +127%
         </span>
       </div>
@@ -86,7 +106,7 @@ function FloatingChartCard() {
             whileInView={{ height: `${Math.max(15, (val / maxVal) * 100)}%` }}
             transition={{ duration: 0.8, delay: 0.6 + i * 0.04 }}
             viewport={{ once: true }}
-            className="flex-1 rounded-t-[2px] bg-gradient-to-t from-[var(--accent)] via-[var(--accent)]/70 to-[var(--accent-light)] shadow-[0_0_8px_rgba(200,169,126,0.2)]"
+            className="flex-1 rounded-t-[2px] bg-gradient-to-t from-[var(--accent-base)] via-[var(--accent)] to-[var(--accent-light)] shadow-[0_0_8px_rgba(179,46,77,0.25)]"
           />
         ))}
       </div>
@@ -99,14 +119,17 @@ export default function TeamSection() {
   const isInView = useInView(ref, { once: true, margin: "-5%" });
 
   return (
-    <section ref={ref} className="bg-[var(--surface)] border-t border-[var(--border)] overflow-hidden">
+    <section
+      ref={ref}
+      className="bg-[var(--surface)] border-t border-[var(--border)] overflow-hidden"
+    >
       {/* Section header */}
       <div className="container pt-16 md:pt-28 pb-8 md:pb-12">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-label text-[var(--accent-amber)] mb-4 block"
+          className="text-label text-[var(--accent)] mb-4 block"
         >
           — THE TEAM
         </motion.span>
@@ -116,9 +139,7 @@ export default function TeamSection() {
           </TextReveal>
           <br />
           <span className="text-accent">
-            <TextReveal delay={500}>
-              one vision.
-            </TextReveal>
+            <TextReveal delay={500}>one vision.</TextReveal>
           </span>
         </div>
       </div>
@@ -148,10 +169,10 @@ export default function TeamSection() {
 
           {/* GTA-style gradient overlays */}
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-[var(--surface)]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#997950]/10 via-transparent to-[#5C2C06]/10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#240008]/40 via-transparent to-[#240008]/40 pointer-events-none" />
 
           {/* Neon glow accents */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#997950] via-transparent to-[#5C2C06] opacity-40 rounded-b-[var(--radius-xl)]" />
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#32000C] via-[var(--accent)] to-[#32000C] opacity-40 rounded-b-[var(--radius-xl)]" />
 
           {/* Floating cards */}
           <FloatingChartCard />
@@ -165,7 +186,7 @@ export default function TeamSection() {
               transition={{ duration: 0.6, delay: 0.8 }}
               viewport={{ once: true }}
             >
-              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] uppercase tracking-[0.2em] block mb-1">
+              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent)] uppercase tracking-[0.2em] block mb-1">
                 UI/UX & Product Engineer
               </span>
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
@@ -184,7 +205,7 @@ export default function TeamSection() {
               transition={{ duration: 0.6, delay: 0.9 }}
               viewport={{ once: true }}
             >
-              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent-amber)] uppercase tracking-[0.2em] block mb-1">
+              <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--accent)] uppercase tracking-[0.2em] block mb-1">
                 Full-Stack Developer
               </span>
               <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] sm:text-[28px] md:text-[36px] text-[var(--text-primary)] leading-none">
@@ -206,7 +227,11 @@ export default function TeamSection() {
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: i * 0.15, ease: [0.76, 0, 0.24, 1] }}
+            transition={{
+              duration: 0.7,
+              delay: i * 0.15,
+              ease: [0.76, 0, 0.24, 1],
+            }}
             className={`p-6 sm:p-8 md:p-12 ${
               i === 0 ? "md:border-r border-[var(--border)]" : ""
             } border-b md:border-b-0 border-[var(--border)]`}
@@ -238,7 +263,7 @@ export default function TeamSection() {
               href={person.link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-label text-[var(--text-muted)] hover:text-[var(--accent-amber)] transition-colors duration-300"
+              className="inline-flex items-center gap-2 text-label text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-300"
             >
               {person.link.label}
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">

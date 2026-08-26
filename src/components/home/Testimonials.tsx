@@ -47,9 +47,9 @@ function TestimonialCard({ t, index }: { t: typeof TESTIMONIALS[0]; index: numbe
       className="relative flex flex-col justify-between rounded-[var(--radius-xl)] p-8 sm:p-10 border overflow-hidden"
       style={{
         background: isAccent
-          ? `linear-gradient(135deg, rgba(200,169,126,0.1), rgba(200,169,126,0.04))`
+          ? `linear-gradient(135deg, rgba(40,0,10,0.65), rgba(158,27,50,0.08))`
           : `var(--surface)`,
-        borderColor: isAccent ? "rgba(200,169,126,0.2)" : "var(--border)",
+        borderColor: isAccent ? "rgba(158,27,50,0.35)" : "var(--border)",
         minHeight: "280px",
       }}
     >
@@ -59,8 +59,8 @@ function TestimonialCard({ t, index }: { t: typeof TESTIMONIALS[0]; index: numbe
           className="absolute inset-0 pointer-events-none opacity-50"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(200,169,126,0.08) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(200,169,126,0.08) 1px, transparent 1px)
+              linear-gradient(rgba(158,27,50,0.08) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(158,27,50,0.08) 1px, transparent 1px)
             `,
             backgroundSize: "32px 32px",
           }}
@@ -71,7 +71,7 @@ function TestimonialCard({ t, index }: { t: typeof TESTIMONIALS[0]; index: numbe
       <div className="relative z-10">
         <span
           className="block font-[family-name:var(--font-display)] text-[64px] leading-[0.7] mb-6"
-          style={{ color: isAccent ? "rgba(200,169,126,0.4)" : "var(--border)" }}
+          style={{ color: isAccent ? "rgba(158,27,50,0.4)" : "var(--border)" }}
           aria-hidden="true"
         >
           &ldquo;
@@ -89,7 +89,7 @@ function TestimonialCard({ t, index }: { t: typeof TESTIMONIALS[0]; index: numbe
           className="w-8 h-8 rounded-full shrink-0"
           style={{
             background: isAccent
-              ? "linear-gradient(135deg, rgba(200,169,126,0.4), rgba(200,169,126,0.1))"
+              ? "linear-gradient(135deg, rgba(158,27,50,0.4), rgba(40,0,10,0.7))"
               : "var(--surface-elevated)",
             border: "1px solid var(--border-accent)",
           }}

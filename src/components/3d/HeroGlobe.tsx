@@ -2,7 +2,7 @@
 
 // ── HeroGlobe — 3D Earth horizon for the hero section
 // Exact 50m Natural Earth vector landmass + great-circle arcs between 14 tech hubs.
-// Brass / Warm Gold palette (#C8A97E) matching the site accent tokens.
+// Deep Oxblood / Ruby palette (#E64A6E) matching the site accent tokens.
 //
 // LAYOUT CONTRACT (important — this is what keeps the globe centred):
 // The canvas fills the hero viewport and is NEVER CSS-transformed. All zoom and
@@ -22,7 +22,7 @@ import * as THREE from "three";
 import { globeState } from "./globeState";
 import { isLowEnd, prefersReducedMotion } from "@/lib/perf";
 
-const ACCENT = "#C8A97E";
+const ACCENT = "#9E1B32";
 const RADIUS = 2.05;
 const ARC_ELEVATION = 0.32;
 
@@ -35,31 +35,50 @@ const RADIUS_RATIO = 0.3639; // globe radius as a fraction of the legacy box wid
 // Legacy responsive box widths (px) -> resting on-screen radius.
 function restRadiusPx(viewportWidthPx: number): number {
   const box =
-    viewportWidthPx >= 1024 ? 800 : viewportWidthPx >= 768 ? 680 : viewportWidthPx >= 640 ? 560 : 360;
+    viewportWidthPx >= 1024
+      ? 800
+      : viewportWidthPx >= 768
+        ? 680
+        : viewportWidthPx >= 640
+          ? 560
+          : 360;
   return box * RADIUS_RATIO;
 }
 
 // ── 14 Global Tech Hubs (geographically verified lat/lng)
 const HUBS: { name: string; coords: [number, number] }[] = [
   { name: "San Francisco", coords: [37.7749, -122.4194] },
-  { name: "New York",      coords: [40.7128, -74.006] },
-  { name: "London",        coords: [51.5074, -0.1278] },
-  { name: "Paris",         coords: [48.8566, 2.3522] },
-  { name: "Berlin",        coords: [52.52, 13.405] },
-  { name: "New Delhi",     coords: [28.6139, 77.209] },
-  { name: "Bengaluru",     coords: [12.9716, 77.5946] },
-  { name: "Singapore",     coords: [1.3521, 103.8198] },
-  { name: "Tokyo",         coords: [35.6762, 139.6503] },
-  { name: "Dubai",         coords: [25.2048, 55.2708] },
-  { name: "Sydney",        coords: [-33.8688, 151.2093] },
-  { name: "São Paulo",     coords: [-23.5505, -46.6333] },
-  { name: "Toronto",       coords: [43.6532, -79.3832] },
-  { name: "Zurich",        coords: [47.3769, 8.5417] },
+  { name: "New York", coords: [40.7128, -74.006] },
+  { name: "London", coords: [51.5074, -0.1278] },
+  { name: "Paris", coords: [48.8566, 2.3522] },
+  { name: "Berlin", coords: [52.52, 13.405] },
+  { name: "New Delhi", coords: [28.6139, 77.209] },
+  { name: "Bengaluru", coords: [12.9716, 77.5946] },
+  { name: "Singapore", coords: [1.3521, 103.8198] },
+  { name: "Tokyo", coords: [35.6762, 139.6503] },
+  { name: "Dubai", coords: [25.2048, 55.2708] },
+  { name: "Sydney", coords: [-33.8688, 151.2093] },
+  { name: "São Paulo", coords: [-23.5505, -46.6333] },
+  { name: "Toronto", coords: [43.6532, -79.3832] },
+  { name: "Zurich", coords: [47.3769, 8.5417] },
 ];
 
 const ROUTES: [number, number][] = [
-  [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8],
-  [5, 9], [9, 2], [7, 10], [0, 11], [1, 12], [2, 13], [0, 8],
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [4, 5],
+  [5, 6],
+  [6, 7],
+  [7, 8],
+  [5, 9],
+  [9, 2],
+  [7, 10],
+  [0, 11],
+  [1, 12],
+  [2, 13],
+  [0, 8],
 ];
 
 function latLngToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
@@ -68,13 +87,14 @@ function latLngToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
   return new THREE.Vector3(
     -radius * Math.sin(phi) * Math.cos(theta),
     radius * Math.cos(phi),
-    radius * Math.sin(phi) * Math.sin(theta)
+    radius * Math.sin(phi) * Math.sin(theta),
   );
 }
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 // easeInOutQuad — matches the "power2.inOut" feel of the original scroll tween.
-const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const easeInOut = (t: number) =>
+  t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
 // ── Code glyph atlas ────────────────────────────────────────────────────────
 // The landmass is drawn as code characters rather than square points. Every
@@ -103,7 +123,7 @@ function makeGlyphAtlas(cell: number): THREE.CanvasTexture {
     ctx.fillText(
       GLYPHS[i % GLYPHS.length],
       (i % ATLAS_COLS) * cell + cell / 2,
-      Math.floor(i / ATLAS_COLS) * cell + cell / 2
+      Math.floor(i / ATLAS_COLS) * cell + cell / 2,
     );
   }
 
@@ -192,7 +212,9 @@ function useLandGeometry(stride: number) {
     let built: THREE.BufferGeometry | null = null;
 
     fetch("/data/land-i16.bin")
-      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((r) =>
+        r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))),
+      )
       .then((buf) => {
         if (cancelled) return;
         const q = new Int16Array(buf);
@@ -219,8 +241,14 @@ function useLandGeometry(stride: number) {
         }
 
         built = new THREE.BufferGeometry();
-        built.setAttribute("position", new THREE.BufferAttribute(pos.subarray(0, w), 3));
-        built.setAttribute("aGlyph", new THREE.BufferAttribute(glyph.subarray(0, g), 1));
+        built.setAttribute(
+          "position",
+          new THREE.BufferAttribute(pos.subarray(0, w), 3),
+        );
+        built.setAttribute(
+          "aGlyph",
+          new THREE.BufferAttribute(glyph.subarray(0, g), 1),
+        );
         setGeo(built);
       })
       .catch(() => {
@@ -251,7 +279,7 @@ function makeStarGeometry(count: number): THREE.BufferGeometry {
   // Deterministic LCG — a fixed sky, rather than one that reshuffles on every
   // mount (and therefore on every HMR reload and every route re-entry).
   let s = 0x2f6e2b1;
-  const rnd = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  const rnd = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 
   for (let i = 0; i < count; i++) {
     // Spread wider than the frustum so the parallax shift never exposes an edge.
@@ -303,8 +331,8 @@ function makeStarMaterial(): THREE.ShaderMaterial {
         float r = length(gl_PointCoord - 0.5);
         float a = smoothstep(0.5, 0.06, r);
         if (a <= 0.002) discard;
-        // Warm white core drifting toward the brand gold on the dimmer stars.
-        vec3 tint = mix(vec3(1.0, 0.97, 0.92), uColor, vSeed * 0.85);
+        // Warm white core drifting toward the brand ruby on the dimmer stars.
+        vec3 tint = mix(vec3(1.0, 0.96, 0.97), uColor, vSeed * 0.85);
         gl_FragColor = vec4(tint, a * vTwinkle * uOpacity);
       }
     `,
@@ -314,7 +342,13 @@ function makeStarMaterial(): THREE.ShaderMaterial {
   });
 }
 
-function Starfield({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolean }) {
+function Starfield({
+  lowEnd,
+  reduceMotion,
+}: {
+  lowEnd: boolean;
+  reduceMotion: boolean;
+}) {
   const groupRef = useRef<THREE.Group>(null);
   const { size, gl } = useThree();
 
@@ -351,7 +385,8 @@ function Starfield({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: bo
     mat.uniforms.uTime.value = elapsed.current;
 
     ox.current += (globeState.ptrX * 1.1 - ox.current) * Math.min(1, dt * 3.2);
-    oy.current += (globeState.ptrY * -0.75 - oy.current) * Math.min(1, dt * 3.2);
+    oy.current +=
+      (globeState.ptrY * -0.75 - oy.current) * Math.min(1, dt * 3.2);
     group.position.x = ox.current;
     group.position.y = oy.current;
     group.rotation.z += dt * 0.004;
@@ -365,7 +400,13 @@ function Starfield({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: bo
 }
 
 // ── Globe ───────────────────────────────────────────────────────────────────
-function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolean }) {
+function Globe({
+  lowEnd,
+  reduceMotion,
+}: {
+  lowEnd: boolean;
+  reduceMotion: boolean;
+}) {
   const groupRef = useRef<THREE.Group>(null);
   const spinRef = useRef<THREE.Group>(null);
   const { size, viewport, gl } = useThree();
@@ -392,7 +433,10 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
     };
   }, []);
 
-  const glyphAtlas = useMemo(() => makeGlyphAtlas(lowEnd ? 32 : 64), [lowEnd, fontRev]);
+  const glyphAtlas = useMemo(
+    () => makeGlyphAtlas(lowEnd ? 32 : 64),
+    [lowEnd, fontRev],
+  );
   const glyphMat = useMemo(() => makeGlyphMaterial(glyphAtlas), [glyphAtlas]);
   const dotTex = useMemo(makeDotTexture, []);
 
@@ -427,7 +471,7 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
       undefined,
       () => {
         // Point cloud is the source of truth; texture is decorative.
-      }
+      },
     );
     return () => {
       tex?.dispose();
@@ -439,8 +483,16 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
     const SEG = 54;
     const verts: number[] = [];
     for (const [fromIdx, toIdx] of ROUTES) {
-      const a = latLngToVec3(HUBS[fromIdx].coords[0], HUBS[fromIdx].coords[1], RADIUS);
-      const b = latLngToVec3(HUBS[toIdx].coords[0], HUBS[toIdx].coords[1], RADIUS);
+      const a = latLngToVec3(
+        HUBS[fromIdx].coords[0],
+        HUBS[fromIdx].coords[1],
+        RADIUS,
+      );
+      const b = latLngToVec3(
+        HUBS[toIdx].coords[0],
+        HUBS[toIdx].coords[1],
+        RADIUS,
+      );
       const mid = a
         .clone()
         .add(b)
@@ -451,7 +503,14 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
       // Expand the polyline into discrete segments so one geometry holds every arc
       // without stray connecting lines between them.
       for (let i = 0; i < pts.length - 1; i++) {
-        verts.push(pts[i].x, pts[i].y, pts[i].z, pts[i + 1].x, pts[i + 1].y, pts[i + 1].z);
+        verts.push(
+          pts[i].x,
+          pts[i].y,
+          pts[i].z,
+          pts[i + 1].x,
+          pts[i + 1].y,
+          pts[i + 1].z,
+        );
       }
     }
     const g = new THREE.BufferGeometry();
@@ -564,13 +623,20 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
         {/* Base dark globe core — occludes the far side of the point cloud */}
         <mesh>
           <sphereGeometry args={[RADIUS * 0.992, coreSeg[0], coreSeg[1]]} />
-          <meshBasicMaterial color="#0A0A0E" />
+          <meshBasicMaterial color="#090406" />
         </mesh>
 
         {/* Latitude/longitude graticule */}
         <mesh>
-          <sphereGeometry args={[RADIUS * 0.996, lowEnd ? 20 : 32, lowEnd ? 14 : 24]} />
-          <meshBasicMaterial color={ACCENT} wireframe transparent opacity={0.045} />
+          <sphereGeometry
+            args={[RADIUS * 0.996, lowEnd ? 20 : 32, lowEnd ? 14 : 24]}
+          />
+          <meshBasicMaterial
+            color={ACCENT}
+            wireframe
+            transparent
+            opacity={0.045}
+          />
         </mesh>
 
         {/* Continent texture overlay — a faint tint that gives the landmass a
@@ -590,8 +656,9 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
         )}
 
         {/* Natural Earth landmass, drawn as code glyphs — one draw call */}
-        {landGeo && <points geometry={landGeo} material={glyphMat} scale={RADIUS} />}
-
+        {landGeo && (
+          <points geometry={landGeo} material={glyphMat} scale={RADIUS} />
+        )}
 
         {/* Great-circle hub connections — one draw call for all 15 routes */}
         <lineSegments geometry={arcGeo}>
@@ -604,7 +671,7 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
           />
         </lineSegments>
 
-        {/* Hub beacons — gold halo behind, warm core in front */}
+        {/* Hub beacons — ruby halo behind, warm core in front */}
         <points geometry={hubGeo}>
           <pointsMaterial
             map={dotTex}
@@ -620,7 +687,7 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
         <points geometry={hubGeo}>
           <pointsMaterial
             map={dotTex}
-            color="#FFE8C5"
+            color="#F5D6DE"
             size={0.08}
             transparent
             sizeAttenuation
@@ -631,7 +698,12 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
         {/* Outer atmospheric shell (BackSide, so it reads as a rim glow) */}
         <mesh>
           <sphereGeometry args={[RADIUS * 1.012, 24, 16]} />
-          <meshBasicMaterial color={ACCENT} transparent opacity={0.05} side={THREE.BackSide} />
+          <meshBasicMaterial
+            color={ACCENT}
+            transparent
+            opacity={0.05}
+            side={THREE.BackSide}
+          />
         </mesh>
 
         {/* Equatorial accent ring */}
@@ -666,7 +738,7 @@ export default function HeroGlobe() {
         onScreen = entry.isIntersecting;
         sync();
       },
-      { rootMargin: "10% 0px" }
+      { rootMargin: "10% 0px" },
     );
     io.observe(host);
     document.addEventListener("visibilitychange", sync);
@@ -711,7 +783,11 @@ export default function HeroGlobe() {
   }, [active, reduceMotion]);
 
   return (
-    <div ref={hostRef} className="absolute inset-0 select-none" aria-hidden="true">
+    <div
+      ref={hostRef}
+      className="absolute inset-0 select-none"
+      aria-hidden="true"
+    >
       <Canvas
         // Never wrap this Canvas in a scaled ancestor — see the layout contract above.
         camera={{ position: [0, 0, 6.8], fov: 45 }}

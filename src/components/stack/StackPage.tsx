@@ -99,7 +99,7 @@ export default function StackPage() {
                       {/* Icon */}
                       <div className="shrink-0 pt-0.5">
                         <img
-                          src={`https://cdn.simpleicons.org/${tool.icon}/C8A97E`}
+                          src={`https://cdn.simpleicons.org/${tool.icon}/9E1B32`}
                           alt={tool.name}
                           width={24}
                           height={24}

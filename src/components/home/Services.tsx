@@ -138,7 +138,7 @@ export default function Services() {
                 {/* Hover glow */}
                 <div
                   className="absolute inset-0 rounded-[var(--radius-xl)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                  style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(153, 121, 80, 0.08) 0%, transparent 60%)" }}
+                  style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(40, 0, 10, 0.5) 0%, rgba(158, 27, 50, 0.1) 40%, transparent 60%)" }}
                 />
 
                 <div className="relative z-10 flex flex-col gap-5 h-full">

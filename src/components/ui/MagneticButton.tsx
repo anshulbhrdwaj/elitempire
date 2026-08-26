@@ -47,9 +47,9 @@ export default function MagneticButton({
 
   const variantClasses = {
     filled:
-      "bg-[var(--accent)] text-[#060608] border border-[var(--accent)] font-semibold hover:bg-[var(--accent-light)] hover:border-[var(--accent-light)] hover:shadow-[0_4px_24px_rgba(200,169,126,0.35)]",
+      "bg-[var(--accent-base,#28000A)] text-[#FFFFFF] border border-[#5A0B1E] font-semibold hover:bg-[#3B000F] hover:border-[var(--accent)] hover:shadow-[0_4px_24px_rgba(158,27,50,0.35)]",
     outlined:
-      "bg-transparent text-[var(--accent)] border border-[var(--accent)] font-medium hover:bg-[var(--accent)] hover:text-[#060608] hover:border-[var(--accent)] hover:shadow-[0_4px_24px_rgba(200,169,126,0.25)]",
+      "bg-transparent text-[var(--accent)] border border-[var(--accent)] font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] hover:border-[var(--accent)] hover:shadow-[0_4px_24px_rgba(158,27,50,0.25)]",
   };
 
   const Tag = href ? "a" : "button";

@@ -155,11 +155,11 @@ export default function CodePreloader() {
 
           // The head glyph reads as "hot" via colour alone — no shadow blur.
           if (isHead) {
-            ctx.fillStyle = `rgba(255, 248, 235, ${alpha * 0.95})`;
+            ctx.fillStyle = `rgba(255, 238, 242, ${alpha * 0.95})`;
           } else if (isNearHead) {
-            ctx.fillStyle = `rgba(200, 169, 126, ${alpha * 0.85})`;
+            ctx.fillStyle = `rgba(179, 46, 77, ${alpha * 0.85})`;
           } else {
-            ctx.fillStyle = `rgba(140, 120, 95, ${alpha * 0.45})`;
+            ctx.fillStyle = `rgba(80, 10, 30, ${alpha * 0.55})`;
           }
 
           ctx.fillText(col.chars[j], col.x, charY);
@@ -209,7 +209,7 @@ export default function CodePreloader() {
   return (
     <div
       ref={overlayRef}
-      className="code-preloader fixed inset-0 z-[9999] pointer-events-auto select-none overflow-hidden bg-[#060608]"
+      className="code-preloader fixed inset-0 z-[9999] pointer-events-auto select-none overflow-hidden bg-[#060405]"
       style={{ willChange: "opacity", transition: "opacity 120ms linear" }}
       aria-hidden="true"
     >
@@ -222,8 +222,8 @@ export default function CodePreloader() {
           <div className="relative">
             {/* Subtle ambient glow behind logo */}
             <div
-              className="absolute inset-0 rounded-full blur-2xl opacity-40 pointer-events-none"
-              style={{ background: "radial-gradient(circle, #C8A97E 0%, transparent 70%)" }}
+              className="absolute inset-0 rounded-full blur-2xl opacity-50 pointer-events-none"
+              style={{ background: "radial-gradient(circle, #32000C 0%, transparent 70%)" }}
             />
             <img
               src="/logo-clean.png"

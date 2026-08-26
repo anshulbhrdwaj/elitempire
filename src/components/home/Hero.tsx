@@ -219,11 +219,11 @@ export default function Hero() {
       {/* ── Background grid ── */}
       <div className="absolute inset-0 grid-pattern pointer-events-none opacity-60" />
 
-      {/* ── Ambient gold glow behind center ── */}
+      {/* ── Ambient burgundy glow behind center ── */}
       <div
         className="absolute left-1/2 -translate-x-1/2 top-[8%] w-[90vw] max-w-[800px] h-[400px] pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 50% 30%, rgba(200,169,126,0.09) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse at 50% 30%, rgba(40,0,10,0.75) 0%, rgba(158,27,50,0.1) 45%, transparent 70%)",
           filter: "blur(60px)",
         }}
       />
@@ -307,7 +307,7 @@ export default function Hero() {
           ref={glowRef}
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[480px] md:w-[680px] lg:w-[860px] h-[160px] sm:h-[240px] md:h-[320px] pointer-events-none rounded-t-full"
           style={{
-            background: "radial-gradient(ellipse at 50% 100%, rgba(200,169,126,0.2) 0%, rgba(200,169,126,0.05) 45%, transparent 75%)",
+            background: "radial-gradient(ellipse at 50% 100%, rgba(40,0,10,0.92) 0%, rgba(158,27,50,0.18) 45%, transparent 75%)",
             filter: "blur(36px)",
           }}
         />

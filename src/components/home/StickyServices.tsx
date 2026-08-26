@@ -11,7 +11,8 @@ const SERVICES = [
   {
     number: "01",
     title: "SaaS & Web Applications",
-    description: "Full-stack SaaS platforms with multi-tenant architecture, subscription billing, role-based auth, real-time features, and dashboards that scale from day one to thousands of users.",
+    description:
+      "Full-stack SaaS platforms with multi-tenant architecture, subscription billing, role-based auth, real-time features, and dashboards that scale from day one to thousands of users.",
     tags: ["React", "Next.js", "PostgreSQL", "Stripe", "Vercel"],
     outcome: "Ship in 6–10 weeks",
     bg: "var(--surface)",
@@ -19,7 +20,8 @@ const SERVICES = [
   {
     number: "02",
     title: "MVP Development",
-    description: "Scope, design, and ship production-ready MVPs in 4–8 weeks. You talk directly to the engineers building it — no middlemen, no agency bloat, no wasted sprints.",
+    description:
+      "Scope, design, and ship production-ready MVPs in 4–8 weeks. You talk directly to the engineers building it — no middlemen, no agency bloat, no wasted sprints.",
     tags: ["Rapid Delivery", "TypeScript", "Supabase", "Design"],
     outcome: "Investors impressed",
     bg: "var(--surface-elevated)",
@@ -27,7 +29,8 @@ const SERVICES = [
   {
     number: "03",
     title: "Figma-to-Code Engineering",
-    description: "Send us the file. We turn pixel-perfect Figma designs into pixel-perfect code — responsive, animated, and live — without losing a single design decision.",
+    description:
+      "Send us the file. We turn pixel-perfect Figma designs into pixel-perfect code — responsive, animated, and live — without losing a single design decision.",
     tags: ["React", "GSAP", "Framer Motion", "Tailwind"],
     outcome: "Your design, exactly",
     bg: "var(--surface)",
@@ -35,7 +38,8 @@ const SERVICES = [
   {
     number: "04",
     title: "Internal Tools & Automation",
-    description: "Custom internal portals, workflow automation, and admin dashboards that eliminate repetitive human work. Built for your team, not for demos.",
+    description:
+      "Custom internal portals, workflow automation, and admin dashboards that eliminate repetitive human work. Built for your team, not for demos.",
     tags: ["Admin Portals", "Dashboards", "Automation", "APIs"],
     outcome: "Hours saved daily",
     bg: "var(--surface-elevated)",
@@ -43,7 +47,8 @@ const SERVICES = [
   {
     number: "05",
     title: "Staff Augmentation",
-    description: "We embed as your senior engineering partner. We pick up exactly where your team can't — zero ramp-up drama, clean code, clean handoffs.",
+    description:
+      "We embed as your senior engineering partner. We pick up exactly where your team can't — zero ramp-up drama, clean code, clean handoffs.",
     tags: ["Full-Stack", "TypeScript", "DevOps", "Architecture"],
     outcome: "Backlog cleared",
     bg: "var(--surface)",
@@ -51,14 +56,21 @@ const SERVICES = [
   {
     number: "06",
     title: "E-commerce & Storefronts",
-    description: "High-converting storefronts with headless architecture, custom checkout flows, performance optimization, and integrations that make selling effortless.",
+    description:
+      "High-converting storefronts with headless architecture, custom checkout flows, performance optimization, and integrations that make selling effortless.",
     tags: ["Shopify", "Next.js", "Stripe", "Analytics"],
     outcome: "Revenue up",
     bg: "var(--surface-elevated)",
   },
 ];
 
-function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: number }) {
+function ServiceCard({
+  service,
+  index,
+}: {
+  service: (typeof SERVICES)[0];
+  index: number;
+}) {
   return (
     <div
       className="sticky top-20 sm:top-24 md:top-28 w-full mb-8 sm:mb-12 md:mb-16 last:mb-0"
@@ -72,7 +84,9 @@ function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: n
           {/* Accent line at top */}
           <div
             className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-            style={{ background: `linear-gradient(to right, transparent 5%, var(--accent) 50%, transparent 95%)` }}
+            style={{
+              background: `linear-gradient(to right, transparent 5%, var(--accent) 50%, transparent 95%)`,
+            }}
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-0 items-stretch">
@@ -82,7 +96,7 @@ function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: n
               <div className="flex items-start justify-between gap-4 mb-6 sm:mb-8 md:mb-10">
                 <span
                   className="font-[family-name:var(--font-display)] font-800 leading-none text-[48px] xs:text-[56px] sm:text-[72px] md:text-[88px] lg:text-[104px] tracking-[-0.04em] select-none"
-                  style={{ color: "rgba(200,169,126,0.12)", lineHeight: 1 }}
+                  style={{ color: "rgba(158,27,50,0.14)", lineHeight: 1 }}
                 >
                   {service.number}
                 </span>
@@ -109,7 +123,7 @@ function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: n
 
                 {/* Outcome */}
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_rgba(200,169,126,0.6)]" />
+                  <div className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_rgba(158,27,50,0.7)]" />
                   <span className="text-label text-[var(--accent)] tracking-[0.16em] text-[9px] xs:text-[10px]">
                     {service.outcome}
                   </span>
@@ -118,12 +132,8 @@ function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: n
             </div>
 
             {/* Right: decorative number panel (desktop) */}
-            <div
-              className="hidden lg:flex items-center justify-center w-28 xl:w-32 border-l border-[var(--border)] relative overflow-hidden bg-[var(--bg)]/30"
-            >
-              <span
-                className="text-[var(--text-dim)] text-label tracking-[0.3em] rotate-90 whitespace-nowrap text-[10px]"
-              >
+            <div className="hidden lg:flex items-center justify-center w-28 xl:w-32 border-l border-[var(--border)] relative overflow-hidden bg-[var(--bg)]/30">
+              <span className="text-[var(--text-dim)] text-label tracking-[0.3em] rotate-90 whitespace-nowrap text-[10px]">
                 SERVICE {service.number} / 06
               </span>
             </div>
@@ -136,7 +146,10 @@ function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: n
 
 export default function StickyServices() {
   return (
-    <section className="relative pt-4 sm:pt-8 pb-12 sm:pb-16" aria-label="Services">
+    <section
+      className="relative pt-4 sm:pt-8 pb-12 sm:pb-16"
+      aria-label="Services"
+    >
       {/* Section label */}
       <div className="container py-12 sm:py-16 md:py-20">
         <motion.h2
@@ -146,8 +159,7 @@ export default function StickyServices() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="text-display-lg"
         >
-          What we{" "}
-          <span className="text-accent">build.</span>
+          What we <span className="text-accent">build.</span>
         </motion.h2>
       </div>
 

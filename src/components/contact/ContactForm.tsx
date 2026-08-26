@@ -132,7 +132,7 @@ export default function ContactForm() {
           >
             <motion.path
               d="M5 13L9 17L19 7"
-              stroke="#997950"
+              stroke="var(--accent)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"

@@ -55,7 +55,7 @@ export default function AudioPlayer() {
           aria-label={isPlaying ? "Mute background ambient music (press M)" : "Play background ambient music (press M)"}
           className={`relative flex items-center gap-3 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full border transition-all duration-300 backdrop-blur-xl shadow-2xl cursor-pointer ${
             isPlaying
-              ? "bg-[var(--surface-elevated)]/95 border-[var(--border-accent)] shadow-[0_0_20px_rgba(200,169,126,0.15)]"
+              ? "bg-[var(--surface-elevated)]/95 border-[var(--border-accent)] shadow-[0_0_20px_rgba(158,27,50,0.25)]"
               : "bg-[var(--surface-elevated)]/85 border-[var(--border)] hover:border-[var(--border-accent)]/60 opacity-80 hover:opacity-100"
           }`}
         >

@@ -3,7 +3,7 @@
 // ── Footer — Awwwards-tier architectural studio footer
 // Refined 12-column responsive layout, crisp typographic hierarchy,
 // verified contact routes, subtle ambient glow, and back-to-top interaction.
-// Accent: Warm Gold (#C8A97E) · Dark Theme Locked
+// Accent: Deep Oxblood (#32000C) / Ruby (#E64A6E) · Dark Theme Locked
 
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -38,11 +38,11 @@ export default function Footer() {
       className="relative border-t border-[var(--border)] bg-[var(--bg)] overflow-hidden"
       aria-label="Site footer"
     >
-      {/* ── Ambient background warm glow ── */}
+      {/* ── Ambient background burgundy glow ── */}
       <div
-        className="absolute -bottom-28 left-1/2 -translate-x-1/2 w-[700px] h-[280px] pointer-events-none opacity-25"
+        className="absolute -bottom-28 left-1/2 -translate-x-1/2 w-[700px] h-[280px] pointer-events-none opacity-35"
         style={{
-          background: "radial-gradient(ellipse at center, rgba(200,169,126,0.3) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse at center, rgba(40,0,10,0.92) 0%, rgba(158,27,50,0.18) 40%, transparent 70%)",
           filter: "blur(70px)",
         }}
       />
@@ -222,7 +222,7 @@ export default function Footer() {
         <span
           className="font-[family-name:var(--font-display)] font-extrabold text-[clamp(48px,11vw,150px)] tracking-[-0.04em] uppercase leading-none block text-transparent"
           style={{
-            WebkitTextStroke: "1px rgba(200, 169, 126, 0.12)",
+            WebkitTextStroke: "1px rgba(158, 27, 50, 0.15)",
             letterSpacing: "0.04em",
           }}
         >
