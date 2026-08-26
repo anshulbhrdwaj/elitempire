@@ -92,7 +92,7 @@ export default function Process() {
               </span>
             </div>
             <h2 className="text-display-lg leading-[0.95]">
-              HOW WE <span className="text-accent font-[family-name:var(--font-canterbury)] font-normal italic">WORK.</span>
+              How we <span className="text-accent font-[family-name:var(--font-canterbury)] font-normal italic">Work.</span>
             </h2>
           </div>
 
