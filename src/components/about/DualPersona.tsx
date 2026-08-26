@@ -27,7 +27,7 @@ const team = [
   {
     name: "Ria Sekhri",
     role: "UI/UX & Product Designer",
-    color: "var(--accent-blue)",
+    color: "var(--accent-light)",
     story: [
       "Ria approaches design like engineering — focused on clarity, user flow, and interaction mechanics. Every pixel served has a function, every animation serves feedback.",
       "She has designed intuitive interfaces for complex SaaS platforms, consumer web apps, and enterprise software systems. Her design systems ensure applications scale without visual or architectural bloat.",

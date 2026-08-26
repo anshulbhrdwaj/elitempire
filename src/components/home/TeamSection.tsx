@@ -66,26 +66,27 @@ function FloatingChartCard() {
       whileInView={{ opacity: 1, y: 0, rotate: 1 }}
       transition={{ duration: 0.8, delay: 0.5 }}
       viewport={{ once: true }}
-      className="absolute top-6 left-4 md:top-12 md:left-6 w-[220px] md:w-[280px] glass rounded-2xl p-3 md:p-4 z-20 animate-float hidden sm:block"
+      className="absolute top-6 left-4 md:top-12 md:left-6 w-[220px] md:w-[280px] glass rounded-2xl p-3 md:p-4 z-20 animate-float hidden sm:block border border-[var(--border-accent)]"
       style={{ animationDelay: "1s" }}
     >
       <div className="flex items-center justify-between mb-2">
         <span className="text-[8px] md:text-[9px] font-[family-name:var(--font-mono)] text-[var(--text-dim)] uppercase tracking-wider">
           Growth Metrics
         </span>
-        <span className="text-[9px] font-[family-name:var(--font-mono)] text-[var(--accent-blue)]">
+        <span className="text-[9px] font-[family-name:var(--font-mono)] font-bold text-accent-400 flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent-400 animate-pulse" />
           +127%
         </span>
       </div>
-      <div className="flex items-end gap-[2px] h-[50px]">
+      <div className="flex items-end gap-[3px] h-[50px] pt-1">
         {data.map((val, i) => (
           <motion.div
             key={i}
             initial={{ height: 0 }}
-            whileInView={{ height: `${(val / maxVal) * 100}%` }}
+            whileInView={{ height: `${Math.max(15, (val / maxVal) * 100)}%` }}
             transition={{ duration: 0.8, delay: 0.6 + i * 0.04 }}
             viewport={{ once: true }}
-            className="flex-1 rounded-t-sm bg-gradient-to-t from-[var(--accent-blue)] to-[var(--accent-blue)]/30"
+            className="flex-1 rounded-t-[2px] bg-gradient-to-t from-[var(--accent)] via-[var(--accent)]/70 to-[var(--accent-light)] shadow-[0_0_8px_rgba(200,169,126,0.2)]"
           />
         ))}
       </div>
