@@ -1,15 +1,11 @@
 "use client";
 
-// ── GSAP Sticky-Stack Services (canonical Section 5.A pattern from taste skill)
-// 6 service cards stack as user scrolls. Each card pins at viewport top.
-// start: "top top", pin: true, pinSpacing: false — per canonical skeleton.
+// ── Sticky-Stack Services
+// 6 service cards stack cleanly at the top of the viewport as you scroll.
+// Fixed dimensions and stable spacing — zero scale-shrinking or layout morphing on scroll.
+// 100% full opacity and sharp readability.
 
-import { useRef, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion } from "framer-motion";
 
 const SERVICES = [
   {
@@ -65,36 +61,36 @@ const SERVICES = [
 function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: number }) {
   return (
     <div
-      className="stack-card sticky top-0 min-h-[100dvh] flex items-center justify-center py-6"
+      className="sticky top-20 sm:top-24 md:top-28 w-full mb-8 sm:mb-12 md:mb-16 last:mb-0"
       style={{ zIndex: 10 + index }}
     >
       <div className="container w-full">
         <div
-          className="relative w-full rounded-[var(--radius-xl)] border border-[var(--border)] overflow-hidden"
+          className="relative w-full rounded-[24px] sm:rounded-[28px] border border-[var(--border)] overflow-hidden shadow-2xl"
           style={{ background: service.bg }}
         >
           {/* Accent line at top */}
           <div
-            className="absolute top-0 left-0 right-0 h-px"
-            style={{ background: `linear-gradient(to right, transparent, var(--accent), transparent)` }}
+            className="absolute top-0 left-0 right-0 h-px pointer-events-none"
+            style={{ background: `linear-gradient(to right, transparent 5%, var(--accent) 50%, transparent 95%)` }}
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-0">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-0 items-stretch">
             {/* Left: content */}
-            <div className="p-6 sm:p-10 md:p-14 flex flex-col justify-between min-h-[60vh]">
+            <div className="p-6 sm:p-8 md:p-12 lg:p-14 flex flex-col justify-between min-h-[380px] xs:min-h-[420px] sm:min-h-[460px] md:min-h-[500px] lg:min-h-[520px]">
               {/* Top row */}
-              <div className="flex items-start justify-between mb-10">
+              <div className="flex items-start justify-between gap-4 mb-6 sm:mb-8 md:mb-10">
                 <span
-                  className="font-[family-name:var(--font-display)] font-800 leading-none text-[clamp(56px,8vw,112px)] tracking-[-0.04em]"
-                  style={{ color: "rgba(200,169,126,0.08)", lineHeight: 1 }}
+                  className="font-[family-name:var(--font-display)] font-800 leading-none text-[48px] xs:text-[56px] sm:text-[72px] md:text-[88px] lg:text-[104px] tracking-[-0.04em] select-none"
+                  style={{ color: "rgba(200,169,126,0.12)", lineHeight: 1 }}
                 >
                   {service.number}
                 </span>
-                <div className="flex gap-2 flex-wrap justify-end max-w-[50%]">
+                <div className="flex gap-1.5 sm:gap-2 flex-wrap justify-end max-w-[65%] sm:max-w-[55%]">
                   {service.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-label text-[10px] px-3 py-1.5 rounded-full border border-[var(--border-accent)] text-[var(--text-dim)]"
+                      className="text-label text-[8px] xs:text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[var(--border-accent)] text-[var(--text-dim)] bg-[var(--bg)]/40"
                     >
                       {tag}
                     </span>
@@ -102,24 +98,28 @@ function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: n
                 </div>
               </div>
 
-              {/* Title */}
+              {/* Title & Description */}
               <div className="mt-auto">
-                <h3 className="text-display-md mb-6">{service.title}</h3>
-                <p className="text-body-lg max-w-[52ch] mb-10">{service.description}</p>
+                <h3 className="text-display-md text-[clamp(22px,4vw,42px)] leading-tight mb-3 sm:mb-4 md:mb-5">
+                  {service.title}
+                </h3>
+                <p className="text-body-lg text-[13px] xs:text-[14px] sm:text-[15px] md:text-[16px] leading-relaxed max-w-[54ch] mb-6 sm:mb-8 text-[var(--text-muted)]">
+                  {service.description}
+                </p>
 
                 {/* Outcome */}
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-                  <span className="text-label text-[var(--accent)] tracking-[0.16em] text-[10px]">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_rgba(200,169,126,0.6)]" />
+                  <span className="text-label text-[var(--accent)] tracking-[0.16em] text-[9px] xs:text-[10px]">
                     {service.outcome}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Right: decorative number panel */}
+            {/* Right: decorative number panel (desktop) */}
             <div
-              className="hidden lg:flex items-center justify-center w-32 border-l border-[var(--border)] relative overflow-hidden"
+              className="hidden lg:flex items-center justify-center w-28 xl:w-32 border-l border-[var(--border)] relative overflow-hidden bg-[var(--bg)]/30"
             >
               <span
                 className="text-[var(--text-dim)] text-label tracking-[0.3em] rotate-90 whitespace-nowrap text-[10px]"
@@ -135,51 +135,10 @@ function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: n
 }
 
 export default function StickyServices() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    if (reduce || !ref.current) return;
-
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".stack-card");
-
-      cards.forEach((card, i) => {
-        if (i === cards.length - 1) return; // last card doesn't pin
-
-        // Pin each card at viewport top
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top top",           // canonical: top top
-          endTrigger: cards[cards.length - 1],
-          end: "top top",
-          pin: true,
-          pinSpacing: false,
-          invalidateOnRefresh: true,
-        });
-
-        // Scale + fade previous card as next one arrives
-        gsap.to(card.querySelector(".relative"), {
-          scale: 0.93,
-          opacity: 0.5,
-          ease: "none",
-          scrollTrigger: {
-            trigger: cards[i + 1],
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-          },
-        });
-      });
-    }, ref);
-
-    return () => ctx.revert();
-  }, [reduce]);
-
   return (
-    <section ref={ref} className="relative pt-8" aria-label="Services">
-      {/* Section label — part of eyebrow budget */}
-      <div className="container py-16">
+    <section className="relative pt-4 sm:pt-8 pb-12 sm:pb-16" aria-label="Services">
+      {/* Section label */}
+      <div className="container py-12 sm:py-16 md:py-20">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -193,9 +152,11 @@ export default function StickyServices() {
       </div>
 
       {/* Stacked cards */}
-      {SERVICES.map((service, i) => (
-        <ServiceCard key={service.number} service={service} index={i} />
-      ))}
+      <div className="relative w-full">
+        {SERVICES.map((service, i) => (
+          <ServiceCard key={service.number} service={service} index={i} />
+        ))}
+      </div>
     </section>
   );
 }

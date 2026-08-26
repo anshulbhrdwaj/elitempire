@@ -1,9 +1,9 @@
 "use client";
 
-// ── GSAP Horizontal Pan — Work Gallery (Awwwards-Tier Redesign)
-// Pinned viewport track with floating luxury project monoliths.
-// Desktop only (>= 1024px): GSAP horizontal scroll.
-// Mobile (<1024px) + reduced-motion: clean vertical stacked grid.
+// ── GSAP Horizontal Pan — Work Gallery
+// Pinned viewport track with luxury project cards on desktop (>= 1024px).
+// Fluid, evenly-spaced vertical grid on mobile (<1024px).
+// Opacity is preserved 100% across all viewports and scroll states.
 
 import { useRef, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -13,15 +13,25 @@ import { works, type CaseStudy } from "@/lib/works";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function ProjectCard({ project, index, total }: { project: CaseStudy; index: number; total: number }) {
+interface ProjectCardProps {
+  project: CaseStudy;
+  index: number;
+  total: number;
+  isDesktopScroll?: boolean;
+}
+
+function ProjectCard({ project, index, total, isDesktopScroll = false }: ProjectCardProps) {
   const [imgError, setImgError] = useState(false);
   const primaryResult = project.results?.[0];
 
   return (
     <div
-      className="group relative flex-shrink-0 flex flex-col justify-between h-[72vh] max-h-[640px] min-h-[500px] rounded-[28px] border border-[var(--border)] hover:border-[var(--accent)]/40 transition-all duration-500 p-5 sm:p-7 bg-[var(--surface)]/90 backdrop-blur-md overflow-hidden"
+      className={`group relative flex flex-col justify-between rounded-[24px] sm:rounded-[28px] border border-[var(--border)] hover:border-[var(--accent)]/40 transition-all duration-500 p-5 sm:p-7 bg-[var(--surface)] shadow-2xl overflow-hidden ${
+        isDesktopScroll
+          ? "flex-shrink-0 h-[72vh] max-h-[640px] min-h-[480px] w-[clamp(340px,36vw,520px)]"
+          : "w-full min-h-[460px] sm:min-h-[500px]"
+      }`}
       style={{
-        width: "clamp(340px, 36vw, 540px)",
         boxShadow: "0 20px 50px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04)",
       }}
     >
@@ -34,32 +44,32 @@ function ProjectCard({ project, index, total }: { project: CaseStudy; index: num
       />
 
       {/* Top Meta Bar */}
-      <div className="relative z-10 flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)]/70">
-        <div className="flex items-center gap-2.5">
-          <span className="text-label text-[var(--accent)] text-[10px] font-mono font-bold tracking-wider">
+      <div className="relative z-10 flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-[var(--border)]/70">
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <span className="text-label text-[var(--accent)] text-[9px] sm:text-[10px] font-mono font-bold tracking-wider">
             {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
           <span className="text-[var(--text-dim)]">•</span>
-          <span className="text-label text-[var(--text-muted)] text-[10px]">
+          <span className="text-label text-[var(--text-muted)] text-[9px] sm:text-[10px]">
             {project.client}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
           {project.liveUrl && (
-            <span className="inline-flex items-center gap-1.5 text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] text-emerald-400/90 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+            <span className="inline-flex items-center gap-1.5 text-[8px] sm:text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.1em] text-emerald-400/90 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Live
             </span>
           )}
-          <span className="text-label text-[var(--text-dim)] text-[10px]">
+          <span className="text-label text-[var(--text-dim)] text-[9px] sm:text-[10px]">
             {project.year}
           </span>
         </div>
       </div>
 
       {/* Visual Showcase Window */}
-      <div className="relative z-10 my-4 flex-1 w-full rounded-2xl overflow-hidden border border-[var(--border)]/60 bg-[var(--surface-elevated)] min-h-[220px]">
+      <div className="relative z-10 my-3 sm:my-4 flex-1 w-full rounded-2xl overflow-hidden border border-[var(--border)]/60 bg-[var(--surface-elevated)] min-h-[200px] xs:min-h-[220px] sm:min-h-[240px]">
         <img
           src={!imgError && project.coverImage ? project.coverImage : `https://picsum.photos/seed/elitempire-${project.slug}/800/600`}
           alt={project.title}
@@ -79,10 +89,10 @@ function ProjectCard({ project, index, total }: { project: CaseStudy; index: num
         {/* Highlight Metric Pill on image */}
         {primaryResult && (
           <div className="absolute bottom-3 left-3 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--bg)]/90 backdrop-blur-md border border-[var(--border)]">
-            <span className="font-[family-name:var(--font-display)] font-bold text-[12px] text-[var(--accent)]">
+            <span className="font-[family-name:var(--font-display)] font-bold text-[11px] sm:text-[12px] text-[var(--accent)]">
               {primaryResult.value}
             </span>
-            <span className="text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] uppercase tracking-wider">
+            <span className="text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] uppercase tracking-wider">
               {primaryResult.metric}
             </span>
           </div>
@@ -90,24 +100,24 @@ function ProjectCard({ project, index, total }: { project: CaseStudy; index: num
       </div>
 
       {/* Content & Actions */}
-      <div className="relative z-10 flex flex-col gap-3">
+      <div className="relative z-10 flex flex-col gap-2.5 sm:gap-3">
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <h3 className="font-[family-name:var(--font-display)] font-bold text-[22px] sm:text-[26px] text-[var(--text-primary)] leading-tight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-300">
+            <h3 className="font-[family-name:var(--font-display)] font-bold text-[20px] xs:text-[22px] sm:text-[24px] md:text-[26px] text-[var(--text-primary)] leading-tight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-300">
               {project.title}
             </h3>
           </div>
-          <p className="text-body text-[13px] text-[var(--text-muted)] line-clamp-2 leading-relaxed">
+          <p className="text-body text-[12px] sm:text-[13px] text-[var(--text-muted)] line-clamp-2 leading-relaxed">
             {project.tagline}
           </p>
         </div>
 
         {/* Services / Tags */}
-        <div className="flex flex-wrap gap-1.5 pt-2">
+        <div className="flex flex-wrap gap-1.5 pt-1.5 sm:pt-2">
           {project.services.map((service) => (
             <span
               key={service}
-              className="text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--text-dim)] group-hover:border-[var(--accent)]/30 group-hover:text-[var(--text-muted)] transition-colors"
+              className="text-[8px] xs:text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--text-dim)] group-hover:border-[var(--accent)]/30 group-hover:text-[var(--text-muted)] transition-colors"
             >
               {service}
             </span>
@@ -118,11 +128,11 @@ function ProjectCard({ project, index, total }: { project: CaseStudy; index: num
         <div className="flex items-center justify-between gap-3 pt-3 mt-1 border-t border-[var(--border)]/70">
           <a
             href={`/work/${project.slug}`}
-            className="inline-flex items-center gap-2 text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.14em] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+            className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.14em] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
           >
             Case Study
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="transition-transform duration-300 group-hover:translate-x-1">
-              <path d="M1 6H11M11 6L6 1M11 6L6 11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M1 6H11M11 6L6 1M1 6L6 11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </a>
 
@@ -131,7 +141,7 @@ function ProjectCard({ project, index, total }: { project: CaseStudy; index: num
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-[var(--accent)] hover:text-[var(--accent-light)] hover:underline transition-colors"
+              className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.12em] text-[var(--accent)] hover:text-[var(--accent-light)] hover:underline transition-colors"
             >
               Live Demo
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
@@ -188,25 +198,34 @@ export default function HorizontalWork() {
     return () => ctx.revert();
   }, [reduce, isMobile]);
 
-  // Fallback: reduced-motion OR mobile — clean vertical stacked grid
+  // Fallback: mobile (<1024px) OR reduced-motion — clean, evenly-spaced vertical grid
   if (reduce || isMobile) {
     return (
       <section className="section-pad" aria-label="Selected work">
         <div className="container">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 gap-6">
             <div>
+              <span className="text-label text-[var(--accent)] tracking-[0.22em] text-[9px] mb-2 block">
+                SELECTED CLIENT WORKS
+              </span>
               <h2 className="text-display-lg">
                 The proof is in <span className="text-accent">the pixels.</span>
               </h2>
             </div>
-            <a href="/work" className="btn-outlined self-start sm:self-end shrink-0">
+            <a href="/work" className="btn-outlined self-start sm:self-end shrink-0 py-2.5 px-6 text-[10px]">
               All Case Studies
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
             {works.map((p, i) => (
-              <ProjectCard key={p.slug} project={p} index={i} total={works.length} />
+              <ProjectCard
+                key={p.slug}
+                project={p}
+                index={i}
+                total={works.length}
+                isDesktopScroll={false}
+              />
             ))}
           </div>
         </div>
@@ -214,6 +233,7 @@ export default function HorizontalWork() {
     );
   }
 
+  // Desktop (>=1024px) pinned horizontal gallery
   return (
     <section ref={wrapRef} className="relative overflow-hidden bg-[var(--bg)]" aria-label="Selected work">
       {/* Top Header & Interactive Scrub Progress Bar */}
@@ -258,7 +278,7 @@ export default function HorizontalWork() {
       {/* Horizontal Pinned Track — Cards float centered vertically */}
       <div
         ref={trackRef}
-        className="flex h-[100dvh] items-center gap-6 sm:gap-8 pl-5 sm:pl-8 md:pl-12 lg:pl-16 xl:pl-20 2xl:pl-24 pr-24 pt-20"
+        className="flex h-[100dvh] items-center gap-6 sm:gap-8 pl-5 sm:pl-8 md:pl-12 lg:pl-16 xl:pl-20 2xl:pl-24 pr-24 pt-24"
       >
         {works.map((project, i) => (
           <ProjectCard
@@ -266,6 +286,7 @@ export default function HorizontalWork() {
             project={project}
             index={i}
             total={works.length}
+            isDesktopScroll={true}
           />
         ))}
       </div>
