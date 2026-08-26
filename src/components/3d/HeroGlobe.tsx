@@ -76,6 +76,110 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 // easeInOutQuad — matches the "power2.inOut" feel of the original scroll tween.
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
+// ── Code glyph atlas ────────────────────────────────────────────────────────
+// The landmass is drawn as code characters rather than square points. Every
+// glyph lives in one canvas-generated atlas and each point carries a cell index,
+// so the shader can pick a character per point from gl_PointCoord and the whole
+// dot matrix is still a SINGLE draw call — no per-glyph mesh, no extra fetch.
+const GLYPHS = "01{}<>/\\;=+-*|[]()$#&%!?_~^:.\"'@";
+const ATLAS_COLS = 8;
+const ATLAS_ROWS = 4;
+const LAND_GLYPH_SIZE = 0.042; // world units at rest; scales with the zoom
+
+function makeGlyphAtlas(cell: number): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = ATLAS_COLS * cell;
+  canvas.height = ATLAS_ROWS * cell;
+
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  // 0.62 of the cell leaves a wide transparent gutter, so mip reduction never
+  // bleeds a neighbouring glyph in once the points shrink below one cell.
+  ctx.font = `700 ${Math.round(cell * 0.62)}px "JetBrains Mono", ui-monospace, monospace`;
+
+  for (let i = 0; i < ATLAS_COLS * ATLAS_ROWS; i++) {
+    ctx.fillText(
+      GLYPHS[i % GLYPHS.length],
+      (i % ATLAS_COLS) * cell + cell / 2,
+      Math.floor(i / ATLAS_COLS) * cell + cell / 2
+    );
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = true;
+  return tex;
+}
+
+// Soft radial sprite for the hub beacons, so nothing on the globe reads as a
+// hard square once the land points became glyphs.
+function makeDotTexture(): THREE.CanvasTexture {
+  const S = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = S;
+
+  const ctx = canvas.getContext("2d")!;
+  const grad = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+  grad.addColorStop(0, "rgba(255,255,255,1)");
+  grad.addColorStop(0.45, "rgba(255,255,255,0.6)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, S, S);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  return tex;
+}
+
+// Points shader that maps each vertex's `aGlyph` index to an atlas cell.
+// gl_PointSize replicates THREE.PointsMaterial's sizeAttenuation formula
+// (size * pixelRatio * (cssHeight / 2) / -z); uSize/uScale are refreshed in
+// useFrame so the glyphs grow with the scroll zoom instead of thinning out.
+function makeGlyphMaterial(atlas: THREE.Texture): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uAtlas: { value: atlas },
+      uGrid: { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) },
+      uColor: { value: new THREE.Color(ACCENT) },
+      uOpacity: { value: 1 },
+      uSize: { value: LAND_GLYPH_SIZE },
+      uScale: { value: 300 },
+    },
+    vertexShader: /* glsl */ `
+      attribute float aGlyph;
+      uniform float uSize;
+      uniform float uScale;
+      varying float vGlyph;
+      void main() {
+        vGlyph = aGlyph;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = uSize * (uScale / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uAtlas;
+      uniform vec2 uGrid;
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      varying float vGlyph;
+      void main() {
+        vec2 cell = vec2(mod(vGlyph, uGrid.x), floor(vGlyph / uGrid.x));
+        vec2 uv = (cell + vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y)) / uGrid;
+        float ink = texture2D(uAtlas, uv).a;
+        if (ink < 0.06) discard;
+        gl_FragColor = vec4(uColor, ink * uOpacity);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+  });
+}
+
 // ── Land point cloud ────────────────────────────────────────────────────────
 // Fetched as Int16 [phi, theta] pairs (53 KB) rather than shipped as 213 KB of
 // base64 in the JS bundle. Positions are built on the unit sphere; the group
@@ -95,9 +199,12 @@ function useLandGeometry(stride: number) {
         const total = q.length / 2;
         const kept = Math.ceil(total / stride);
         const pos = new Float32Array(kept * 3);
+        const glyph = new Float32Array(kept);
+        const CELLS = ATLAS_COLS * ATLAS_ROWS;
 
         const K = Math.PI / 32767;
         let w = 0;
+        let g = 0;
         for (let i = 0; i < total; i += stride) {
           const phi = q[i * 2] * K;
           const theta = q[i * 2 + 1] * K;
@@ -106,10 +213,14 @@ function useLandGeometry(stride: number) {
           pos[w + 1] = Math.cos(phi);
           pos[w + 2] = sp * Math.sin(theta);
           w += 3;
+          // Knuth multiplicative hash of the index: a stable, well-mixed glyph
+          // spread that survives reloads (Math.random would reshuffle the map).
+          glyph[g++] = ((i * 2654435761) >>> 0) % CELLS;
         }
 
         built = new THREE.BufferGeometry();
         built.setAttribute("position", new THREE.BufferAttribute(pos.subarray(0, w), 3));
+        built.setAttribute("aGlyph", new THREE.BufferAttribute(glyph.subarray(0, g), 1));
         setGeo(built);
       })
       .catch(() => {
@@ -125,6 +236,134 @@ function useLandGeometry(stride: number) {
   return geo;
 }
 
+// ── Starfield ───────────────────────────────────────────────────────────────
+// Depth-layered stars behind the globe: slow drift plus a parallax offset that
+// follows the pointer (mouse or touch). Rendered inside the globe's existing
+// Canvas as one extra draw call, so it costs no second WebGL context, no second
+// rAF loop, and it parks along with the globe when the hero scrolls away.
+const STAR_DEPTH_NEAR = -3;
+const STAR_DEPTH_FAR = -30;
+
+function makeStarGeometry(count: number): THREE.BufferGeometry {
+  const pos = new Float32Array(count * 3);
+  const seed = new Float32Array(count);
+
+  // Deterministic LCG — a fixed sky, rather than one that reshuffles on every
+  // mount (and therefore on every HMR reload and every route re-entry).
+  let s = 0x2f6e2b1;
+  const rnd = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+
+  for (let i = 0; i < count; i++) {
+    // Spread wider than the frustum so the parallax shift never exposes an edge.
+    const z = STAR_DEPTH_NEAR + rnd() * (STAR_DEPTH_FAR - STAR_DEPTH_NEAR);
+    // Half-extent of the frustum at this depth, plus margin.
+    const halfH = Math.abs(z) * Math.tan((45 * Math.PI) / 360) * 1.6;
+    pos[i * 3] = (rnd() * 2 - 1) * halfH * 2.2;
+    pos[i * 3 + 1] = (rnd() * 2 - 1) * halfH;
+    pos[i * 3 + 2] = z;
+    seed[i] = rnd();
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
+  return geo;
+}
+
+function makeStarMaterial(): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uScale: { value: 300 },
+      uColor: { value: new THREE.Color(ACCENT) },
+      uOpacity: { value: 1 },
+    },
+    vertexShader: /* glsl */ `
+      attribute float aSeed;
+      uniform float uTime;
+      uniform float uScale;
+      varying float vTwinkle;
+      varying float vSeed;
+      void main() {
+        vSeed = aSeed;
+        // Each star breathes on its own period and phase, so the field never
+        // pulses in unison.
+        vTwinkle = 0.45 + 0.55 * sin(uTime * (0.5 + aSeed * 1.9) + aSeed * 62.8);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = (0.05 + aSeed * aSeed * 0.11) * (uScale / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      varying float vTwinkle;
+      varying float vSeed;
+      void main() {
+        float r = length(gl_PointCoord - 0.5);
+        float a = smoothstep(0.5, 0.06, r);
+        if (a <= 0.002) discard;
+        // Warm white core drifting toward the brand gold on the dimmer stars.
+        vec3 tint = mix(vec3(1.0, 0.97, 0.92), uColor, vSeed * 0.85);
+        gl_FragColor = vec4(tint, a * vTwinkle * uOpacity);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+}
+
+function Starfield({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolean }) {
+  const groupRef = useRef<THREE.Group>(null);
+  const { size, gl } = useThree();
+
+  const geo = useMemo(() => makeStarGeometry(lowEnd ? 450 : 1400), [lowEnd]);
+  const mat = useMemo(makeStarMaterial, []);
+
+  useEffect(() => {
+    return () => {
+      geo.dispose();
+      mat.dispose();
+    };
+  }, [geo, mat]);
+
+  // Smoothed pointer offset, so a fast flick eases in rather than snapping.
+  const ox = useRef(0);
+  const oy = useRef(0);
+  const elapsed = useRef(0);
+
+  useFrame((_, delta) => {
+    const group = groupRef.current;
+    if (!group) return;
+
+    mat.uniforms.uScale.value = size.height * 0.5 * gl.getPixelRatio();
+
+    if (reduceMotion) {
+      // Static sky: no drift, no twinkle, no parallax.
+      group.position.set(0, 0, 0);
+      return;
+    }
+
+    // Clamped so a parked frameloop resuming with a huge delta can't jolt the sky.
+    const dt = Math.min(delta, 1 / 20);
+    elapsed.current += dt;
+    mat.uniforms.uTime.value = elapsed.current;
+
+    ox.current += (globeState.ptrX * 1.1 - ox.current) * Math.min(1, dt * 3.2);
+    oy.current += (globeState.ptrY * -0.75 - oy.current) * Math.min(1, dt * 3.2);
+    group.position.x = ox.current;
+    group.position.y = oy.current;
+    group.rotation.z += dt * 0.004;
+  });
+
+  return (
+    <group ref={groupRef}>
+      <points geometry={geo} material={mat} />
+    </group>
+  );
+}
+
 // ── Globe ───────────────────────────────────────────────────────────────────
 function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
@@ -132,6 +371,39 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
   const { size, viewport, gl } = useThree();
 
   const landGeo = useLandGeometry(lowEnd ? 3 : 1);
+
+  // Glyph atlas. Built immediately from the monospace fallback so the globe is
+  // never blank, then rebuilt once JetBrains Mono has actually loaded.
+  const [fontRev, setFontRev] = useState(0);
+  useEffect(() => {
+    const fonts = document.fonts;
+    if (!fonts?.load) return;
+    let cancelled = false;
+    fonts
+      .load('700 32px "JetBrains Mono"')
+      .then(() => {
+        if (!cancelled) setFontRev(1);
+      })
+      .catch(() => {
+        // Fallback atlas is already on screen.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const glyphAtlas = useMemo(() => makeGlyphAtlas(lowEnd ? 32 : 64), [lowEnd, fontRev]);
+  const glyphMat = useMemo(() => makeGlyphMaterial(glyphAtlas), [glyphAtlas]);
+  const dotTex = useMemo(makeDotTexture, []);
+
+  useEffect(() => {
+    return () => {
+      glyphAtlas.dispose();
+      glyphMat.dispose();
+    };
+  }, [glyphAtlas, glyphMat]);
+
+  useEffect(() => () => dotTex.dispose(), [dotTex]);
 
   // Continent texture is a nice-to-have: skipped on low-end (saves a 64 KB fetch
   // and an additively-blended sphere), and dropped at runtime if frames get slow.
@@ -211,6 +483,7 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
   // ── Adaptive guard: if the device can't hold ~45fps, shed the texture and
   // halve the pixel ratio rather than letting the whole page stutter.
   const slowFrames = useRef(0);
+  const warmupFrames = useRef(0);
   useEffect(() => {
     if (!degraded) return;
     gl.setPixelRatio(1);
@@ -223,10 +496,20 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
     const spin = spinRef.current;
     if (!group || !spin) return;
 
-    if (!degraded && delta > 0.022) {
-      if (++slowFrames.current > 60) setDegraded(true);
-    } else if (slowFrames.current > 0) {
-      slowFrames.current--;
+    if (!degraded) {
+      // Ignore startup churn (hydration, first shader compiles, texture upload)
+      // and one-off spikes from a resumed frameloop or a throttled tab — neither
+      // says anything about the device's sustained capability. Without these two
+      // filters the guard trips on almost every cold load and permanently drops
+      // the pixel ratio and the continent texture.
+      warmupFrames.current++;
+      if (warmupFrames.current > 90 && delta < 0.25) {
+        if (delta > 0.022) {
+          if (++slowFrames.current > 90) setDegraded(true);
+        } else if (slowFrames.current > 0) {
+          slowFrames.current--;
+        }
+      }
     }
 
     // px <-> world unit conversion for the current canvas size.
@@ -242,6 +525,12 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
     group.scale.setScalar(radiusPx / pxPerUnit / RADIUS);
     group.position.x = 0; // never anything else — this is the centring guarantee
     group.position.y = -viewport.height / 2 - (centreYPx - vh) / pxPerUnit;
+
+    // Glyphs track the zoom. THREE.PointsMaterial ignores object scale, so
+    // without this the characters would stay ~6px while the globe grew 3.6x —
+    // the map would thin out into specks instead of becoming readable code.
+    glyphMat.uniforms.uSize.value = LAND_GLYPH_SIZE * (radiusPx / r0);
+    glyphMat.uniforms.uScale.value = vh * 0.5 * gl.getPixelRatio();
 
     // Drag + inertia
     if (globeState.dragDX || globeState.dragDY) {
@@ -284,33 +573,25 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
           <meshBasicMaterial color={ACCENT} wireframe transparent opacity={0.045} />
         </mesh>
 
-        {/* Continent texture overlay */}
+        {/* Continent texture overlay — a faint tint that gives the landmass a
+            silhouette at rest. Kept low: at 0.7 it filled the continents with a
+            solid additive slab and buried the code glyphs once zoomed in. */}
         {showTexture && (
           <mesh>
             <sphereGeometry args={[RADIUS * 0.999, 32, 32]} />
             <meshBasicMaterial
               map={mapTexture}
               transparent
-              opacity={0.7}
+              opacity={0.18}
               color={ACCENT}
               blending={THREE.AdditiveBlending}
             />
           </mesh>
         )}
 
-        {/* Natural Earth landmass dot matrix */}
-        {landGeo && (
-          <points geometry={landGeo} scale={RADIUS}>
-            <pointsMaterial
-              color={ACCENT}
-              size={0.024}
-              transparent
-              opacity={0.92}
-              sizeAttenuation
-              depthWrite={false}
-            />
-          </points>
-        )}
+        {/* Natural Earth landmass, drawn as code glyphs — one draw call */}
+        {landGeo && <points geometry={landGeo} material={glyphMat} scale={RADIUS} />}
+
 
         {/* Great-circle hub connections — one draw call for all 15 routes */}
         <lineSegments geometry={arcGeo}>
@@ -326,10 +607,11 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
         {/* Hub beacons — gold halo behind, warm core in front */}
         <points geometry={hubGeo}>
           <pointsMaterial
+            map={dotTex}
             color={ACCENT}
-            size={0.13}
+            size={0.16}
             transparent
-            opacity={0.4}
+            opacity={0.45}
             sizeAttenuation
             blending={THREE.AdditiveBlending}
             depthWrite={false}
@@ -337,8 +619,9 @@ function Globe({ lowEnd, reduceMotion }: { lowEnd: boolean; reduceMotion: boolea
         </points>
         <points geometry={hubGeo}>
           <pointsMaterial
+            map={dotTex}
             color="#FFE8C5"
-            size={0.064}
+            size={0.08}
             transparent
             sizeAttenuation
             depthWrite={false}
@@ -394,6 +677,39 @@ export default function HeroGlobe() {
     };
   }, []);
 
+  // Pointer tracking for the starfield parallax. Bound only while the hero is
+  // on screen, and passive + write-only (two number assignments, no layout
+  // reads), so it never contends with scrolling.
+  useEffect(() => {
+    if (!active || reduceMotion) return;
+
+    const write = (clientX: number, clientY: number) => {
+      globeState.ptrX = (clientX / window.innerWidth) * 2 - 1;
+      globeState.ptrY = (clientY / window.innerHeight) * 2 - 1;
+    };
+    const onPointer = (e: PointerEvent) => write(e.clientX, e.clientY);
+    const onTouch = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) write(t.clientX, t.clientY);
+    };
+    const onLeave = () => {
+      globeState.ptrX = 0;
+      globeState.ptrY = 0;
+    };
+
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("touchend", onLeave, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+
+    return () => {
+      window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("touchend", onLeave);
+      document.removeEventListener("pointerleave", onLeave);
+    };
+  }, [active, reduceMotion]);
+
   return (
     <div ref={hostRef} className="absolute inset-0 select-none" aria-hidden="true">
       <Canvas
@@ -411,6 +727,7 @@ export default function HeroGlobe() {
         style={{ background: "transparent", width: "100%", height: "100%" }}
       >
         <ambientLight intensity={0.5} />
+        <Starfield lowEnd={lowEnd} reduceMotion={reduceMotion} />
         <Globe lowEnd={lowEnd} reduceMotion={reduceMotion} />
       </Canvas>
     </div>

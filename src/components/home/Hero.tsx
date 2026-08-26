@@ -336,7 +336,7 @@ export default function Hero() {
         className="absolute inset-0 z-40 pointer-events-none flex items-center justify-center opacity-0"
       >
         <h2 className="font-[family-name:var(--font-display)] font-bold text-[clamp(40px,8vw,120px)] leading-[1] tracking-[-0.035em] text-[var(--text-primary)] text-center drop-shadow-2xl">
-          Entering<br className="sm:hidden" /> Elite <span className="text-accent">World</span>
+          Entering<br /><span className="text-accent">The Elite World </span>
         </h2>
       </div>
 

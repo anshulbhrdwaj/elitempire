@@ -3,10 +3,11 @@ import '../styles/globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Cursor from '@/components/layout/Cursor';
-import NoiseOverlay from '@/components/ui/NoiseOverlay';
 import CodePreloader from '@/components/ui/CodePreloader';
 import SmoothScroll from '@/components/layout/SmoothScroll';
-import { LanguageProvider } from '@/context/LanguageContext';
+// NOTE: LanguageProvider is intentionally not mounted. Astro islands hydrate
+// independently, so a React context provider here could not reach them; every
+// consumer uses the localStorage-backed fallback in useLanguage() instead.
 
 interface BreadcrumbItem {
   name: string;
@@ -247,6 +248,31 @@ const breadcrumbSchema = breadcrumbItems.length > 0 ? {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
+    <!--
+      Device capability tier, decided once before first paint and published as
+      <html data-perf="low|high"> so CSS and JS branch off the same signal
+      (see src/lib/perf.ts). Kept inline and dependency-free because anything
+      async would land after the first frame.
+
+      Deliberately not keyed on hardwareConcurrency: iPhones report 4-6 cores and
+      would be misclassified. deviceMemory is Chromium-only, which is exactly
+      where cheap Android lives; Safari falls through to the high tier.
+    -->
+    <script is:inline>
+      (function () {
+        try {
+          var n = navigator, c = n.connection || n.mozConnection || n.webkitConnection;
+          var low =
+            (c && c.saveData === true) ||
+            (n.deviceMemory !== undefined && n.deviceMemory <= 4) ||
+            (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+          document.documentElement.dataset.perf = low ? 'low' : 'high';
+        } catch (e) {
+          document.documentElement.dataset.perf = 'high';
+        }
+      })();
+    </script>
+
     <!-- Primary Meta Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
@@ -284,8 +310,10 @@ const breadcrumbSchema = breadcrumbItems.length > 0 ? {
     <meta property="og:description" content={finalOgDescription} />
     <meta property="og:site_name" content="Elitempire" />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <!-- Matches the actual file (logo-transparent.png is square). A purpose-built
+         1200x630 card would fill the slot better than a letterboxed logo. -->
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
     <meta property="og:image:alt" content="Elitempire — Web Development & Software Studio" />
 
     <!-- Twitter Cards -->
@@ -305,8 +333,14 @@ const breadcrumbSchema = breadcrumbItems.length > 0 ? {
     <!-- Preconnect & Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Roman axes only, trimmed to the weights the design system actually uses
+      (400-800). This request is render-blocking, so the italic axes — which
+      nothing referenced — were costing a second font file per family for nothing.
+      Italic accent text uses the local Canterbury face below.
+    -->
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=JetBrains+Mono:wght@400..700&family=Outfit:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -337,7 +371,10 @@ const breadcrumbSchema = breadcrumbItems.length > 0 ? {
     <Navbar client:load />
     <SmoothScroll client:idle />
     <Cursor client:idle />
-    <NoiseOverlay client:idle />
+    <!-- Film grain. Static tiled texture + GPU-composited drift; see .noise-overlay
+         in globals.css. This replaced a React island that regenerated a
+         full-viewport ImageData 15x/s on every page. -->
+    <div class="noise-overlay animate-grain mix-blend-overlay" aria-hidden="true"></div>
     <main class="min-h-screen">
       <slot />
     </main>

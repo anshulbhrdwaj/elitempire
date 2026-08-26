@@ -531,3 +531,59 @@ body { top: 0px !important; position: static !important; }
 body > .skiptranslate, .skiptranslate iframe { display: none !important; }
 #google_translate_element { display: none !important; }
 font { background-color: transparent !important; box-shadow: none !important; }
+
+/* --------------------------------------------------------------------------
+   FILM GRAIN
+   Replaces the old NoiseOverlay canvas island, which built a full-viewport
+   ImageData with one Math.random() per pixel and putImageData'd it 15x/s,
+   forever, on every page (~3.3M array writes per generation at 1080p).
+   A tiled 128px noise PNG drifted by the existing `grain` keyframes gives the
+   same read for one small decode and zero per-frame main-thread work — the
+   animation is transform-only, so it composites on the GPU.
+   -------------------------------------------------------------------------- */
+.noise-overlay {
+  position: fixed;
+  /* Oversized and offset so the ±15% drift never exposes an edge. */
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url('/textures/noise.png');
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   LOW-END TIER
+   <html data-perf="low"> is set before first paint by the inline script in
+   BaseLayout.astro (saveData, prefers-reduced-motion, or deviceMemory <= 4).
+   -------------------------------------------------------------------------- */
+
+/* backdrop-filter is a full-viewport GPU readback + blur per painted frame, and
+   these two classes are used on sticky/scrolling chrome. Swap in the equivalent
+   flat colour — visually near-identical over this dark background. */
+[data-perf="low"] .glass {
+  background: rgba(14, 12, 11, 0.95);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-perf="low"] .glass-card {
+  background: rgba(18, 15, 13, 0.95);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(200, 169, 126, 0.08);
+}
+
+/* Grain drift and the decorative ambient loops are pure decoration; on a cheap
+   device they are a permanent compositor cost on every page. */
+[data-perf="low"] .noise-overlay { animation: none; opacity: 0.03; }
+[data-perf="low"] .animate-float,
+[data-perf="low"] .animate-orb-pulse { animation: none; }
+
+/* Hidden before paint so the preloader never flashes on devices that skip it.
+   CodePreloader then unmounts itself on mount. */
+[data-perf="low"] .code-preloader { display: none !important; }
