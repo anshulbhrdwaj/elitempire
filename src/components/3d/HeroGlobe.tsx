@@ -752,7 +752,7 @@ export default function HeroGlobe() {
 
   // Pointer tracking for the starfield parallax. Bound only while the hero is
   // on screen, and passive + write-only (two number assignments, no layout
-  // reads), so it never contends with scrolling.
+  // reads). Only reacts to mouse pointers; ignores touch gestures on mobile.
   useEffect(() => {
     if (!active || reduceMotion) return;
 
@@ -760,10 +760,10 @@ export default function HeroGlobe() {
       globeState.ptrX = (clientX / window.innerWidth) * 2 - 1;
       globeState.ptrY = (clientY / window.innerHeight) * 2 - 1;
     };
-    const onPointer = (e: PointerEvent) => write(e.clientX, e.clientY);
-    const onTouch = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (t) write(t.clientX, t.clientY);
+    const onPointer = (e: PointerEvent) => {
+      // Disable parallax tracking for touch & stylus events on mobile
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      write(e.clientX, e.clientY);
     };
     const onLeave = () => {
       globeState.ptrX = 0;
@@ -771,15 +771,13 @@ export default function HeroGlobe() {
     };
 
     window.addEventListener("pointermove", onPointer, { passive: true });
-    window.addEventListener("touchmove", onTouch, { passive: true });
-    window.addEventListener("touchend", onLeave, { passive: true });
     document.addEventListener("pointerleave", onLeave);
 
     return () => {
       window.removeEventListener("pointermove", onPointer);
-      window.removeEventListener("touchmove", onTouch);
-      window.removeEventListener("touchend", onLeave);
       document.removeEventListener("pointerleave", onLeave);
+      globeState.ptrX = 0;
+      globeState.ptrY = 0;
     };
   }, [active, reduceMotion]);
 
