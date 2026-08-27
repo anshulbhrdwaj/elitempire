@@ -398,6 +398,19 @@ export default function HorizontalWork() {
           </div>
 
         </div>
+
+        {/* Semantic SSR Index for Search Crawlers & Screen Readers */}
+        <ol className="sr-only">
+          {works.map((p) => (
+            <li key={p.slug}>
+              <h3>
+                <a href={`/work/${p.slug}`}>{p.title}</a>
+              </h3>
+              <p>{p.tagline}</p>
+              <span>{p.services.join(", ")}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

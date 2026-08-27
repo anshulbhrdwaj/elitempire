@@ -319,6 +319,23 @@ export default function Process() {
           </div>
 
         </div>
+
+        {/* Semantic SSR Index for Search Crawlers & Screen Readers */}
+        <ol className="sr-only">
+          {PHASES.map((p) => (
+            <li key={p.number}>
+              <h3>
+                Phase {p.number}: {p.phase} — {p.title}
+              </h3>
+              <p>{p.body}</p>
+              <ul>
+                {p.deliverables.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

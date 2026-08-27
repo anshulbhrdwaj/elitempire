@@ -6,7 +6,7 @@ import { motion, useInView } from "framer-motion";
 interface TextRevealProps {
   children: string;
   delay?: number;
-  as?: React.ElementType;
+  as?: React.ElementType<{ className?: string; children?: React.ReactNode }>;
   className?: string;
   stagger?: boolean;
   staggerDelay?: number;

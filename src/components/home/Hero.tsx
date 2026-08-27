@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/LanguageContext";
@@ -8,15 +9,10 @@ import { globeState, resetGlobeState } from "@/components/3d/globeState";
 import { prefersReducedMotion } from "@/lib/perf";
 import { THEME_GRADIENTS } from "@/lib/theme";
 
-// Lazy-load HeroGlobe (Three.js — heavy, SSR-incompatible)
-function LazyHeroGlobe() {
-  const [Comp, setComp] = useState<React.ComponentType | null>(null);
-  useEffect(() => {
-    import("@/components/3d/HeroGlobe").then((m) => setComp(() => m.default));
-  }, []);
-  if (!Comp) return null;
-  return <Comp />;
-}
+// Lazy-load HeroGlobe (Three.js WebGL canvas — client-only)
+const LazyHeroGlobe = dynamic(() => import("@/components/3d/HeroGlobe"), {
+  ssr: false,
+});
 
 // Counter that renders target value on SSR for search crawlers, then animates on client
 function StatCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
@@ -242,7 +238,7 @@ export default function Hero() {
         className="container relative z-30 w-full flex flex-col items-center text-center max-w-[980px] mx-auto px-4 sm:px-6"
       >
         {/* Studio eyebrow */}
-        <div className="hero-eyebrow flex items-center gap-2.5 sm:gap-3 mb-2.5 sm:mb-4 opacity-0">
+        <div className="hero-eyebrow flex items-center gap-2.5 sm:gap-3 mb-2.5 sm:mb-4">
           <span className="text-label text-[var(--accent)] tracking-[0.22em] text-[9px] sm:text-[10px]">
             ELITEMPIRE STUDIO
           </span>
@@ -273,12 +269,12 @@ export default function Hero() {
         </h1>
 
         {/* Subtext — centered */}
-        <p className="hero-subtext text-[14px] sm:text-[16px] md:text-body text-[var(--text-secondary)] leading-relaxed max-w-[44ch] mb-5 sm:mb-6 mx-auto opacity-0">
+        <p className="hero-subtext text-[14px] sm:text-[16px] md:text-body text-[var(--text-secondary)] leading-relaxed max-w-[44ch] mb-5 sm:mb-6 mx-auto">
           {t("hero.subtitle", "You have a vision. We engineer it into a product your users can't put down.")}
         </p>
 
         {/* CTAs — centered */}
-        <div className="hero-ctas flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 w-full sm:w-auto mb-5 sm:mb-6 opacity-0">
+        <div className="hero-ctas flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 w-full sm:w-auto mb-5 sm:mb-6">
           <a href="/contact" className="btn-filled justify-center text-center group py-3 px-7 text-[11px] sm:text-[12px] w-full sm:w-auto">
             <span>Start a Project</span>
             <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="transition-transform duration-300 group-hover:translate-x-0.5">
@@ -291,7 +287,7 @@ export default function Hero() {
         </div>
 
         {/* Stat strip — centered */}
-        <div className="hero-stats flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-10 gap-y-2 pt-3 border-t border-[var(--border)] max-w-[500px] mx-auto w-full opacity-0">
+        <div className="hero-stats flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-10 gap-y-2 pt-3 border-t border-[var(--border)] max-w-[500px] mx-auto w-full">
           {[
             { value: 40, suffix: "+", label: "Projects shipped" },
             { value: 3, suffix: " yrs", label: "In business" },
@@ -321,7 +317,7 @@ export default function Hero() {
 
         {/* Full-viewport, never-transformed WebGL layer. The globe is positioned and
             zoomed in world space, so it stays centred at every scroll position. */}
-        <div ref={globeLayerRef} className="absolute inset-0 opacity-0">
+        <div ref={globeLayerRef} className="absolute inset-0">
           <div ref={globeFadeRef} className="absolute inset-0">
             {mounted && <LazyHeroGlobe />}
           </div>
@@ -350,7 +346,7 @@ export default function Hero() {
       {/* ── Founders credit — top right watermark ── */}
       <div
         ref={foundersRef}
-        className="absolute top-20 sm:top-22 right-6 sm:right-10 hidden md:flex items-center gap-2 pointer-events-none z-20 opacity-0"
+        className="absolute top-20 sm:top-22 right-6 sm:right-10 hidden md:flex items-center gap-2 pointer-events-none z-20"
       >
         <span className="text-label text-[var(--text-muted)] text-[9px]">FOUNDED BY</span>
         <span className="text-label text-[var(--text-primary)] text-[9px] font-medium">ANSHUL BHARDWAJ</span>

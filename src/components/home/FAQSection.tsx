@@ -132,6 +132,16 @@ export default function FAQSection() {
             })}
           </div>
         </div>
+
+        {/* Semantic SSR Content for Search Engines & AI Crawlers */}
+        <dl className="sr-only">
+          {FAQS.map((faq) => (
+            <div key={faq.q}>
+              <dt>{faq.q}</dt>
+              <dd>{faq.a}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

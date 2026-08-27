@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
@@ -10,7 +11,7 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [pathname, setPathname] = useState("/");
+  const pathname = usePathname() || "/";
   const { t } = useLanguage();
 
   const navLinks = [
@@ -20,10 +21,6 @@ export default function Navbar() {
     { label: t("nav.about", "About"), href: "/about" },
     { label: t("nav.blog", "Blog"), href: "/blog" },
   ];
-
-  useEffect(() => {
-    setPathname(window.location.pathname);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {

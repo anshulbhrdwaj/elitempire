@@ -1,5 +1,3 @@
-"use client";
-
 // Single marquee — ONE per page rule (skill §5, MARQUEE MAX-ONE-PER-PAGE)
 // Shows tech stack and partner logos via Simple Icons CDN
 // NO category labels under logos (logo-only rule)
