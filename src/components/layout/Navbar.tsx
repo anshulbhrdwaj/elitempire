@@ -77,7 +77,7 @@ export default function Navbar() {
             className="flex items-center group py-1 shrink-0"
           >
             <img
-              src="/logo-clean.png"
+              src="/logo-red-transparent.png"
               alt="Elitempire"
               width={800}
               height={195}

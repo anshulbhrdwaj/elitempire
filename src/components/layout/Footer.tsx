@@ -55,7 +55,7 @@ export default function Footer() {
           <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-col gap-6">
             <a href="/" className="inline-block group w-fit" aria-label="Elitempire Home">
               <img
-                src="/logo-clean.png"
+                src="/logo-red-transparent.png"
                 alt="Elitempire"
                 width={800}
                 height={195}

@@ -32,6 +32,11 @@ export const THEME_COLORS = {
   textDim: "#3A1E26",       // Inactive numbers / decorative counters
 } as const;
 
+export const THEME_ASSETS = {
+  logo: "/logo-red-transparent.png",
+  favicon: "/favicon-red-transparent.png",
+} as const;
+
 export type ThemeColors = typeof THEME_COLORS;
 
 /**

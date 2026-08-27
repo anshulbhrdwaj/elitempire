@@ -6,8 +6,8 @@ export default function JsonLd() {
     "name": "Elitempire",
     "alternateName": ["Elitempire Studio", "Elitempire Software Studio"],
     "url": "https://elitempire.in",
-    "logo": "https://elitempire.in/logo-transparent.png",
-    "image": "https://elitempire.in/logo-transparent.png",
+    "logo": "https://elitempire.in/logo-red-transparent.png",
+    "image": "https://elitempire.in/logo-red-transparent.png",
     "description": "Elitempire is a high-performance software engineering studio by Anshul Bhardwaj & Ria Sekhri. We build apps, web applications, custom software, and SaaS platforms.",
     "founder": [
       {

@@ -227,10 +227,10 @@ export default function CodePreloader() {
               style={{ background: `radial-gradient(circle, ${THEME_COLORS.accentBase} 0%, transparent 70%)` }}
             />
             <img
-              src="/logo-clean.png"
+              src="/logo-red-transparent.png"
               alt="Elitempire"
-              width="800"
-              height="195"
+              width={800}
+              height={195}
               decoding="async"
               className="h-8 sm:h-10 md:h-12 w-auto object-contain relative z-10"
             />
