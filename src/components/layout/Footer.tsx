@@ -7,25 +7,22 @@
 
 import { useLanguage } from "@/context/LanguageContext";
 import { THEME_GRADIENTS } from "@/lib/theme";
+import { SERVICES_DATA } from "@/lib/services";
+import { LOCATIONS_DATA } from "@/lib/locations";
 
 export default function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   const studioLinks = [
-    { label: "Services", href: "/services" },
     { label: "Selected Work", href: "/work" },
-    { label: "About Studio", href: "/about" },
-    { label: "Pricing", href: "/pricing" },
+    { label: "Pricing & Retainers", href: "/pricing" },
     { label: "Our Process", href: "/process" },
-  ];
-
-  const resourceLinks = [
-    { label: "Tech Stack", href: "/stack" },
+    { label: "Technology Stack", href: "/stack" },
     { label: "Engineering Blog", href: "/blog" },
+    { label: "About Studio", href: "/about" },
     { label: "Careers", href: "/careers" },
-    { label: "Case Studies", href: "/work" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const scrollToTop = () => {
@@ -50,7 +47,7 @@ export default function Footer() {
 
       {/* ── Main Footer Content ── */}
       <div className="container pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-8 lg:gap-10 items-start">
           {/* ── Column 1: Brand & Studio Mission (4 cols on desktop) ── */}
           <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-col gap-6">
             <a href="/" className="inline-block group w-fit" aria-label="Elitempire Home">
@@ -81,44 +78,63 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* ── Column 2: Studio Links (2 cols on desktop) ── */}
-          <div className="col-span-1 lg:col-span-2 flex flex-col gap-4">
+          {/* ── Column 2: Commercial Services (3 cols on desktop) ── */}
+          <div className="col-span-1 lg:col-span-3 flex flex-col gap-4">
             <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
-              Studio
+              Services
             </span>
-            <div className="flex flex-col gap-2.5">
-              {studioLinks.map((link) => (
+            <div className="flex flex-col gap-2">
+              {SERVICES_DATA.map((service) => (
                 <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-[13px] sm:text-[14px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="text-[13px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
                 >
-                  {link.label}
+                  {service.title}
                 </a>
               ))}
             </div>
           </div>
 
-          {/* ── Column 3: Resources Links (2 cols on desktop) ── */}
-          <div className="col-span-1 lg:col-span-2 flex flex-col gap-4">
-            <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
-              Resources
-            </span>
-            <div className="flex flex-col gap-2.5">
-              {resourceLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-[13px] sm:text-[14px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
-                >
-                  {link.label}
-                </a>
-              ))}
+          {/* ── Column 3: Global Regions & Studio (2 cols on desktop) ── */}
+          <div className="col-span-1 lg:col-span-2 flex flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
+                Locations
+              </span>
+              <div className="flex flex-col gap-2">
+                {LOCATIONS_DATA.map((loc) => (
+                  <a
+                    key={loc.slug}
+                    href={`/locations/${loc.slug}`}
+                    className="text-[13px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
+                  >
+                    {loc.country} ({loc.countryCode})
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 pt-2">
+              <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
+                Studio
+              </span>
+              <div className="flex flex-col gap-2">
+                {studioLinks.slice(0, 4).map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="text-[13px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* ── Column 4: Direct Inquiries & Connect (4 cols on desktop) ── */}
-          <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-col gap-5 sm:pl-0 lg:pl-4">
+          {/* ── Column 4: Direct Inquiries & Connect (3 cols on desktop) ── */}
+          <div className="col-span-1 sm:col-span-2 lg:col-span-3 flex flex-col gap-5">
             <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
               Start a Conversation
             </span>
@@ -126,7 +142,7 @@ export default function Footer() {
             <div className="flex flex-col gap-2">
               <a
                 href="mailto:elitempire.in@gmail.com"
-                className="text-[15px] font-[family-name:var(--font-mono)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2 group w-fit"
+                className="text-[14px] font-[family-name:var(--font-mono)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2 group w-fit"
               >
                 <span>elitempire.in@gmail.com</span>
                 <svg
@@ -147,12 +163,12 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
+                href="https://wa.me/919910408544?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[13px] font-[family-name:var(--font-mono)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors w-fit"
               >
-                +91 9257507337 (WhatsApp)
+                +91 9910408544 (WhatsApp)
               </a>
             </div>
 

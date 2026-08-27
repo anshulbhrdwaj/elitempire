@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { works } from '@/lib/works';
 import { BLOG_POSTS } from '@/lib/blog';
+import { SERVICES_DATA } from '@/lib/services';
+import { LOCATIONS_DATA } from '@/lib/locations';
 
 export const GET: APIRoute = async () => {
   const baseUrl = 'https://elitempire.in';
@@ -27,12 +29,28 @@ export const GET: APIRoute = async () => {
       <priority>${route.priority}</priority>
     </url>`).join('');
 
+  const serviceUrls = SERVICES_DATA.map((service) => `
+    <url>
+      <loc>${baseUrl}/services/${service.slug}</loc>
+      <lastmod>${now}</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.9</priority>
+    </url>`).join('');
+
+  const locationUrls = LOCATIONS_DATA.map((location) => `
+    <url>
+      <loc>${baseUrl}/locations/${location.slug}</loc>
+      <lastmod>${now}</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.85</priority>
+    </url>`).join('');
+
   const workUrls = works.map((project) => `
     <url>
       <loc>${baseUrl}/work/${project.slug}</loc>
       <lastmod>${now}</lastmod>
       <changefreq>monthly</changefreq>
-      <priority>0.8</priority>
+      <priority>0.85</priority>
     </url>`).join('');
 
   const blogUrls = BLOG_POSTS.map((post) => `
@@ -47,7 +65,7 @@ export const GET: APIRoute = async () => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-${coreUrls}${workUrls}${blogUrls}
+${coreUrls}${serviceUrls}${locationUrls}${workUrls}${blogUrls}
 </urlset>`.trim();
 
   return new Response(xml, {

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getLocationBySlug, getAllLocationSlugs } from '@/lib/locations';
+import LocationDetailPage from '@/components/locations/LocationDetailPage';
+
+const { slug } = Astro.params;
+const location = getLocationBySlug(slug as string);
+
+if (!location) {
+  return Astro.redirect('/404');
+}
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://elitempire.in/' },
+  { name: 'Locations', url: 'https://elitempire.in/#locations' },
+  { name: `${location.country} (${location.countryCode})`, url: `https://elitempire.in/locations/${location.slug}` },
+];
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": `Elitempire — Software & Web Development for ${location.country}`,
+      "description": location.heroSubhead,
+      "url": `https://elitempire.in/locations/${location.slug}`,
+      "logo": "https://elitempire.in/logo-red-transparent.png",
+      "priceRange": "$$$$",
+      "currenciesAccepted": location.currency.code,
+      "paymentAccepted": location.billingMethods.join(", "),
+      "areaServed": {
+        "@type": "Country",
+        "name": location.country
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Elitempire",
+        "url": "https://elitempire.in"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": location.faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title={location.metaTitle}
+  description={location.metaDescription}
+  ogTitle={location.metaTitle}
+  ogDescription={location.metaDescription}
+  ogUrl={`https://elitempire.in/locations/${location.slug}`}
+  twitterTitle={location.metaTitle}
+  twitterDescription={location.metaDescription}
+  canonicalUrl={`https://elitempire.in/locations/${location.slug}`}
+  keywords={[
+    `Web development in ${location.country}`,
+    `SaaS development ${location.country}`,
+    `Software engineers for ${location.country}`,
+    `Custom web applications ${location.country}`,
+    'Elitempire Global Development'
+  ]}
+  breadcrumbs={breadcrumbs}
+  additionalSchema={locationSchema}
+>
+  <LocationDetailPage client:load location={location} />
+</BaseLayout>

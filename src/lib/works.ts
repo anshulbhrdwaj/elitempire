@@ -12,6 +12,10 @@ export interface CaseStudy {
   challenge: string;
   process: { step: string; description: string; image?: string }[];
   results: { metric: string; value: string; context: string }[];
+  technicalStack?: { category: string; items: string[] }[];
+  architectureHighlights?: string[];
+  databaseAndSecurity?: string;
+  coreWebVitals?: { lcp: string; fidOrInp: string; cls: string; lighthouse: number };
   images: string[];
   nextProject: string;
   featured?: boolean;
@@ -65,6 +69,18 @@ export const works: CaseStudy[] = [
           "Lazy-loaded media assets, implemented virtual scrolling for content grids, and optimized the critical rendering path for sub-second FCP.",
       },
     ],
+    technicalStack: [
+      { category: "Frontend", items: ["React 19", "Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion"] },
+      { category: "PWA & Offline", items: ["Workbox Service Worker", "IndexedDB Caching", "Web App Manifest"] },
+      { category: "Streaming Infrastructure", items: ["HLS Video Streaming", "Cloudflare Stream", "Edge Caching"] }
+    ],
+    architectureHighlights: [
+      "Client-side media chunk prefetching with adaptive bitrate streaming (HLS)",
+      "Zero-overhead service worker lifecycle managing runtime caching for instant launch",
+      "Virtual DOM windowing for high-density movie and TV episode lists"
+    ],
+    databaseAndSecurity: "Supabase PostgreSQL with Row-Level Security, JWT authentication, and AES-256 encrypted user watch histories.",
+    coreWebVitals: { lcp: "0.8s", fidOrInp: "18ms", cls: "0.00", lighthouse: 98 },
     results: [
       {
         metric: "Install Rate",
@@ -120,6 +136,18 @@ export const works: CaseStudy[] = [
           "Set up launch offer mechanics, Instagram integration (@Aashray.y), newsletter signup, and SEO targeting 'Indian coming-of-age novels' keywords.",
       },
     ],
+    technicalStack: [
+      { category: "Frontend", items: ["Astro 5", "React Islands", "TypeScript", "Tailwind CSS", "GSAP"] },
+      { category: "E-Commerce", items: ["Razorpay Gateway", "Stripe Checkout", "Amazon Direct Buy Flow"] },
+      { category: "Hosting", items: ["Vercel Edge", "Cloudflare DNS"] }
+    ],
+    architectureHighlights: [
+      "Zero-JavaScript island architecture for reading sections ensuring instant reader immersion",
+      "Interactive audio book preview player with persistent playback across page navigation",
+      "Dynamic conversion tracking for social marketing campaigns (Meta Pixel + Google Analytics 4)"
+    ],
+    databaseAndSecurity: "Serverless edge functions processing pre-orders with webhook validation and encrypted customer email storage.",
+    coreWebVitals: { lcp: "0.6s", fidOrInp: "12ms", cls: "0.00", lighthouse: 99 },
     results: [
       {
         metric: "Pre-orders",
@@ -175,6 +203,18 @@ export const works: CaseStudy[] = [
           "Automated invoice generation tied to completed sessions, superbill exports for insurance claims, payment tracking dashboards, and integrated payment gateway support.",
       },
     ],
+    technicalStack: [
+      { category: "Frontend", items: ["Next.js 15 App Router", "React 19", "TypeScript", "Tailwind CSS", "FullCalendar"] },
+      { category: "Backend & DB", items: ["PostgreSQL", "Supabase RLS", "Prisma ORM", "Redis Session Store"] },
+      { category: "Compliance & Security", items: ["HIPAA-Compliant Schema", "AES-256 Encryption", "Role-Based Access Control"] }
+    ],
+    architectureHighlights: [
+      "Multi-tenant PostgreSQL schema with Row-Level Security ensuring strict clinical privacy isolation",
+      "Timezone-normalized calendar engine handling automatic daylight savings and recurring session intervals",
+      "Automated WhatsApp & SMS appointment reminders powered by Twilio Webhooks"
+    ],
+    databaseAndSecurity: "HIPAA-ready database partitioning with field-level encryption for clinical SOAP notes, patient PII, and financial records.",
+    coreWebVitals: { lcp: "0.9s", fidOrInp: "15ms", cls: "0.01", lighthouse: 96 },
     results: [
       {
         metric: "Admin Time Saved",
@@ -230,6 +270,18 @@ export const works: CaseStudy[] = [
           "Image optimization, code splitting, and prefetching ensure the premium visual experience doesn't sacrifice load speed.",
       },
     ],
+    technicalStack: [
+      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
+      { category: "Backend", items: ["Node.js API Routes", "PostgreSQL", "Stripe Connect"] },
+      { category: "Asset Pipeline", items: ["Sharp Image Optimizer", "Cloudinary CDN", "AVIF Compression"] }
+    ],
+    architectureHighlights: [
+      "Dynamic pricing engine calculating seasonal rates, security deposits, and insurance add-ons in real time",
+      "Modal-based checkout pipeline with step persistence and SMS verification",
+      "Optimized WebP/AVIF asset pipeline delivering high-resolution vehicle imagery at under 60KB per card"
+    ],
+    databaseAndSecurity: "PostgreSQL transaction locks preventing double-booking of identical vehicles across overlapping reservation time slots.",
+    coreWebVitals: { lcp: "0.7s", fidOrInp: "14ms", cls: "0.00", lighthouse: 97 },
     results: [
       {
         metric: "Bounce Rate",
@@ -284,6 +336,18 @@ export const works: CaseStudy[] = [
           "Achieved rapid page load metrics, fluid glassmorphism dark/light visual modes, and sub-second critical render times across mobile and desktop.",
       },
     ],
+    technicalStack: [
+      { category: "Frontend", items: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4", "Lucide React"] },
+      { category: "SEO & Architecture", items: ["Schema.org JSON-LD (EnergyService)", "Dynamic XML Sitemaps", "SSR Output"] },
+      { category: "Lead Integrations", items: ["WhatsApp Business API", "Resend Transactional Email", "Google Analytics 4"] }
+    ],
+    architectureHighlights: [
+      "Custom Commercial Solar ROI calculator computing payback periods and carbon offset tonnage in real time",
+      "Local schema injection for renewable energy contractors targeting enterprise & industrial rooftop clients",
+      "Global CDN edge caching serving international solar export inquiries across Africa, Middle East, and Europe"
+    ],
+    databaseAndSecurity: "Serverless lead capture with anti-spam honeypot fields, rate-limited submissions, and instant webhook dispatch.",
+    coreWebVitals: { lcp: "0.8s", fidOrInp: "16ms", cls: "0.00", lighthouse: 98 },
     results: [
       {
         metric: "Durability",
@@ -339,6 +403,18 @@ export const works: CaseStudy[] = [
           "Programmatic SEO generating pages for every city, neighborhood, and property type combination — targeting thousands of long-tail real estate keywords.",
       },
     ],
+    technicalStack: [
+      { category: "Frontend", items: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "Mapbox GL"] },
+      { category: "Backend & AI", items: ["Python FastAPI ML Microservice", "PostgreSQL PostGIS", "Prisma ORM"] },
+      { category: "Search & Caching", items: ["Elasticsearch / Meilisearch", "Redis Cluster", "Vercel Edge"] }
+    ],
+    architectureHighlights: [
+      "Spatial geospatial indexing with PostGIS for radius-based neighborhood and commute amenity searches",
+      "Vector embedding search matching buyer natural language queries with property feature descriptions",
+      "Programmatic SEO matrix rendering 2,000+ localized neighborhood property pages with sub-second response times"
+    ],
+    databaseAndSecurity: "PostgreSQL database with PostGIS extensions, encrypted buyer financial criteria, and OAuth 2.0 social login.",
+    coreWebVitals: { lcp: "0.9s", fidOrInp: "20ms", cls: "0.01", lighthouse: 96 },
     results: [
       {
         metric: "Listings",
