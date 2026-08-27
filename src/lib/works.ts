@@ -42,7 +42,7 @@ export const works: CaseStudy[] = [
     credentials: {
       label: "Premium Demo Login",
       email: "premium@anyflix.fun",
-      password: "@Premium.fun",
+      password: "@Premium.01",
       note: "Use these demo credentials to test full premium streaming features and exclusive content.",
     },
     challenge:
