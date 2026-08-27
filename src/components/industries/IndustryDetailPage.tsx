@@ -10,11 +10,13 @@ interface IndustryDetailPageProps {
   industry: IndustryDetail;
 }
 
-export default function IndustryDetailPage({ industry }: IndustryDetailPageProps) {
+export default function IndustryDetailPage({
+  industry,
+}: IndustryDetailPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const relatedWorks = works.filter((w) =>
-    industry.relevantWorkSlugs.includes(w.slug)
+    industry.relevantWorkSlugs.includes(w.slug),
   );
 
   return (
@@ -30,7 +32,10 @@ export default function IndustryDetailPage({ industry }: IndustryDetailPageProps
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex items-center gap-2 text-[12px] text-[var(--text-dim)] font-mono">
             <li>
-              <a href="/" className="hover:text-[var(--text-primary)] transition-colors">
+              <a
+                href="/"
+                className="hover:text-[var(--text-primary)] transition-colors"
+              >
                 Home
               </a>
             </li>
@@ -72,10 +77,21 @@ export default function IndustryDetailPage({ industry }: IndustryDetailPageProps
             <a href="/contact" className="btn-filled text-[13px] py-3.5 px-8">
               <span>Start Industry Consultation</span>
               <svg width="14" height="14" viewBox="0 0 13 13" fill="none">
-                <path d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path
+                  d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
-            <a href="https://wa.me/919910408544" target="_blank" rel="noopener noreferrer" className="btn-outlined text-[13px] py-3.5 px-7">
+            <a
+              href="https://wa.me/919257507337"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outlined text-[13px] py-3.5 px-7"
+            >
               <span>WhatsApp Direct</span>
             </a>
           </div>
@@ -167,9 +183,20 @@ export default function IndustryDetailPage({ industry }: IndustryDetailPageProps
 
               <ul className="flex flex-col gap-4">
                 {industry.regulatoryAndCompliance.map((comp, i) => (
-                  <li key={i} className="flex items-start gap-3 text-[14px] text-[var(--text-secondary)]">
-                    <svg className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 text-[14px] text-[var(--text-secondary)]"
+                  >
+                    <svg
+                      className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                     <span>{comp}</span>
                   </li>
@@ -188,8 +215,13 @@ export default function IndustryDetailPage({ industry }: IndustryDetailPageProps
 
               <div className="flex flex-col gap-4 mb-8">
                 {industry.architecturePoints.map((arch, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-[13px] text-[var(--text-secondary)]">
-                    <span className="text-[var(--accent-light)] font-bold">✦</span>
+                  <div
+                    key={i}
+                    className="flex items-start gap-2.5 text-[13px] text-[var(--text-secondary)]"
+                  >
+                    <span className="text-[var(--accent-light)] font-bold">
+                      ✦
+                    </span>
                     <span>{arch}</span>
                   </div>
                 ))}
@@ -316,16 +348,29 @@ export default function IndustryDetailPage({ industry }: IndustryDetailPageProps
             Ready to Build for {industry.title}?
           </h2>
           <p className="text-[15px] text-[var(--text-secondary)] leading-relaxed">
-            Schedule a technical consultation directly with our senior architecture team. We will review your domain requirements and provide a detailed scope breakdown.
+            Schedule a technical consultation directly with our senior
+            architecture team. We will review your domain requirements and
+            provide a detailed scope breakdown.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="/contact" className="btn-filled text-[13px] py-3.5 px-8">
               <span>Request Technical Proposal</span>
               <svg width="14" height="14" viewBox="0 0 13 13" fill="none">
-                <path d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path
+                  d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
-            <a href="https://wa.me/919910408544" target="_blank" rel="noopener noreferrer" className="btn-outlined text-[13px] py-3.5 px-7">
+            <a
+              href="https://wa.me/919257507337"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outlined text-[13px] py-3.5 px-7"
+            >
               <span>WhatsApp Direct Chat</span>
             </a>
           </div>

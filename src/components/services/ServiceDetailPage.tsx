@@ -14,7 +14,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const relatedCaseStudies = works.filter((w) =>
-    service.relatedWorkSlugs.includes(w.slug)
+    service.relatedWorkSlugs.includes(w.slug),
   );
 
   return (
@@ -30,13 +30,19 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex items-center gap-2 text-[12px] text-[var(--text-dim)] font-mono">
             <li>
-              <a href="/" className="hover:text-[var(--text-primary)] transition-colors">
+              <a
+                href="/"
+                className="hover:text-[var(--text-primary)] transition-colors"
+              >
                 Home
               </a>
             </li>
             <li className="text-[var(--border-hover)]">/</li>
             <li>
-              <a href="/services" className="hover:text-[var(--text-primary)] transition-colors">
+              <a
+                href="/services"
+                className="hover:text-[var(--text-primary)] transition-colors"
+              >
                 Services
               </a>
             </li>
@@ -107,17 +113,29 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
             <a href="/contact" className="btn-filled text-[13px] py-3.5 px-8">
               <span>Book Discovery Sprint</span>
               <svg width="14" height="14" viewBox="0 0 13 13" fill="none">
-                <path d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path
+                  d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
-            <a href="#deliverables" className="btn-outlined text-[13px] py-3.5 px-7">
+            <a
+              href="#deliverables"
+              className="btn-outlined text-[13px] py-3.5 px-7"
+            >
               <span>Explore Deliverables</span>
             </a>
           </div>
         </div>
 
         {/* ── Capabilities Grid ── */}
-        <section id="capabilities" className="py-16 border-b border-[var(--border)]">
+        <section
+          id="capabilities"
+          className="py-16 border-b border-[var(--border)]"
+        >
           <div className="mb-10">
             <span className="text-[11px] font-mono text-[var(--accent-light)] uppercase tracking-widest block mb-2">
               Engineering Pillars
@@ -150,7 +168,10 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         </section>
 
         {/* ── Architecture & Deliverables ── */}
-        <section id="deliverables" className="py-16 border-b border-[var(--border)]">
+        <section
+          id="deliverables"
+          className="py-16 border-b border-[var(--border)]"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             {/* Architecture Points */}
             <div>
@@ -162,7 +183,10 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               </h2>
               <div className="flex flex-col gap-6">
                 {service.architecturePoints.map((arch, i) => (
-                  <div key={i} className="flex flex-col gap-2 p-5 rounded-xl border border-[var(--border)] bg-[var(--surface-translucent)]">
+                  <div
+                    key={i}
+                    className="flex flex-col gap-2 p-5 rounded-xl border border-[var(--border)] bg-[var(--surface-translucent)]"
+                  >
                     <h3 className="text-[16px] font-bold text-[var(--text-primary)] flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-[var(--accent-light)]" />
                       {arch.heading}
@@ -186,9 +210,20 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
 
               <ul className="flex flex-col gap-4">
                 {service.deliverables.map((del, i) => (
-                  <li key={i} className="flex items-start gap-3 text-[14px] text-[var(--text-secondary)]">
-                    <svg className="w-5 h-5 text-[var(--accent-light)] shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 text-[14px] text-[var(--text-secondary)]"
+                  >
+                    <svg
+                      className="w-5 h-5 text-[var(--accent-light)] shrink-0 mt-0.5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                     <span>{del}</span>
                   </li>
@@ -196,7 +231,10 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               </ul>
 
               <div className="mt-8 pt-6 border-t border-[var(--border)]">
-                <a href="/contact" className="btn-filled w-full justify-center text-center py-3 text-[12px]">
+                <a
+                  href="/contact"
+                  className="btn-filled w-full justify-center text-center py-3 text-[12px]"
+                >
                   Request Scope & Timeline Estimate
                 </a>
               </div>
@@ -217,7 +255,10 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {service.techStack.map((stack, i) => (
-              <div key={i} className="p-6 rounded-xl border border-[var(--border)] bg-[var(--surface-translucent)]">
+              <div
+                key={i}
+                className="p-6 rounded-xl border border-[var(--border)] bg-[var(--surface-translucent)]"
+              >
                 <h3 className="text-[15px] font-mono font-semibold text-[var(--accent-light)] uppercase tracking-wider mb-4 border-b border-[var(--border)] pb-2">
                   {stack.category}
                 </h3>
@@ -248,7 +289,10 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                   Related Production Case Studies
                 </h2>
               </div>
-              <a href="/work" className="btn-outlined text-[11px] py-2 px-4 self-start sm:self-auto">
+              <a
+                href="/work"
+                className="btn-outlined text-[11px] py-2 px-4 self-start sm:self-auto"
+              >
                 All Case Studies →
               </a>
             </div>
@@ -269,7 +313,10 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                     />
                     <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
                       {project.services.map((tag) => (
-                        <span key={tag} className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-zinc-300 border border-white/10">
+                        <span
+                          key={tag}
+                          className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-zinc-300 border border-white/10"
+                        >
                           {tag}
                         </span>
                       ))}
@@ -350,16 +397,29 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
             Ready to Build with Senior Engineers?
           </h2>
           <p className="text-[15px] text-[var(--text-secondary)] leading-relaxed">
-            Tell us about your product goals, timeline, and tech stack. We will respond within 24 hours with architectural feedback and sprint estimates.
+            Tell us about your product goals, timeline, and tech stack. We will
+            respond within 24 hours with architectural feedback and sprint
+            estimates.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="/contact" className="btn-filled text-[13px] py-3.5 px-8">
               <span>Start {service.title} Project</span>
               <svg width="14" height="14" viewBox="0 0 13 13" fill="none">
-                <path d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path
+                  d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
-            <a href="https://wa.me/919910408544" target="_blank" rel="noopener noreferrer" className="btn-outlined text-[13px] py-3.5 px-7">
+            <a
+              href="https://wa.me/919257507337"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outlined text-[13px] py-3.5 px-7"
+            >
               <span>WhatsApp Direct Chat</span>
             </a>
           </div>

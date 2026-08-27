@@ -11,15 +11,17 @@ interface LocationDetailPageProps {
   location: LocationDetail;
 }
 
-export default function LocationDetailPage({ location }: LocationDetailPageProps) {
+export default function LocationDetailPage({
+  location,
+}: LocationDetailPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const locationServices = SERVICES_DATA.filter((s) =>
-    location.featuredServices.includes(s.slug)
+    location.featuredServices.includes(s.slug),
   );
 
   const locationWorks = works.filter((w) =>
-    location.relevantCaseStudySlugs.includes(w.slug)
+    location.relevantCaseStudySlugs.includes(w.slug),
   );
 
   return (
@@ -35,7 +37,10 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex items-center gap-2 text-[12px] text-[var(--text-dim)] font-mono">
             <li>
-              <a href="/" className="hover:text-[var(--text-primary)] transition-colors">
+              <a
+                href="/"
+                className="hover:text-[var(--text-primary)] transition-colors"
+              >
                 Home
               </a>
             </li>
@@ -109,10 +114,21 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             <a href="/contact" className="btn-filled text-[13px] py-3.5 px-8">
               <span>Schedule Partner Call</span>
               <svg width="14" height="14" viewBox="0 0 13 13" fill="none">
-                <path d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path
+                  d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
-            <a href="https://wa.me/919910408544" target="_blank" rel="noopener noreferrer" className="btn-outlined text-[13px] py-3.5 px-7">
+            <a
+              href="https://wa.me/919257507337"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outlined text-[13px] py-3.5 px-7"
+            >
               <span>WhatsApp Direct</span>
             </a>
           </div>
@@ -294,16 +310,29 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             Ready to Build from {location.country}?
           </h2>
           <p className="text-[15px] text-[var(--text-secondary)] leading-relaxed">
-            Get in touch with our engineering team. We operate on your business hours and provide transparent {location.currency.code} fixed-milestone pricing.
+            Get in touch with our engineering team. We operate on your business
+            hours and provide transparent {location.currency.code}{" "}
+            fixed-milestone pricing.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="/contact" className="btn-filled text-[13px] py-3.5 px-8">
               <span>Start Project in {location.currency.code}</span>
               <svg width="14" height="14" viewBox="0 0 13 13" fill="none">
-                <path d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path
+                  d="M1 6.5H12M12 6.5L6.5 1M12 6.5L6.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
-            <a href="https://wa.me/919910408544" target="_blank" rel="noopener noreferrer" className="btn-outlined text-[13px] py-3.5 px-7">
+            <a
+              href="https://wa.me/919257507337"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outlined text-[13px] py-3.5 px-7"
+            >
               <span>WhatsApp Direct Chat</span>
             </a>
           </div>
