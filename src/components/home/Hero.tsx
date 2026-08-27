@@ -212,11 +212,6 @@ export default function Hero() {
       className="relative h-[100dvh] w-full bg-[var(--bg-primary)] overflow-hidden flex flex-col items-center justify-center sm:justify-start pt-0 sm:pt-[15vh] md:pt-[18vh] pb-[60px] sm:pb-0"
       aria-label="Hero"
     >
-      {/* ── SEO H1 — hidden visually ── */}
-      <h1 className="sr-only">
-        Elitempire — Custom Web Application &amp; SaaS Development Studio | Elite Web Developers for Hire
-      </h1>
-
       {/* ── Background grid ── */}
       <div className="absolute inset-0 grid-pattern pointer-events-none opacity-60" />
 
@@ -243,10 +238,9 @@ export default function Hero() {
           <span className="text-label text-[var(--text-muted)] text-[9px] sm:text-[10px]">EST. 2023</span>
         </div>
 
-        {/* Giant stacked headline — centered */}
-        <div
+        {/* Giant stacked headline — semantic H1 */}
+        <h1
           className="font-[family-name:var(--font-display)] font-bold text-[clamp(32px,5.8vw,80px)] leading-[0.98] tracking-[-0.035em] text-[var(--text-primary)] mb-3 sm:mb-4 overflow-hidden max-w-[900px]"
-          aria-hidden="true"
         >
           {[["We", "Build"], ["Digital", "Empires."]].map((line, li) => (
             <div key={li} className="overflow-hidden pb-0.5">
@@ -264,7 +258,7 @@ export default function Hero() {
               </div>
             </div>
           ))}
-        </div>
+        </h1>
 
         {/* Subtext — centered */}
         <p className="hero-subtext text-[14px] sm:text-[16px] md:text-body text-[var(--text-secondary)] leading-relaxed max-w-[44ch] mb-5 sm:mb-6 mx-auto opacity-0">
