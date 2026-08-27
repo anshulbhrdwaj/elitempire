@@ -3,6 +3,7 @@ import { works } from '@/lib/works';
 import { BLOG_POSTS } from '@/lib/blog';
 import { SERVICES_DATA } from '@/lib/services';
 import { LOCATIONS_DATA } from '@/lib/locations';
+import { INDUSTRIES_DATA } from '@/lib/industries';
 
 export const GET: APIRoute = async () => {
   const baseUrl = 'https://elitempire.in';
@@ -37,6 +38,14 @@ export const GET: APIRoute = async () => {
       <priority>0.9</priority>
     </url>`).join('');
 
+  const industryUrls = INDUSTRIES_DATA.map((ind) => `
+    <url>
+      <loc>${baseUrl}/industries/${ind.slug}</loc>
+      <lastmod>${now}</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.88</priority>
+    </url>`).join('');
+
   const locationUrls = LOCATIONS_DATA.map((location) => `
     <url>
       <loc>${baseUrl}/locations/${location.slug}</loc>
@@ -65,7 +74,7 @@ export const GET: APIRoute = async () => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-${coreUrls}${serviceUrls}${locationUrls}${workUrls}${blogUrls}
+${coreUrls}${serviceUrls}${industryUrls}${locationUrls}${workUrls}${blogUrls}
 </urlset>`.trim();
 
   return new Response(xml, {

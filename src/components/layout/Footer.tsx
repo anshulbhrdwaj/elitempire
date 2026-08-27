@@ -9,6 +9,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { THEME_GRADIENTS } from "@/lib/theme";
 import { SERVICES_DATA } from "@/lib/services";
 import { LOCATIONS_DATA } from "@/lib/locations";
+import { INDUSTRIES_DATA } from "@/lib/industries";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -48,8 +49,8 @@ export default function Footer() {
       {/* ── Main Footer Content ── */}
       <div className="container pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-8 lg:gap-10 items-start">
-          {/* ── Column 1: Brand & Studio Mission (4 cols on desktop) ── */}
-          <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-col gap-6">
+          {/* ── Column 1: Brand & Studio Mission (3 cols on desktop) ── */}
+          <div className="col-span-1 sm:col-span-2 lg:col-span-3 flex flex-col gap-6">
             <a href="/" className="inline-block group w-fit" aria-label="Elitempire Home">
               <img
                 src="/logo-red-transparent.png"
@@ -96,20 +97,20 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* ── Column 3: Global Regions & Studio (2 cols on desktop) ── */}
-          <div className="col-span-1 lg:col-span-2 flex flex-col gap-6">
+          {/* ── Column 3: Industries & Locations (3 cols on desktop) ── */}
+          <div className="col-span-1 lg:col-span-3 flex flex-col gap-6">
             <div className="flex flex-col gap-3">
               <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
-                Locations
+                Industries
               </span>
               <div className="flex flex-col gap-2">
-                {LOCATIONS_DATA.map((loc) => (
+                {INDUSTRIES_DATA.map((ind) => (
                   <a
-                    key={loc.slug}
-                    href={`/locations/${loc.slug}`}
+                    key={ind.slug}
+                    href={`/industries/${ind.slug}`}
                     className="text-[13px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
                   >
-                    {loc.country} ({loc.countryCode})
+                    {ind.title}
                   </a>
                 ))}
               </div>
@@ -117,16 +118,16 @@ export default function Footer() {
 
             <div className="flex flex-col gap-3 pt-2">
               <span className="text-label text-[var(--accent)] text-[10px] tracking-[0.22em] font-semibold mb-1 block uppercase">
-                Studio
+                Locations
               </span>
-              <div className="flex flex-col gap-2">
-                {studioLinks.slice(0, 4).map((link) => (
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                {LOCATIONS_DATA.map((loc) => (
                   <a
-                    key={link.label}
-                    href={link.href}
-                    className="text-[13px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5 w-fit"
+                    key={loc.slug}
+                    href={`/locations/${loc.slug}`}
+                    className="text-[13px] font-[family-name:var(--font-body)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 py-0.5"
                   >
-                    {link.label}
+                    {loc.country}
                   </a>
                 ))}
               </div>

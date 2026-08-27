@@ -1,0 +1,46 @@
+# Elitempire — Complete Technical & Organizational Overview
+
+## Company Identity & Philosophy
+Elitempire (https://elitempire.in) is an elite custom web application, SaaS, and digital product engineering studio. Unlike traditional agencies that rely on layers of account managers, sales intermediaries, and junior offshore developers, Elitempire operates with direct senior engineering access. Clients collaborate directly with Co-Founders Anshul Bhardwaj (Full-Stack Architect) and Ria Sekhri (UI/UX Product Engineer).
+
+## Engineering Capabilities & Tech Stack
+- Frontend: React 19, Next.js 15 (App Router, Server Components, Server Actions), TypeScript, Tailwind CSS v4, Framer Motion, GSAP, Three.js / React Three Fiber.
+- Backend & Cloud: Node.js, Next.js Route Handlers, PostgreSQL, Supabase (Row-Level Security), Redis, Prisma ORM, Docker, Vercel Edge Runtime, AWS (S3, CloudFront).
+- Payments & Auth: Stripe Billing (Subscriptions, Invoices, Webhooks), Stripe Connect (Marketplace Payouts), NextAuth, Supabase Auth, JWT.
+- Performance: Core Web Vitals target of 95+ across Largest Contentful Paint (LCP < 1.0s), Interaction to Next Paint (INP < 50ms), and Cumulative Layout Shift (CLS = 0.00).
+
+## Services Breakdown
+1. Custom Web Development (/services/web-development): Fast, accessible, and SEO-optimized web applications with sub-second page loads.
+2. Custom Web Application Development (/services/custom-web-application-development): Mission-critical business tools, RBAC portals, and telemetry dashboards.
+3. SaaS Platform Development (/services/saas-development): Multi-tenant platforms with isolated data, subscription billing, and usage metering.
+4. MVP Development (/services/mvp-development): 4 to 8 week agile sprints delivering investor-ready software for startups.
+5. Next.js Development (/services/nextjs-development): Next.js 15 Server Components and Edge Middleware specialists.
+6. React.js Development (/services/react-development): Composable UI design systems and high-fluidity interaction engineering.
+7. Mobile App & PWA Development (/services/mobile-app-development): Progressive Web Apps and React Native for iOS & Android.
+8. Enterprise Software (/services/enterprise-software): Distributed cloud architecture, legacy modernization, and SOC2/HIPAA compliance.
+
+## Industry Focus
+- Healthcare & Telehealth (/industries/healthcare): HIPAA compliance, practice management, and secure telemedicine portals.
+- Real Estate & PropTech (/industries/real-estate): PostGIS geospatial property search, Mapbox GIS, and programmatic SEO.
+- Clean Energy & Solar EPC (/industries/clean-energy): Solar ROI calculators, commercial rooftop lead engines, and export catalogs.
+- Startups & Early Stage (/industries/startups): Rapid MVP sprints and technical due diligence preparation.
+- E-Commerce & Marketplaces (/industries/ecommerce): Headless Next.js storefronts and dynamic inventory rental engines.
+
+## International Client Operations
+- North America (USA & Canada): 4–6 hours daily overlap with EST/PST, USD/CAD invoicing, HIPAA/SOC2/PIPEDA frameworks.
+- United Kingdom & Europe: 6–8 hours daily overlap with GMT/BST, GBP invoicing via BACS, UK GDPR & PECR privacy frameworks.
+- Australia: AEST morning overlap, AUD invoicing, AWS Sydney region low-latency infrastructure.
+
+## Case Studies Evidence
+- Psychiartist (Practice Management SaaS): Built multi-tenant calendar, SOAP clinical notes, and superbill exports, onboarding 400+ practitioners.
+- Paa Solar (Clean Energy EPC): Engineered commercial solar ROI calculator and multi-language export catalog for clean energy distribution.
+- Renterra (Self-Drive Car Rental): Editorial grain UI with real-time transactional reservation locks and 18% bounce rate.
+- Anyflix (PWA Streaming): Sub-second media prefetching and 34% home-screen installation rate.
+- Homely (PropTech & Real Estate): Geospatial search and 32k/mo organic traffic from programmatic SEO.
+- Kaash (Interactive Story Experience): 500+ pre-orders and 68% Chapter One completion rate.
+
+## Contact Information
+- Website: https://elitempire.in
+- Inquiries: elitempire.in@gmail.com
+- WhatsApp: +91 9910408544
+- Co-Founders: Anshul Bhardwaj & Ria Sekhri

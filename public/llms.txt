@@ -1,34 +1,51 @@
-# Elitempire Studio
+# Elitempire — Custom Web Application & SaaS Development Studio
 
-> High-performance software engineering and UI/UX product design studio founded by Anshul Bhardwaj (Full-Stack Software Architect) and Ria Sekhri (UI/UX & Product Engineer).
+> Boutique software engineering studio specializing in high-performance custom web applications, multi-tenant SaaS platforms, rapid MVP development, and modern cloud architectures in React, Next.js, and PostgreSQL.
 
 ## Overview
-Elitempire builds modern web applications, multi-tenant SaaS platforms, enterprise portals, cross-platform mobile apps, and scalable digital architectures. We partner with founders, venture-backed startups, and growing enterprises worldwide (United States, United Kingdom, India, Canada, Australia, UAE, Europe).
+Elitempire is a full-stack engineering and product design studio founded by senior engineers Anshul Bhardwaj (Full-Stack Architect) and Ria Sekhri (UI/UX Product Engineer). The studio partners with early-stage founders, scale-ups, and modern enterprises across the United States, United Kingdom, Canada, and Australia to build production-ready digital products with zero junior delegation.
 
-## Core Capabilities
-- **Web Application Development**: Custom high-concurrency web apps engineered with React, Next.js, Astro, TypeScript, Node.js, and Tailwind CSS.
-- **SaaS Platform Engineering**: Multi-tenant database architecture, Stripe/billing integration, auth, role-based access control, real-time analytics.
-- **Custom Software & Systems**: Internal enterprise tools, automated workflow engines, REST & GraphQL APIs, database optimization (PostgreSQL, Supabase, Redis).
-- **Mobile Application Development**: Native and cross-platform apps built with React Native for iOS and Android.
-- **UI/UX & Product Design**: End-to-end design systems, wireframes, interactive Figma prototypes, and conversion-optimized user flows.
+- Website: https://elitempire.in
+- Headquarters: Jaipur / Delhi, India (Global Remote Delivery)
+- Core Tech Stack: React 19, Next.js 15, TypeScript, Tailwind CSS, PostgreSQL, Supabase, Vercel Edge, Stripe
+- Engagement Models: 4–8 Week Fixed-Scope MVP Sprints, Milestone Contracts, Monthly Retainers
 
-## Verified Case Studies & Live Products
-- **Anyflix** (https://anyflix.elitempire.in): Movie & TV streaming discovery web application.
-- **Kaash - The Book** (https://kaash.elitempire.in): Interactive digital literary showcase and portfolio platform.
-- **Psychiartist** (https://psychiartist.in): Mental health therapy & psychiatric consultation booking platform.
-- **Renterra** (https://renterra.elitempire.in): Heavy construction equipment rental marketplace and fleet management portal.
-- **Paa Solar** (https://paasolar.elitempire.in): Solar energy company commercial website & lead-generation platform.
-- **Homely** (https://homely.elitempire.in): Modern real estate & property discovery platform.
+## Commercial Services
+- [Custom Web Development](https://elitempire.in/services/web-development): High-performance web applications, sub-second Core Web Vitals, SSR/ISR edge rendering.
+- [Custom Web Application Development](https://elitempire.in/services/custom-web-application-development): Complex business logic engines, role-based access control (RBAC), real-time dashboards.
+- [SaaS Platform Development](https://elitempire.in/services/saas-development): Multi-tenant cloud architectures, row-level security (RLS), Stripe subscription billing.
+- [Fast-Track MVP Development](https://elitempire.in/services/mvp-development): 4 to 8 week lean MVP builds for startup founders with zero throwaway code.
+- [Next.js Development Agency](https://elitempire.in/services/nextjs-development): Next.js 15 App Router, React Server Components (RSC), and Server Actions.
+- [React.js Development Agency](https://elitempire.in/services/react-development): Composable design systems, complex state management, and 60fps micro-animations.
+- [Mobile App & PWA Development](https://elitempire.in/services/mobile-app-development): Progressive Web Apps and cross-platform React Native for iOS and Android.
+- [Enterprise Software & Systems](https://elitempire.in/services/enterprise-software): Distributed cloud infrastructure, legacy modernization, and SOC2/HIPAA compliance.
 
-## Pricing & Engagement Models
-- **Milestone-Based Fixed Pricing**: Starting at $5,000 for focused MVPs and scaling for enterprise platforms.
-- **Dedicated Sprint Engagements**: Weekly / bi-weekly development sprints with continuous staging deployments.
-- **Full IP Ownership**: Clients receive 100% ownership of source code, design assets, and infrastructure upon completion.
+## Industry Solutions
+- [Healthcare & Telehealth](https://elitempire.in/industries/healthcare): HIPAA-ready practice management SaaS, appointment scheduling, and patient portals.
+- [Real Estate & PropTech](https://elitempire.in/industries/real-estate): PostGIS geospatial property search, Mapbox GIS, and programmatic SEO.
+- [Clean Energy & Solar EPC](https://elitempire.in/industries/clean-energy): Commercial solar ROI calculators, TOPCon product catalogs, and export lead portals.
+- [Venture Startups & Startups](https://elitempire.in/industries/startups): Investor-ready MVP sprints, pitch-deck technical due diligence preparation.
+- [E-Commerce & Digital Commerce](https://elitempire.in/industries/ecommerce): Headless Next.js storefronts, dynamic vehicle rental engines, and Stripe Connect.
 
-## Contact & Inquiries
-- **Website**: https://elitempire.in
-- **Direct Project Inquiry Form**: https://elitempire.in/contact or on https://elitempire.in/
-- **Email**: elitempire.in@gmail.com
-- **WhatsApp**: +91 9257507337 (https://wa.me/919257507337)
-- **Studio Locations**: Jaipur, Delhi NCR, Bengaluru, India (Serving clients globally)
-- **Response Time**: Guaranteed within 24 hours
+## Geographic Coverage & Timezones
+- [United States (USA)](https://elitempire.in/locations/usa): 4–6 hours daily overlap with EST/PST, USD invoicing, HIPAA/SOC2 architecture.
+- [United Kingdom (UK)](https://elitempire.in/locations/uk): Full-day GMT/BST overlap, GBP invoicing via BACS, UK GDPR compliance.
+- [Canada](https://elitempire.in/locations/canada): Toronto/Vancouver timezone synchronization, CAD invoicing, PIPEDA compliance.
+- [Australia](https://elitempire.in/locations/australia): AEST business hours overlap, AUD invoicing, AWS Sydney region deployment.
+
+## Production Case Studies
+- [Psychiartist](https://elitempire.in/work/psychiartist): Practice management SaaS saving psychologists 10+ hrs/wk with HIPAA-ready calendar and superbill automation.
+- [Paa Solar](https://elitempire.in/work/paa-solar): Clean energy platform with commercial solar ROI calculator and global export distribution across 8+ countries.
+- [Renterra](https://elitempire.in/work/renterra): Self-drive car rental platform with textured editorial design, real-time inventory locks, and 18% bounce rate.
+- [Anyflix](https://elitempire.in/work/anyflix): PWA entertainment streaming platform with sub-second FCP and 34% home-screen install rate.
+- [Homely](https://elitempire.in/work/homely): AI real estate platform with 32k/mo organic traffic from programmatic SEO.
+- [Kaash — The Book](https://elitempire.in/work/kaash-book): Interactive narrative literary experience driving 500+ pre-orders in first month.
+
+## Founders
+- **Anshul Bhardwaj**: Co-Founder & Full-Stack Architect (TypeScript, Next.js, Cloud Distributed Systems, PostgreSQL). GitHub: https://github.com/anshulbhrdwaj
+- **Ria Sekhri**: Co-Founder & UI/UX Product Engineer (Product Design, Design Systems, Typography, Micro-Motion).
+
+## Direct Contact
+- Email: elitempire.in@gmail.com
+- WhatsApp: +91 9910408544
+- Scheduling: https://elitempire.in/contact
