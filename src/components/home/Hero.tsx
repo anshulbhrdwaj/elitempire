@@ -18,35 +18,47 @@ function LazyHeroGlobe() {
   return <Comp />;
 }
 
-// Counter that animates from 0 to target
+// Counter that renders target value on SSR for search crawlers, then animates on client
 function StatCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value);
   const ref = useRef<HTMLSpanElement>(null);
+  const animatedRef = useRef(false);
 
   useEffect(() => {
-    if (prefersReducedMotion()) { setDisplay(value); return; }
+    if (prefersReducedMotion()) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || animatedRef.current) return;
+        animatedRef.current = true;
         let start = 0;
         const duration = 1400;
         const step = 16;
         const increment = value / (duration / step);
+        setDisplay(0);
         const timer = setInterval(() => {
           start += increment;
-          if (start >= value) { setDisplay(value); clearInterval(timer); }
-          else { setDisplay(Math.floor(start)); }
+          if (start >= value) {
+            setDisplay(value);
+            clearInterval(timer);
+          } else {
+            setDisplay(Math.floor(start));
+          }
         }, step);
         observer.disconnect();
       },
-      { threshold: 0.5 }
+      { threshold: 0.2 }
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, [value]);
 
-  return <span ref={ref}>{display}{suffix}</span>;
+  return (
+    <span ref={ref}>
+      {display}
+      {suffix}
+    </span>
+  );
 }
 
 export default function Hero() {

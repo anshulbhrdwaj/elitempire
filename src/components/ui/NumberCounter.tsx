@@ -25,13 +25,15 @@ export default function NumberCounter({
 }: NumberCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-10%" });
-  const [displayValue, setDisplayValue] = useState(from);
+  // Initialize with target `to` so SSR renders full numbers for search engine indexers
+  const [displayValue, setDisplayValue] = useState(to);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
     if (!isInView || hasAnimated.current) return;
     hasAnimated.current = true;
 
+    setDisplayValue(from);
     const startTime = performance.now();
 
     const animate = (currentTime: number) => {
