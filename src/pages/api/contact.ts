@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
+import { THEME_COLORS, accentRgba, accentBaseRgba } from '@/lib/theme';
 
 export const prerender = false;
 
@@ -44,7 +45,7 @@ export const POST: APIRoute = async ({ request }) => {
                       <table width="100%" border="0" cellspacing="0" cellpadding="0">
                         <tr>
                           <td>
-                            <div style="font-family: monospace; font-size: 11px; color: #9E1B32; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; margin-bottom: 6px;">
+                            <div style="font-family: monospace; font-size: 11px; color: #800020; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; margin-bottom: 6px;">
                               ✦ NEW PROJECT INQUIRY
                             </div>
                             <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: 700; letter-spacing: -0.02em;">
@@ -52,7 +53,7 @@ export const POST: APIRoute = async ({ request }) => {
                             </h1>
                           </td>
                           <td align="right" valign="top">
-                            <div style="display: inline-block; background-color: #28000A; border: 1px solid #9E1B32; color: #F3E8EB; font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 9999px;">
+                            <div style="display: inline-block; background-color: #1C0006; border: 1px solid #800020; color: #F2E6E9; font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 9999px;">
                               New Lead
                             </div>
                           </td>
@@ -73,7 +74,7 @@ export const POST: APIRoute = async ({ request }) => {
                               ? `<td width="50%" style="padding-right: 8px;">
                                   <div style="background-color: #14141a; border: 1px solid #22222a; border-radius: 12px; padding: 16px;">
                                     <div style="font-size: 10px; color: #71717a; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; font-weight: 600;">Project Scope</div>
-                                    <div style="font-size: 15px; color: #9E1B32; font-weight: 600;">${safeProjectType}</div>
+                                    <div style="font-size: 15px; color: #800020; font-weight: 600;">${safeProjectType}</div>
                                   </div>
                                 </td>`
                               : ''
@@ -83,7 +84,7 @@ export const POST: APIRoute = async ({ request }) => {
                               ? `<td width="50%" style="padding-left: 8px;">
                                   <div style="background-color: #14141a; border: 1px solid #22222a; border-radius: 12px; padding: 16px;">
                                     <div style="font-size: 10px; color: #71717a; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; font-weight: 600;">Budget Target</div>
-                                    <div style="font-size: 15px; color: #C0324D; font-weight: 600;">${safeBudget}</div>
+                                    <div style="font-size: 15px; color: #A61C38; font-weight: 600;">${safeBudget}</div>
                                   </div>
                                 </td>`
                               : ''
@@ -112,14 +113,14 @@ export const POST: APIRoute = async ({ request }) => {
                       <!-- Message Box -->
                       <div style="margin-bottom: 32px;">
                         <div style="font-size: 11px; color: #71717a; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 10px;">Client Message</div>
-                        <div style="background-color: #09090c; border: 1px solid #1f1f26; border-left: 3px solid #9E1B32; border-radius: 8px; padding: 20px; color: #e4e4e7; font-size: 15px; line-height: 1.65; white-space: pre-wrap; word-break: break-word;">${safeMessage}</div>
+                        <div style="background-color: #09090c; border: 1px solid #1f1f26; border-left: 3px solid #800020; border-radius: 8px; padding: 20px; color: #e4e4e7; font-size: 15px; line-height: 1.65; white-space: pre-wrap; word-break: break-word;">${safeMessage}</div>
                       </div>
 
                       <!-- Action Buttons -->
                       <table width="100%" border="0" cellspacing="0" cellpadding="0">
                         <tr>
                           <td align="center">
-                            <a href="mailto:${safeEmail}?subject=Re:%20Your%20Project%20Inquiry%20-%20Elitempire" style="display: inline-block; background: linear-gradient(135deg, #28000A 0%, #5E0519 100%); border: 1px solid #9E1B32; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; padding: 14px 28px; border-radius: 10px; box-shadow: 0 4px 15px rgba(40, 0, 10, 0.5);">
+                            <a href="mailto:${safeEmail}?subject=Re:%20Your%20Project%20Inquiry%20-%20Elitempire" style="display: inline-block; background: linear-gradient(135deg, #1C0006 0%, #4D0012 100%); border: 1px solid #800020; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; padding: 14px 28px; border-radius: 10px; box-shadow: 0 4px 15px rgba(28, 0, 6, 0.6);">
                               Reply to ${safeName}
                             </a>
                           </td>
@@ -164,7 +165,7 @@ export const POST: APIRoute = async ({ request }) => {
                   <!-- Brand Header -->
                   <tr>
                     <td style="padding: 36px 36px 28px 36px; background: linear-gradient(180deg, #181820 0%, #0f0f13 100%); border-bottom: 1px solid #22222a; text-align: center;">
-                      <div style="font-family: monospace; font-size: 12px; color: #9E1B32; text-transform: uppercase; letter-spacing: 0.3em; font-weight: 700; margin-bottom: 8px;">
+                      <div style="font-family: monospace; font-size: 12px; color: #800020; text-transform: uppercase; letter-spacing: 0.3em; font-weight: 700; margin-bottom: 8px;">
                         ELITEMPIRE
                       </div>
                       <h1 style="margin: 0; color: #ffffff; font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">
@@ -180,12 +181,12 @@ export const POST: APIRoute = async ({ request }) => {
                         Hi <strong style="color: #ffffff;">${safeName}</strong>,
                       </p>
                       <p style="margin: 0 0 24px 0; color: #a1a1aa; font-size: 15px; line-height: 1.6;">
-                        We have successfully received your inquiry for your upcoming project. Our team is reviewing your requirements and will reach out to you within <strong style="color: #9E1B32;">24 hours</strong> to discuss the next steps.
+                        We have successfully received your inquiry for your upcoming project. Our team is reviewing your requirements and will reach out to you within <strong style="color: #800020;">24 hours</strong> to discuss the next steps.
                       </p>
 
                       <!-- Summary Box -->
                       <div style="background-color: #14141a; border: 1px solid #22222a; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
-                        <div style="font-size: 11px; color: #9E1B32; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 16px;">
+                        <div style="font-size: 11px; color: #800020; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 16px;">
                           SUMMARY OF YOUR INQUIRY
                         </div>
                         
@@ -212,14 +213,14 @@ export const POST: APIRoute = async ({ request }) => {
                       </div>
 
                       <!-- Urgent WhatsApp Option -->
-                      <div style="background-color: rgba(40,0,10,0.65); border: 1px solid rgba(158,27,50,0.3); border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 32px;">
-                        <div style="font-size: 14px; color: #F3E8EB; font-weight: 600; margin-bottom: 8px;">
+                      <div style="background-color: rgba(28,0,6,0.75); border: 1px solid rgba(128,0,32,0.35); border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 32px;">
+                        <div style="font-size: 14px; color: #F2E6E9; font-weight: 600; margin-bottom: 8px;">
                           Need a faster response?
                         </div>
                         <p style="margin: 0 0 16px 0; font-size: 13px; color: #a1a1aa;">
                           Connect directly with our team on WhatsApp for instant discussions.
                         </p>
-                        <a href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20follow%20up%20on%20my%20project%20inquiry." style="display: inline-block; background-color: #28000A; border: 1px solid #9E1B32; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; padding: 10px 22px; border-radius: 9999px;">
+                        <a href="https://wa.me/919257507337?text=Hello%20Elitempire%20Team!%20I'd%20like%20to%20follow%20up%20on%20my%20project%20inquiry." style="display: inline-block; background-color: #1C0006; border: 1px solid #800020; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; padding: 10px 22px; border-radius: 9999px;">
                           Chat on WhatsApp (+91 9257507337)
                         </a>
                       </div>

@@ -4,8 +4,8 @@
   "description": "We build apps, web applications, custom software, and SaaS platforms.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050203",
-  "theme_color": "#28000A",
+  "background_color": "#040102",
+  "theme_color": "#1C0006",
   "icons": [
     {
       "src": "/favicon-transparent.png",

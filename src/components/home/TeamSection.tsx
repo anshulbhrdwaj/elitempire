@@ -3,12 +3,13 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import TextReveal from "@/components/ui/TextReveal";
+import { THEME_COLORS } from "@/lib/theme";
 
 const team = [
   {
     name: "Ria Sekhri",
     role: "UI/UX & PRODUCT ENGINEER",
-    roleColor: "#9E1B32",
+    roleColor: THEME_COLORS.accent,
     bio: "Architect of intuitive digital interfaces. Ria designs pixel-perfect web apps, SaaS platforms, and seamless software interfaces engineered for maximum user engagement.",
     skills: [
       "UI/UX",
@@ -27,7 +28,7 @@ const team = [
   {
     name: "Anshul Bhardwaj",
     role: "FULL-STACK DEVELOPER",
-    roleColor: "#9E1B32",
+    roleColor: THEME_COLORS.accent,
     bio: "Architect of invisible systems. Anshul builds digital infrastructure that scales — from real-time dashboards to elegant SaaS platforms that enterprises depend on. Every architecture decision serves the next three years.",
     skills: [
       "React",
@@ -169,10 +170,10 @@ export default function TeamSection() {
 
           {/* GTA-style gradient overlays */}
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-[var(--surface)]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#240008]/40 via-transparent to-[#240008]/40 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1C0006]/50 via-transparent to-[#1C0006]/50 pointer-events-none" />
 
           {/* Neon glow accents */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#32000C] via-[var(--accent)] to-[#32000C] opacity-40 rounded-b-[var(--radius-xl)]" />
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1C0006] via-[var(--accent)] to-[#1C0006] opacity-50 rounded-b-[var(--radius-xl)]" />
 
           {/* Floating cards */}
           <FloatingChartCard />

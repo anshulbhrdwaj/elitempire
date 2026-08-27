@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/LanguageContext";
 import { globeState, resetGlobeState } from "@/components/3d/globeState";
 import { prefersReducedMotion } from "@/lib/perf";
+import { THEME_GRADIENTS } from "@/lib/theme";
 
 // Lazy-load HeroGlobe (Three.js — heavy, SSR-incompatible)
 function LazyHeroGlobe() {
@@ -223,7 +224,7 @@ export default function Hero() {
       <div
         className="absolute left-1/2 -translate-x-1/2 top-[8%] w-[90vw] max-w-[800px] h-[400px] pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 50% 30%, rgba(40,0,10,0.75) 0%, rgba(158,27,50,0.1) 45%, transparent 70%)",
+          background: THEME_GRADIENTS.heroCenterGlow,
           filter: "blur(60px)",
         }}
       />
@@ -307,7 +308,7 @@ export default function Hero() {
           ref={glowRef}
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[480px] md:w-[680px] lg:w-[860px] h-[160px] sm:h-[240px] md:h-[320px] pointer-events-none rounded-t-full"
           style={{
-            background: "radial-gradient(ellipse at 50% 100%, rgba(40,0,10,0.92) 0%, rgba(158,27,50,0.18) 45%, transparent 75%)",
+            background: THEME_GRADIENTS.heroHorizonGlow,
             filter: "blur(36px)",
           }}
         />

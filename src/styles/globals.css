@@ -2,42 +2,42 @@
 
 /* ==========================================================================
    ELITEMPIRE — Design System v2
-   Awwwards-level dark agency aesthetic
-   Accent: Deep Burgundy #28000A / Royal Burgundy #9E1B32
+   Centralized Theme configuration is located at: src/lib/theme.ts
+   Accent: Deep Burgundy #1C0006 / Classic Deep Burgundy #800020
    Fonts: Outfit (display) · DM Sans (body) · JetBrains Mono (mono) · Canterbury (accent serif, sparingly)
    Theme: DARK LOCKED — no light-mode sections
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   TOKENS
+   TOKENS (Synced with src/lib/theme.ts)
    -------------------------------------------------------------------------- */
 :root {
   /* Background hierarchy — deep dark burgundy midnight */
-  --bg: #050203;
-  --surface: #0B0407;
-  --surface-elevated: #13070C;
-  --surface-card: #10050A;
-  --surface-glass: rgba(11, 4, 7, 0.82);
+  --bg: #040102;
+  --surface: #080204;
+  --surface-elevated: #0E0307;
+  --surface-card: #0B0205;
+  --surface-glass: rgba(8, 2, 4, 0.85);
 
   /* Borders */
-  --border: #1A060C;
-  --border-subtle: rgba(158, 27, 50, 0.1);
-  --border-accent: rgba(158, 27, 50, 0.3);
+  --border: #160408;
+  --border-subtle: rgba(128, 0, 32, 0.12);
+  --border-accent: rgba(128, 0, 32, 0.38);
 
   /* Text — deep burgundy warmth */
-  --text-primary: #F3E8EB;
-  --text-secondary: #B396A0;
-  --text-muted: #7A5B66;
-  --text-dim: #42262F;
+  --text-primary: #F2E6E9;
+  --text-secondary: #AD8F98;
+  --text-muted: #73505B;
+  --text-dim: #3A1E26;
 
-  /* Accent — #28000A Deep Velvet Burgundy Base & #9E1B32 Royal Burgundy Highlight */
-  --accent: #9E1B32;
-  --accent-base: #28000A;
-  --accent-light: #C0324D;
-  --accent-dim: rgba(158, 27, 50, 0.14);
-  --accent-glow: rgba(158, 27, 50, 0.08);
-  --accent-amber: #9E1B32;
-  --accent-amber-dim: rgba(158, 27, 50, 0.14);
+  /* Accent — #1C0006 Deep Velvet Burgundy Base & #800020 Deep Burgundy Highlight */
+  --accent: #800020;
+  --accent-base: #1C0006;
+  --accent-light: #A61C38;
+  --accent-dim: rgba(128, 0, 32, 0.16);
+  --accent-glow: rgba(128, 0, 32, 0.1);
+  --accent-amber: #800020;
+  --accent-amber-dim: rgba(128, 0, 32, 0.16);
   --transition: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Typography */
@@ -170,7 +170,7 @@ body {
   font-style: italic;
   display: inline-block;
   padding-bottom: 0.06em;
-  background: linear-gradient(135deg, #C73854 0%, #9E1B32 50%, #4D0012 100%);
+  background: linear-gradient(135deg, #B32442 0%, #800020 52%, #38000E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -360,26 +360,26 @@ body {
 
 /* Glass — web glassmorphism approximation (NOT Apple Liquid Glass official API) */
 .glass {
-  background: rgba(11, 4, 7, 0.82);
+  background: rgba(8, 2, 4, 0.85);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(158, 27, 50, 0.16);
+  border: 1px solid rgba(128, 0, 32, 0.18);
 }
 
 .glass-card {
   background:
     linear-gradient(
       135deg,
-      rgba(158, 27, 50, 0.08),
-      rgba(40, 0, 10, 0.22)
+      rgba(128, 0, 32, 0.09),
+      rgba(28, 0, 6, 0.25)
     ),
-    rgba(11, 4, 7, 0.76);
+    rgba(8, 2, 4, 0.78);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(158, 27, 50, 0.18);
+  border: 1px solid rgba(128, 0, 32, 0.22);
   box-shadow:
-    inset 0 1px 0 rgba(158, 27, 50, 0.12),
-    0 24px 60px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(128, 0, 32, 0.14),
+    0 24px 60px rgba(0, 0, 0, 0.6);
 }
 
 /* Gradient text */
@@ -387,9 +387,9 @@ body {
   background: linear-gradient(
     135deg,
     var(--text-primary) 0%,
-    #C0324D 45%,
+    #A61C38 45%,
     var(--accent) 75%,
-    #450010 100%
+    #35000D 100%
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -448,8 +448,8 @@ body {
 /* Grid overlay pattern */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(158, 27, 50, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(158, 27, 50, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(128, 0, 32, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128, 0, 32, 0.04) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
@@ -473,7 +473,7 @@ body {
   background: radial-gradient(
     ellipse at center,
     transparent 40%,
-    rgba(5, 2, 3, 0.9) 100%
+    rgba(4, 1, 2, 0.92) 100%
   );
   pointer-events: none;
 }
@@ -486,7 +486,7 @@ body {
   padding: 14px 28px;
   border-radius: var(--radius-full);
   background: var(--accent-base);
-  border: 1px solid rgba(158, 27, 50, 0.35);
+  border: 1px solid rgba(128, 0, 32, 0.45);
   color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -495,13 +495,13 @@ body {
   text-transform: uppercase;
   transition: all 0.3s var(--ease-out-expo);
   white-space: nowrap;
-  box-shadow: 0 8px 24px rgba(25, 0, 7, 0.7);
+  box-shadow: 0 8px 24px rgba(18, 0, 4, 0.75);
 }
 .btn-filled:hover {
-  background: #3B000F;
+  background: #33000C;
   border-color: var(--accent);
   transform: translateY(-1px);
-  box-shadow: 0 12px 32px rgba(158, 27, 50, 0.35);
+  box-shadow: 0 12px 32px rgba(128, 0, 32, 0.4);
 }
 .btn-filled:active {
   transform: scale(0.98) translateY(0);

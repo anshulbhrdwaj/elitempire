@@ -18,6 +18,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { isLowEnd } from "@/lib/perf";
+import { THEME_COLORS } from "@/lib/theme";
 
 const CODE_CHARS = "01{}<>/*=;+$#_&[]~|abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -155,11 +156,11 @@ export default function CodePreloader() {
 
           // The head glyph reads as "hot" via colour alone — no shadow blur.
           if (isHead) {
-            ctx.fillStyle = `rgba(255, 238, 242, ${alpha * 0.95})`;
+            ctx.fillStyle = `rgba(255, 235, 240, ${alpha * 0.95})`;
           } else if (isNearHead) {
-            ctx.fillStyle = `rgba(179, 46, 77, ${alpha * 0.85})`;
+            ctx.fillStyle = `rgba(166, 28, 56, ${alpha * 0.85})`;
           } else {
-            ctx.fillStyle = `rgba(80, 10, 30, ${alpha * 0.55})`;
+            ctx.fillStyle = `rgba(60, 0, 14, ${alpha * 0.55})`;
           }
 
           ctx.fillText(col.chars[j], col.x, charY);
@@ -223,7 +224,7 @@ export default function CodePreloader() {
             {/* Subtle ambient glow behind logo */}
             <div
               className="absolute inset-0 rounded-full blur-2xl opacity-50 pointer-events-none"
-              style={{ background: "radial-gradient(circle, #32000C 0%, transparent 70%)" }}
+              style={{ background: `radial-gradient(circle, ${THEME_COLORS.accentBase} 0%, transparent 70%)` }}
             />
             <img
               src="/logo-clean.png"

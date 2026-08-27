@@ -96,7 +96,7 @@ function ServiceCard({
               <div className="flex items-start justify-between gap-4 mb-6 sm:mb-8 md:mb-10">
                 <span
                   className="font-[family-name:var(--font-display)] font-800 leading-none text-[48px] xs:text-[56px] sm:text-[72px] md:text-[88px] lg:text-[104px] tracking-[-0.04em] select-none"
-                  style={{ color: "rgba(158,27,50,0.14)", lineHeight: 1 }}
+                  style={{ color: "rgba(128,0,32,0.16)", lineHeight: 1 }}
                 >
                   {service.number}
                 </span>
@@ -123,7 +123,7 @@ function ServiceCard({
 
                 {/* Outcome */}
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_rgba(158,27,50,0.7)]" />
+                  <div className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_rgba(128,0,32,0.8)]" />
                   <span className="text-label text-[var(--accent)] tracking-[0.16em] text-[9px] xs:text-[10px]">
                     {service.outcome}
                   </span>

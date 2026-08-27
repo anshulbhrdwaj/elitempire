@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { THEME_COLORS } from "@/lib/theme";
 
 const STACK_GROUPS = [
   {
@@ -99,7 +100,7 @@ export default function StackPage() {
                       {/* Icon */}
                       <div className="shrink-0 pt-0.5">
                         <img
-                          src={`https://cdn.simpleicons.org/${tool.icon}/9E1B32`}
+                          src={`https://cdn.simpleicons.org/${tool.icon}/${THEME_COLORS.accent.replace("#", "")}`}
                           alt={tool.name}
                           width={24}
                           height={24}

@@ -21,8 +21,9 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { globeState } from "./globeState";
 import { isLowEnd, prefersReducedMotion } from "@/lib/perf";
+import { THEME_COLORS } from "@/lib/theme";
 
-const ACCENT = "#9E1B32";
+const ACCENT = THEME_COLORS.accent;
 const RADIUS = 2.05;
 const ARC_ELEVATION = 0.32;
 
@@ -623,7 +624,7 @@ function Globe({
         {/* Base dark globe core — occludes the far side of the point cloud */}
         <mesh>
           <sphereGeometry args={[RADIUS * 0.992, coreSeg[0], coreSeg[1]]} />
-          <meshBasicMaterial color="#090406" />
+          <meshBasicMaterial color="#050102" />
         </mesh>
 
         {/* Latitude/longitude graticule */}

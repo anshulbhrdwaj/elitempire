@@ -6,6 +6,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { THEME_GRADIENTS } from "@/lib/theme";
 
 const PHASES = [
   {
@@ -77,7 +78,7 @@ export default function Process() {
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] pointer-events-none opacity-30 blur-[140px]"
         style={{
-          background: "radial-gradient(circle, rgba(40,0,10,0.85) 0%, rgba(158,27,50,0.12) 45%, transparent 70%)",
+          background: THEME_GRADIENTS.processAmbientGlow,
         }}
       />
 

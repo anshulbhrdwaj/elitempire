@@ -152,7 +152,7 @@ export default function HorizontalWork() {
               }}
               className={`text-[10px] sm:text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.14em] px-4.5 py-2.5 rounded-full border transition-all duration-300 whitespace-nowrap cursor-pointer ${
                 active === idx
-                  ? "bg-[var(--accent)]/15 border-[var(--border-accent)] text-[var(--accent)] font-bold shadow-[0_0_15px_rgba(158,27,50,0.25)] scale-[1.02]"
+                  ? "bg-[var(--accent)]/15 border-[var(--border-accent)] text-[var(--accent)] font-bold shadow-[0_0_15px_rgba(128,0,32,0.3)] scale-[1.02]"
                   : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >

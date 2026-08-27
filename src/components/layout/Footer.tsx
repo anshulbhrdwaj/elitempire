@@ -6,6 +6,7 @@
 // Accent: Deep Oxblood (#32000C) / Ruby (#E64A6E) · Dark Theme Locked
 
 import { useLanguage } from "@/context/LanguageContext";
+import { THEME_GRADIENTS } from "@/lib/theme";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -42,7 +43,7 @@ export default function Footer() {
       <div
         className="absolute -bottom-28 left-1/2 -translate-x-1/2 w-[700px] h-[280px] pointer-events-none opacity-35"
         style={{
-          background: "radial-gradient(ellipse at center, rgba(40,0,10,0.92) 0%, rgba(158,27,50,0.18) 40%, transparent 70%)",
+          background: THEME_GRADIENTS.footerAmbientGlow,
           filter: "blur(70px)",
         }}
       />
@@ -222,7 +223,7 @@ export default function Footer() {
         <span
           className="font-[family-name:var(--font-display)] font-extrabold text-[clamp(48px,11vw,150px)] tracking-[-0.04em] uppercase leading-none block text-transparent"
           style={{
-            WebkitTextStroke: "1px rgba(158, 27, 50, 0.15)",
+            WebkitTextStroke: "1px rgba(128, 0, 32, 0.18)",
             letterSpacing: "0.04em",
           }}
         >

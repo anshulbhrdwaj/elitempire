@@ -7,6 +7,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { THEME_GRADIENTS } from "@/lib/theme";
 
 export default function CTASection() {
   const reduce = useReducedMotion();
@@ -25,7 +26,7 @@ export default function CTASection() {
         <div
           className="absolute left-1/2 top-1/2 w-[80vw] max-w-[800px] aspect-square rounded-full pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse, rgba(40,0,10,0.92) 0%, rgba(158,27,50,0.12) 40%, transparent 70%)",
+            background: THEME_GRADIENTS.ctaOrbGlow,
             animation: "orb-pulse 7s ease-in-out infinite",
             transform: "translate(-50%, -50%)",
             transformOrigin: "50% 50%",
