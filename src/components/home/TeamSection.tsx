@@ -146,41 +146,51 @@ export default function TeamSection() {
       </div>
 
       {/* GTA-style hero photo with team info overlaid */}
-      <div className="container relative">
-        {/* Main photo */}
+      <div className="container relative mt-10 sm:mt-16 md:mt-24 lg:mt-32">
+        {/* Main frame container */}
         <motion.div
-          initial={{ opacity: 0, scale: 1.05 }}
+          initial={{ opacity: 0, scale: 1.02 }}
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
           viewport={{ once: true }}
-          className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[16/8] lg:aspect-[16/7] overflow-hidden rounded-[var(--radius-xl)]"
+          className="relative w-full aspect-[16/11] sm:aspect-[16/9] md:aspect-[16/8] lg:aspect-[16/7]"
         >
-          {/* Photo with GTA color grading */}
-          <div className="absolute inset-0">
-            <img
-              src="/images/us2.webp"
-              alt="Ria Sekhri and Anshul Bhardwaj — the Elitempire team"
-              width={1013}
-              height={1800}
-              className="w-full h-full object-contain object-bottom scale-140"
-              loading="eager"
-              decoding="async"
-            />
+          {/* Card Backdrop (contained with rounded corners & borders) */}
+          <div className="absolute inset-0 rounded-[var(--radius-xl)] border border-[var(--border)] bg-gradient-to-b from-[#1C0006]/40 via-[var(--surface-raised)]/70 to-[var(--surface)] overflow-hidden shadow-2xl">
+            {/* Ambient gradients */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-[var(--surface)]/30 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1C0006]/40 via-transparent to-[#1C0006]/40 pointer-events-none" />
+
+            {/* Neon glow accents */}
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1C0006] via-[var(--accent)] to-[#1C0006] opacity-50" />
           </div>
-
-          {/* GTA-style gradient overlays */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-[var(--surface)]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1C0006]/50 via-transparent to-[#1C0006]/50 pointer-events-none" />
-
-          {/* Neon glow accents */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1C0006] via-[var(--accent)] to-[#1C0006] opacity-50 rounded-b-[var(--radius-xl)]" />
 
           {/* Floating cards */}
           <FloatingChartCard />
           <FloatingCodeCard />
 
+          {/* Overflowing cutout team image popping out from the top */}
+          <div className="absolute inset-x-0 bottom-0 top-[-72%] sm:top-[-70%] md:top-[-58%] lg:top-[-65%] flex items-end justify-center pointer-events-none z-10">
+            <motion.img
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}
+              viewport={{ once: true }}
+              src="/images/us2.png"
+              alt="Ria Sekhri and Anshul Bhardwaj — the Elitempire team"
+              width={1013}
+              height={1800}
+              className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_-15px_30px_rgba(0,0,0,0.6)]"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          {/* Subtle bottom gradient blending feet into card base */}
+          <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[var(--surface)] via-[var(--surface)]/70 to-transparent pointer-events-none z-15 rounded-b-[var(--radius-xl)]" />
+
           {/* Name labels — GTA character intro style */}
-          <div className="absolute bottom-4 sm:bottom-8 left-4 sm:left-8 z-10">
+          <div className="absolute bottom-4 sm:bottom-8 left-4 sm:left-8 z-20">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -199,7 +209,7 @@ export default function TeamSection() {
             </motion.div>
           </div>
 
-          <div className="absolute bottom-4 sm:bottom-8 right-4 sm:right-8 z-10 text-right">
+          <div className="absolute bottom-4 sm:bottom-8 right-4 sm:right-8 z-20 text-right">
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
