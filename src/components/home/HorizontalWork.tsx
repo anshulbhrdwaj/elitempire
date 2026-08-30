@@ -265,7 +265,7 @@ export default function HorizontalWork() {
                 </span>
                 <span className="text-[var(--text-dim)]">•</span>
                 <span className="text-label text-[var(--text-muted)] text-[11px] tracking-wider font-mono">
-                  EST. {activeProject.year}
+                  {activeProject.year}
                 </span>
               </div>
 

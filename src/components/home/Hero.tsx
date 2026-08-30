@@ -242,8 +242,6 @@ export default function Hero() {
           <span className="text-label text-[var(--accent)] tracking-[0.22em] text-[9px] sm:text-[10px]">
             ELITEMPIRE STUDIO
           </span>
-          <span className="w-5 sm:w-6 h-px bg-[var(--border-accent)]" />
-          <span className="text-label text-[var(--text-muted)] text-[9px] sm:text-[10px]">EST. 2023</span>
         </div>
 
         {/* Giant stacked headline — semantic H1 */}
@@ -290,8 +288,8 @@ export default function Hero() {
         <div className="hero-stats flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-10 gap-y-2 pt-3 border-t border-[var(--border)] max-w-[500px] mx-auto w-full">
           {[
             { value: 40, suffix: "+", label: "Projects shipped" },
-            { value: 3, suffix: " yrs", label: "In business" },
-            { value: 98, suffix: "%", label: "Client satisfaction" },
+            { value: 6, suffix: " wk", label: "Avg. MVP delivery" },
+            { value: 99, suffix: "%", label: "Client satisfaction" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col items-center gap-0.5">
               <span className="font-[family-name:var(--font-display)] text-[18px] sm:text-[21px] font-bold text-[var(--text-primary)] tracking-tight leading-none">

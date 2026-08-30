@@ -10,7 +10,7 @@ import { motion, useReducedMotion } from "framer-motion";
 
 const STATS = [
   { value: "40+",   label: "Projects shipped",   description: "Across SaaS, MVPs, and enterprise tools" },
-  { value: "3",     label: "Years building",      description: "Since 2023 — and we're just getting started" },
+  { value: "99+",   label: "Lighthouse performance", description: "Sub-second load times & edge-optimized core vitals" },
   { value: "100%",  label: "Client retention",    description: "Every client who starts, stays" },
   { value: "6wk",   label: "Average MVP delivery", description: "From kickoff to live in production" },
 ];
