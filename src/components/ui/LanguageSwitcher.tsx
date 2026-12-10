@@ -101,7 +101,7 @@ export default function LanguageSwitcher() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 10 }}
                   transition={{ duration: 0.2, ease: [0.76, 0, 0.24, 1] }}
-                  className="relative w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[#0d0d12]/98 backdrop-blur-2xl shadow-2xl p-5 md:p-6 flex flex-col max-h-[85vh] z-10"
+                  className="relative w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] backdrop-blur-2xl shadow-2xl p-5 md:p-6 flex flex-col max-h-[85vh] z-10"
                 >
                   {/* Header */}
                   <div className="flex items-center justify-between pb-4 border-b border-[var(--border)] mb-4">
@@ -120,7 +120,7 @@ export default function LanguageSwitcher() {
                     <button
                       type="button"
                       onClick={() => setIsOpen(false)}
-                      className="w-8 h-8 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-muted)] hover:text-white flex items-center justify-center transition-colors"
+                      className="w-8 h-8 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center justify-center transition-colors"
                       aria-label="Close language selector"
                     >
                       ✕
@@ -134,14 +134,14 @@ export default function LanguageSwitcher() {
                       placeholder="Search language (e.g. Hindi, Spanish, French)..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="w-full bg-[#16161e] border border-[var(--border)] rounded-xl px-4 py-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-dim)] outline-none focus:border-[var(--accent-amber)] transition-colors duration-200"
+                      className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-xl px-4 py-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-dim)] outline-none focus:border-[var(--accent-amber)] transition-colors duration-200"
                       autoFocus
                     />
                     {searchTerm && (
                       <button
                         type="button"
                         onClick={() => setSearchTerm("")}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[var(--text-dim)] hover:text-white"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[var(--text-dim)] hover:text-[var(--text-primary)]"
                       >
                         ✕
                       </button>
@@ -162,7 +162,7 @@ export default function LanguageSwitcher() {
                             className={`w-full flex items-center justify-between px-4 py-3 text-xs rounded-xl transition-all duration-200 ${
                               isSelected
                                 ? "bg-[var(--accent-amber)]/20 text-[var(--accent-amber)] font-semibold border border-[var(--accent-amber)]/40 shadow-sm"
-                                : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[#181822] border border-transparent"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)] border border-transparent"
                             }`}
                           >
                             <div className="flex items-center gap-3">

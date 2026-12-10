@@ -6,17 +6,26 @@ const resend = new Resend(process.env.RESEND_API_KEY || '');
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email, projectType, budget, message } = body;
+    const { name, email, phone, projectType, budget, message } = body;
 
-    if (!name || !email || !message) {
+    if (!name || !email || !phone || !message) {
       return NextResponse.json(
-        { error: 'Name, email, and message are required fields.' },
+        { error: 'Name, email, phone number, and message are required fields.' },
         { status: 400 }
       );
     }
 
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
+    const phoneStr = String(phone).trim();
+    if (!/^\+?[0-9\s\-()]{7,20}$/.test(phoneStr)) {
+      return NextResponse.json(
+        { error: 'Please enter a valid phone number.' },
+        { status: 400 }
+      );
+    }
+    const safePhone = escapeHtml(phoneStr);
+    const phoneDigits = phoneStr.replace(/[^0-9]/g, '');
     const safeProjectType = projectType ? escapeHtml(projectType) : '';
     const safeBudget = budget ? escapeHtml(budget) : '';
     const safeMessage = escapeHtml(message);
@@ -102,6 +111,13 @@ export async function POST(request: NextRequest) {
                             <td>
                               <div style="font-size: 10px; color: #71717a; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 4px;">Email Address</div>
                               <a href="mailto:${safeEmail}" style="font-size: 15px; color: #60a5fa; text-decoration: none; font-weight: 500;">${safeEmail}</a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="padding-top: 12px;">
+                              <div style="font-size: 10px; color: #71717a; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 4px;">Phone / WhatsApp</div>
+                              <a href="tel:${safePhone.replace(/\s/g, '')}" style="font-size: 15px; color: #60a5fa; text-decoration: none; font-weight: 500;">${safePhone}</a>
+                              &nbsp;·&nbsp;<a href="https://wa.me/${phoneDigits}" style="font-size: 13px; color: #25D366; text-decoration: none; font-weight: 500;">WhatsApp</a>
                             </td>
                           </tr>
                         </table>

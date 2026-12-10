@@ -24,7 +24,7 @@ const currencies: CurrencyOption[] = [
   { code: "USD", symbol: "$", label: "USD ($)", presets: ["< $5k", "$5k - $15k", "$15k - $50k", "$50k+"] },
   { code: "EUR", symbol: "€", label: "EUR (€)", presets: ["< €5k", "€5k - €15k", "€15k - €50k", "€50k+"] },
   { code: "GBP", symbol: "£", label: "GBP (£)", presets: ["< £5k", "£5k - £15k", "£15k - £50k", "£50k+"] },
-  { code: "INR", symbol: "₹", label: "INR (₹)", presets: ["< ₹5L", "₹5L - ₹15L", "₹15L - ₹50L", "₹50L+"] },
+  { code: "INR", symbol: "₹", label: "INR (₹)", presets: ["₹15k - ₹30k", "₹30k - ₹75k", "₹75k - ₹2L", "₹2L - ₹10L", "₹10L+"] },
   { code: "AED", symbol: "AED", label: "AED", presets: ["< 15k AED", "15k - 50k AED", "50k - 150k AED", "150k+ AED"] },
   { code: "CAD", symbol: "CAD$", label: "CAD ($)", presets: ["< $5k CAD", "$5k - $15k CAD", "$15k - $50k CAD", "$50k+ CAD"] },
   { code: "AUD", symbol: "AUD$", label: "AUD ($)", presets: ["< $5k AUD", "$5k - $15k AUD", "$15k - $50k AUD", "$50k+ AUD"] },
@@ -43,6 +43,7 @@ export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     message: "",
   });
   const [focusedField, setFocusedField] = useState<string | null>(null);
@@ -78,6 +79,7 @@ export default function ContactForm() {
       const payload = {
         name: formData.name,
         email: formData.email,
+        phone: formData.phone,
         projectType: selectedProjectTypes.join(", "),
         budget: finalBudget,
         currency: selectedCurrency.code,
@@ -216,6 +218,36 @@ export default function ContactForm() {
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           onFocus={() => setFocusedField("email")}
+          onBlur={() => setFocusedField(null)}
+          className="w-full bg-transparent border-b border-[var(--border)] focus:border-[var(--accent-amber)] text-[var(--text-primary)] text-[15px] py-3 outline-none transition-colors duration-300"
+        />
+      </div>
+
+      {/* Phone */}
+      <div className="relative">
+        <label
+          htmlFor="client-phone"
+          className={`absolute left-0 transition-all duration-300 text-[var(--text-muted)] pointer-events-none ${
+            focusedField === "phone" || formData.phone
+              ? "text-[10px] font-[family-name:var(--font-mono)] uppercase tracking-[0.15em] -top-2 text-[var(--accent-amber)]"
+              : "text-[15px] top-3"
+          }`}
+        >
+          {t("contact.phone", "Phone / WhatsApp Number (with country code)")}
+        </label>
+        <input
+          id="client-phone"
+          name="phone"
+          type="tel"
+          required
+          autoComplete="tel"
+          inputMode="tel"
+          aria-required="true"
+          pattern="^\+?[0-9\s\-()]{7,20}$"
+          title="Enter a valid phone number, e.g. +91 98765 43210"
+          value={formData.phone}
+          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+          onFocus={() => setFocusedField("phone")}
           onBlur={() => setFocusedField(null)}
           className="w-full bg-transparent border-b border-[var(--border)] focus:border-[var(--accent-amber)] text-[var(--text-primary)] text-[15px] py-3 outline-none transition-colors duration-300"
         />

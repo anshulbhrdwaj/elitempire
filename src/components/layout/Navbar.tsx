@@ -61,7 +61,7 @@ export default function Navbar() {
           className="absolute top-0 left-0 right-0 h-px pointer-events-none"
           style={{
             background: scrolled
-              ? "linear-gradient(to right, transparent 5%, rgba(128,0,32,0.35) 50%, transparent 95%)"
+              ? "linear-gradient(to right, transparent 5%, rgba(196,30,74,0.35) 50%, transparent 95%)"
               : "transparent",
             transition: "background 0.5s ease",
           }}

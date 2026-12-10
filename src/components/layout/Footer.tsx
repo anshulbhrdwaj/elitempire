@@ -265,7 +265,7 @@ export default function Footer() {
         <span
           className="font-[family-name:var(--font-display)] font-extrabold text-[clamp(48px,11vw,150px)] tracking-[-0.04em] uppercase leading-none block text-transparent"
           style={{
-            WebkitTextStroke: "1px rgba(128, 0, 32, 0.18)",
+            WebkitTextStroke: "1px rgba(196, 30, 74, 0.18)",
             letterSpacing: "0.04em",
           }}
         >

@@ -105,10 +105,10 @@ export default function PricingPage() {
                 className="relative rounded-[var(--radius-xl)] border p-8 sm:p-10 flex flex-col gap-8"
                 style={{
                   background: tier.highlight
-                    ? `linear-gradient(135deg, rgba(28,0,6,0.8), rgba(128,0,32,0.12))`
+                    ? `linear-gradient(135deg, rgba(28,0,6,0.8), rgba(196,30,74,0.12))`
                     : `var(--surface)`,
                   borderColor: tier.highlight
-                    ? "rgba(128,0,32,0.45)"
+                    ? "rgba(196,30,74,0.45)"
                     : "var(--border)",
                 }}
               >
