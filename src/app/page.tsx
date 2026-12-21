@@ -52,7 +52,7 @@ export default function HomePage() {
       <Testimonials />
 
       {/* Section 8: Team — portrait & founders */}
-      <TeamSection />
+      {/* <TeamSection /> */}
 
       {/* Section 9: FAQ — hairline accordion */}
       <FAQSection />
